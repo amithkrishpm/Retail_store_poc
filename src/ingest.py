@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from src.db import PgConnection, get_conn
+from src.sop_parser import parse_sop_markdown
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 MASTER_DIR = REPO_ROOT / "master_data"
@@ -197,9 +198,14 @@ def ingest_baseline(conn: PgConnection) -> dict[str, int]:
                     sm["file_name"], sm["content_sha256"]
                 )
             )
-            # Add basic sections
-            for sec_idx in range(1, sm["sections_count"] + 1):
-                sec_id = f"{sm['version_id']}#S0{sec_idx}"
+            # Sections are parsed from the real SOP document
+            doc_text = (FIXTURES_DIR / "sop_documents" / sm["file_name"]).read_text(encoding="utf-8")
+            parsed = parse_sop_markdown(doc_text)
+            if len(parsed) != sm["sections_count"]:
+                raise ValueError(f"{sm['sop_id']}: manifest says {sm['sections_count']} sections, parsed {len(parsed)}")
+            for ps in parsed:
+                sec_idx = ps.order_index
+                sec_id = f"{sm['version_id']}#{ps.anchor}"
                 cur.execute(
                     """
                     INSERT INTO sop_sections (
@@ -209,8 +215,8 @@ def ingest_baseline(conn: PgConnection) -> dict[str, int]:
                     ON CONFLICT (section_id) DO NOTHING;
                     """,
                     (
-                        sec_id, sm["sop_id"], sm["version_id"], f"S0{sec_idx}", f"{sec_idx}.0",
-                        f"Section {sec_idx}", "Official procedural guidance.", sm["applicable_roles"],
+                        sec_id, sm["sop_id"], sm["version_id"], ps.anchor, f"{sec_idx}.0",
+                        ps.title, ps.body, sm["applicable_roles"],
                         ["standard", sm["process_area"]], sec_idx
                     )
                 )
