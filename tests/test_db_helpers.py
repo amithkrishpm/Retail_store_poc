@@ -63,19 +63,32 @@ def test_modified_applied_migration_is_detected(empty_test_db, tmp_path):
         apply_pending(conn)
 
 
-def test_stamp_records_existing_baseline_without_executing_it(empty_test_db):
+def test_stamp_records_existing_baseline_without_executing_it(empty_test_db, tmp_path):
+    import shutil
+
+    from src.db import MIGRATIONS_DIR
+
     conn = empty_test_db
-    # Simulate a database that was built before the runner existed: objects exist, no ledger rows.
-    apply_pending(conn)
+    baseline = ["001_initial_schema.sql", "002_views_and_roles.sql"]
+    only_baseline = tmp_path / "migrations"
+    only_baseline.mkdir()
+    for name in baseline:
+        shutil.copy(MIGRATIONS_DIR / name, only_baseline / name)
+
+    # A database built before the runner existed: objects exist, ledger is empty.
+    apply_pending(conn, only_baseline)
     with conn.cursor() as cur:
         cur.execute("DELETE FROM schema_migrations")
     conn.commit()
-    stamped = stamp(conn, ["001_initial_schema.sql", "002_views_and_roles.sql"])
-    assert stamped == ["001_initial_schema.sql", "002_views_and_roles.sql"]
-    # Nothing else pending => re-running the runner executes nothing from 001/002 again.
-    pending_names = [n for n in apply_pending(conn)]
-    assert "001_initial_schema.sql" not in pending_names
-    assert "002_views_and_roles.sql" not in pending_names
+
+    assert stamp(conn, baseline, only_baseline) == baseline
+    # Re-running executes nothing (executing 001 again would fail: tables already exist).
+    assert apply_pending(conn, only_baseline) == []
+    with conn.cursor() as cur:
+        cur.execute("SELECT migration_name, applied_by FROM schema_migrations ORDER BY 1")
+        rows = cur.fetchall()
+    assert [r[0] for r in rows] == baseline
+    assert all(r[1].startswith("stamp:") for r in rows)
 
 
 def test_list_migrations_is_sorted_and_numbered():

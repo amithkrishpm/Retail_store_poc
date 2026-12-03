@@ -52,6 +52,8 @@ def get_db_config(dbname: str | None = None) -> dict[str, str | int]:
         "dbname": dbname or os.environ.get("PGDATABASE", "store_ops_poc_demo"),
         "user": os.environ.get("PGUSER", "postgres"),
         "password": os.environ.get("PGPASSWORD", "demo_local_only"),
+        # D-10: timestamps are stored/returned in UTC; display conversion happens at the edge.
+        "options": "-c timezone=UTC",
     }
 
 
