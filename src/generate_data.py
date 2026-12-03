@@ -454,20 +454,22 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
             "extern_shipment_nbr": "PO-90045",
             "vendor_name": "Regional Electronics Logistics",
             "vendor_code": "V-ELEC-04",
-            "status": "at_dock",
+            # BASELINE (09:00, revision 1): truck still in transit. The check-in at 13:55
+            # (status at_dock, arrival time, dock door) arrives ONLY via replay as revision 2.
+            "status": "in_transit",
             "shipped_date": make_dt(6, 0, -1),
             "expected_receipt_date": make_dt(12, 30),
-            "actual_arrival_date": make_dt(13, 55), # Populated upon check-in
+            "actual_arrival_date": None,
             "receipt_completed_at": None,
             "bill_of_lading": "BOL-REL-9921",
             "carrier_code": "XPO-LOGISTICS",
             "mode_of_transport": "truck",
             "total_cases": 16,
             "total_units": 96,
-            "dock_door": "DOCK-1",
-            "processing_status": "running",
+            "dock_door": None,
+            "processing_status": "pending",
             "receipt_num": None,
-            "source_revision": 2,
+            "source_revision": 1,
             "lines": [
                 {"line_nbr": 1, "product_idx": 0, "uom": "CASE", "multiplier": 6, "shipped": 4, "scanned": 0, "accepted": 0, "damaged": 0, "rejected": 0, "status": "expected", "zone": "Z-STOCK-1"},
                 {"line_nbr": 2, "product_idx": 2, "uom": "CASE", "multiplier": 6, "shipped": 4, "scanned": 0, "accepted": 0, "damaged": 0, "rejected": 0, "status": "expected", "zone": "Z-STOCK-1"},
@@ -633,7 +635,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "bucket_id": "BKT-RECV",
         "title": "Unload Late Truck ASN-2026-11-27-003",
         "description": "Unload 16 cases from trailer at Dock Bay 1. Requires 2 certified unloaders.",
-        "status": "in_progress",
+        "status": "not_started",  # truck has not arrived at the 09:00 baseline
         "priority": 1,
         "original_priority": 1,
         "percent_complete": 0,
@@ -847,6 +849,8 @@ def write_manifest_and_fixtures(data: dict[str, Any]) -> dict[str, Any]:
             "status": "at_dock",
             "expected_receipt_date": make_dt(12, 30),
             "actual_arrival_date": make_dt(13, 55),
+            "dock_door": "DOCK-1",
+            "processing_status": "running",
         }
     }
     (SCENARIOS_DIR / "late_truck_event.json").write_text(json.dumps(late_truck_event, indent=2), encoding="utf-8")

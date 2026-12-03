@@ -276,7 +276,7 @@
     "bucket_id": "BKT-RECV",
     "title": "Unload Late Truck ASN-2026-11-27-003",
     "description": "Unload 16 cases from trailer at Dock Bay 1. Requires 2 certified unloaders.",
-    "status": "in_progress",
+    "status": "not_started",
     "priority": 1,
     "original_priority": 1,
     "percent_complete": 0,

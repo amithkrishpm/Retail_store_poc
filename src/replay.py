@@ -55,11 +55,18 @@ def replay_until(conn: PgConnection, target_timestamp_iso: str) -> dict[str, Any
                 UPDATE rcv_shipment_headers
                 SET status = %s,
                     actual_arrival_date = %s,
+                    dock_door = COALESCE(%s, dock_door),
+                    processing_status = COALESCE(%s, processing_status),
                     source_revision = %s,
                     updated_at = NOW()
-                WHERE shipment_nbr = %s;
+                WHERE shipment_nbr = %s
+                  AND source_revision < %s;
                 """,
-                (p["status"], p["actual_arrival_date"], evt["source_revision"], p["shipment_nbr"])
+                (
+                    p["status"], p["actual_arrival_date"], p.get("dock_door"),
+                    p.get("processing_status"), evt["source_revision"],
+                    p["shipment_nbr"], evt["source_revision"],
+                )
             )
 
             # 3. Update replay run metadata
