@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -19,6 +20,15 @@ FIXTURES_DIR = REPO_ROOT / "source_fixtures"
 
 def load_json(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _available_minutes(sa: dict[str, Any]) -> int:
+    """Shift length minus the (unpaid) break, derived rather than hard-coded."""
+    start, end = datetime.fromisoformat(sa["start"]), datetime.fromisoformat(sa["end"])
+    minutes = int((end - start).total_seconds() // 60)
+    if sa.get("break_start") and sa.get("break_end"):
+        minutes -= int((datetime.fromisoformat(sa["break_end"]) - datetime.fromisoformat(sa["break_start"])).total_seconds() // 60)
+    return minutes
 
 
 def ingest_baseline(conn: PgConnection) -> dict[str, int]:
@@ -160,7 +170,7 @@ def ingest_baseline(conn: PgConnection) -> dict[str, int]:
                 (
                     sa["id"], sa["shift_id"], st["store_id"], sa["emp_id"], sa["role"],
                     sa["zone_id"], sa["start"], sa["end"], sa["break_start"], sa["break_end"],
-                    sa["status"], 450
+                    sa["status"], _available_minutes(sa)
                 )
             )
         counts["roster_shift_assignments"] = len(assignments)
@@ -425,6 +435,35 @@ def ingest_baseline(conn: PgConnection) -> dict[str, int]:
                 )
             )
         counts["task_board_tasks"] = len(tasks)
+
+        assignments_t = load_json(FIXTURES_DIR / "task_assignments.json")
+        for ta in assignments_t:
+            cur.execute(
+                """
+                INSERT INTO task_assignments (
+                    task_assignment_id, task_id, store_id, employee_id, assignment_role,
+                    planned_start_at, planned_end_at, assignment_state, plan_revision
+                ) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+                ON CONFLICT (task_assignment_id) DO NOTHING;
+                """,
+                (ta["task_assignment_id"], ta["task_id"], ta["store_id"], ta["employee_id"], ta["assignment_role"],
+                 ta["planned_start_at"], ta["planned_end_at"], ta["assignment_state"], ta["plan_revision"]),
+            )
+        counts["task_assignments"] = len(assignments_t)
+
+        reqs = load_json(FIXTURES_DIR / "task_skill_requirements.json")
+        for r in reqs:
+            cur.execute(
+                """
+                INSERT INTO task_skill_requirements (
+                    task_id, skill_code, min_proficiency, require_valid_cert, required_count, all_workers_must_qualify
+                ) VALUES (%s, %s, %s, %s, %s, %s)
+                ON CONFLICT DO NOTHING;
+                """,
+                (r["task_id"], r["skill_code"], r["min_proficiency"], r["require_valid_cert"],
+                 r["required_count"], r["all_workers_must_qualify"]),
+            )
+        counts["task_skill_requirements"] = len(reqs)
 
         conn.commit()
 

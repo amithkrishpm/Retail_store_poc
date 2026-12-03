@@ -1,0 +1,123 @@
+[
+  {
+    "task_assignment_id": "TA-TSK-PU-001-005",
+    "task_id": "TSK-PU-001",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:55:00-05:00",
+    "planned_end_at": "2026-11-27T13:59:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-002-005",
+    "task_id": "TSK-PU-002",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:59:00-05:00",
+    "planned_end_at": "2026-11-27T14:03:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-003-005",
+    "task_id": "TSK-PU-003",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T14:03:00-05:00",
+    "planned_end_at": "2026-11-27T14:07:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-004-005",
+    "task_id": "TSK-PU-004",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T14:07:00-05:00",
+    "planned_end_at": "2026-11-27T14:11:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-005-005",
+    "task_id": "TSK-PU-005",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T14:11:00-05:00",
+    "planned_end_at": "2026-11-27T14:15:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-006-005",
+    "task_id": "TSK-PU-006",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-005",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T14:15:00-05:00",
+    "planned_end_at": "2026-11-27T14:19:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-007-006",
+    "task_id": "TSK-PU-007",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-006",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:55:00-05:00",
+    "planned_end_at": "2026-11-27T13:59:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-PU-008-006",
+    "task_id": "TSK-PU-008",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-006",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:59:00-05:00",
+    "planned_end_at": "2026-11-27T14:03:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-FLR-010-006",
+    "task_id": "TSK-FLR-010",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-006",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:55:00-05:00",
+    "planned_end_at": "2026-11-27T14:15:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-RCV-003-004",
+    "task_id": "TSK-RCV-003",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-004",
+    "assignment_role": "primary",
+    "planned_start_at": "2026-11-27T13:55:00-05:00",
+    "planned_end_at": "2026-11-27T14:25:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  },
+  {
+    "task_assignment_id": "TA-TSK-RCV-003-008",
+    "task_id": "TSK-RCV-003",
+    "store_id": "Store-04",
+    "employee_id": "EMP-04-008",
+    "assignment_role": "secondary",
+    "planned_start_at": "2026-11-27T13:55:00-05:00",
+    "planned_end_at": "2026-11-27T14:25:00-05:00",
+    "assignment_state": "planned",
+    "plan_revision": 1
+  }
+]

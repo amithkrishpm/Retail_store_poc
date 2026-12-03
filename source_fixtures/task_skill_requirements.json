@@ -1,0 +1,82 @@
+[
+  {
+    "task_id": "TSK-PU-001",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-002",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-003",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-004",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-005",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-006",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-007",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-PU-008",
+    "skill_code": "PICKUP",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-FLR-010",
+    "skill_code": "ELECTRONICS",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 1,
+    "all_workers_must_qualify": true
+  },
+  {
+    "task_id": "TSK-RCV-003",
+    "skill_code": "RECEIVING",
+    "min_proficiency": 3,
+    "require_valid_cert": true,
+    "required_count": 2,
+    "all_workers_must_qualify": true
+  }
+]

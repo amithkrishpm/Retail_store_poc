@@ -254,7 +254,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
 
     # 2. Roster / Shifts
     shifts = [
-        {"shift_id": "SHIFT-OPEN", "shift_name": "Opening Shift", "shift_date": DEMO_DATE_STR, "start": make_dt(6, 0), "end": make_dt(14, 0), "min_headcount": 4, "break_minutes": 30},
+        {"shift_id": "SHIFT-OPEN", "shift_name": "Opening Shift", "shift_date": DEMO_DATE_STR, "start": make_dt(6, 0), "end": make_dt(15, 0), "min_headcount": 4, "break_minutes": 30},
         {"shift_id": "SHIFT-MID", "shift_name": "Mid-Day Shift", "shift_date": DEMO_DATE_STR, "start": make_dt(10, 0), "end": make_dt(18, 0), "min_headcount": 4, "break_minutes": 30},
         {"shift_id": "SHIFT-CLOSE", "shift_name": "Closing Shift", "shift_date": DEMO_DATE_STR, "start": make_dt(14, 0), "end": make_dt(22, 0), "min_headcount": 4, "break_minutes": 30},
         {"shift_id": "SHIFT-RECV", "shift_name": "Receiving Window", "shift_date": DEMO_DATE_STR, "start": make_dt(11, 0), "end": make_dt(15, 0), "min_headcount": 2, "break_minutes": 0},
@@ -263,11 +263,11 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
 
     assignments = [
         # Opening
-        {"id": "SA-001", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-002", "role": "shift_lead", "zone_id": "Z-CHECKOUT", "start": make_dt(6, 0), "end": make_dt(14, 0), "break_start": make_dt(10, 0), "break_end": make_dt(10, 30), "status": "active"},
-        {"id": "SA-002", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-004", "role": "receiving", "zone_id": "Z-DOCK-1", "start": make_dt(6, 0), "end": make_dt(14, 0), "break_start": make_dt(12, 0), "break_end": make_dt(12, 30), "status": "active"},
-        {"id": "SA-003", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-005", "role": "pickup", "zone_id": "Z-FLOOR-A", "start": make_dt(6, 0), "end": make_dt(14, 0), "break_start": make_dt(11, 0), "break_end": make_dt(11, 30), "status": "active"},
-        {"id": "SA-004", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-008", "role": "receiving", "zone_id": "Z-DOCK-2", "start": make_dt(6, 0), "end": make_dt(14, 0), "break_start": make_dt(12, 15), "break_end": make_dt(12, 45), "status": "active"},
-        {"id": "SA-005", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-012", "role": "floor", "zone_id": "Z-FLOOR-B", "start": make_dt(6, 0), "end": make_dt(14, 0), "break_start": make_dt(10, 30), "break_end": make_dt(11, 0), "status": "active"},
+        {"id": "SA-001", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-002", "role": "shift_lead", "zone_id": "Z-CHECKOUT", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(10, 0), "break_end": make_dt(10, 30), "status": "active"},
+        {"id": "SA-002", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-004", "role": "receiving", "zone_id": "Z-DOCK-1", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(12, 0), "break_end": make_dt(12, 30), "status": "active"},
+        {"id": "SA-003", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-005", "role": "pickup", "zone_id": "Z-FLOOR-A", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(11, 0), "break_end": make_dt(11, 30), "status": "active"},
+        {"id": "SA-004", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-008", "role": "receiving", "zone_id": "Z-DOCK-2", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(12, 15), "break_end": make_dt(12, 45), "status": "active"},
+        {"id": "SA-005", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-012", "role": "floor", "zone_id": "Z-FLOOR-B", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(10, 30), "break_end": make_dt(11, 0), "status": "active"},
         # Mid-Day
         {"id": "SA-006", "shift_id": "SHIFT-MID", "emp_id": "EMP-04-003", "role": "shift_lead", "zone_id": "Z-CHECKOUT", "start": make_dt(10, 0), "end": make_dt(18, 0), "break_start": make_dt(14, 30), "break_end": make_dt(15, 0), "status": "scheduled"},
         {"id": "SA-007", "shift_id": "SHIFT-MID", "emp_id": "EMP-04-006", "role": "floor", "zone_id": "Z-FLOOR-B", "start": make_dt(10, 0), "end": make_dt(18, 0), "break_start": make_dt(13, 0), "break_end": make_dt(13, 30), "status": "active"},
@@ -747,6 +747,49 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
     }
 
 
+def derive_task_assignments(tasks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Baseline (revision 1) assignments for every task that is not yet completed.
+
+    One row per assigned worker. Multi-worker tasks list every required worker explicitly; the dock
+    unloading task needs two certified receivers (EMP-04-004 and EMP-04-008).
+    """
+    extra_workers = {"TSK-RCV-003": ["EMP-04-008"]}
+    rows: list[dict[str, Any]] = []
+    for t in tasks:
+        if t["status"] in ("completed", "cancelled") or not t.get("assigned_to"):
+            continue
+        for idx, emp in enumerate([t["assigned_to"], *extra_workers.get(t["task_id"], [])]):
+            rows.append({
+                "task_assignment_id": f"TA-{t['task_id']}-{emp[-3:]}",
+                "task_id": t["task_id"],
+                "store_id": t["store_id"],
+                "employee_id": emp,
+                "assignment_role": "primary" if idx == 0 else "secondary",
+                "planned_start_at": t["planned_start_at"],
+                "planned_end_at": t["planned_end_at"],
+                "assignment_state": "planned",
+                "plan_revision": 1,
+            })
+    return rows
+
+
+def derive_task_skill_requirements(tasks: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Skill needed per task (checked against employee_skills incl. certificate validity)."""
+    rows: list[dict[str, Any]] = []
+    for t in tasks:
+        tid = t["task_id"]
+        if tid.startswith("TSK-PU-"):
+            rows.append({"task_id": tid, "skill_code": "PICKUP", "min_proficiency": 3, "require_valid_cert": True,
+                         "required_count": 1, "all_workers_must_qualify": True})
+        elif tid == "TSK-RCV-003":
+            rows.append({"task_id": tid, "skill_code": "RECEIVING", "min_proficiency": 3, "require_valid_cert": True,
+                         "required_count": 2, "all_workers_must_qualify": True})
+        elif tid == "TSK-FLR-010":
+            rows.append({"task_id": tid, "skill_code": "ELECTRONICS", "min_proficiency": 3, "require_valid_cert": True,
+                         "required_count": 1, "all_workers_must_qualify": True})
+    return rows
+
+
 def write_manifest_and_fixtures(data: dict[str, Any]) -> dict[str, Any]:
     # Ensure directories
     for d in (MASTER_DIR, FIXTURES_DIR, SOP_DOCS_DIR, SCENARIOS_DIR, MANIFESTS_DIR):
@@ -780,6 +823,8 @@ def write_manifest_and_fixtures(data: dict[str, Any]) -> dict[str, Any]:
         "inventory_reservations.json": data["reservations"],
         "task_buckets.json": data["buckets"],
         "task_board_tasks.json": data["tasks"],
+        "task_assignments.json": derive_task_assignments(data["tasks"]),
+        "task_skill_requirements.json": derive_task_skill_requirements(data["tasks"]),
         "shift_publications.json": data["publications"],
     }
     for fname, content in fixtures.items():

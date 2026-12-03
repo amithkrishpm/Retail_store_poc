@@ -1,7 +1,7 @@
 {
   "generator_version": "1.0.0",
   "seed": 42,
-  "generated_at": "2026-12-03T06:42:13.651677+00:00",
+  "generated_at": "2026-12-03T06:58:42.383620+00:00",
   "store_id": "Store-04",
   "demo_date": "2026-11-27",
   "counts": {
@@ -21,6 +21,8 @@
     "fixture_inventory_reservations.json": 8,
     "fixture_task_buckets.json": 10,
     "fixture_task_board_tasks.json": 11,
+    "fixture_task_assignments.json": 11,
+    "fixture_task_skill_requirements.json": 10,
     "fixture_shift_publications.json": 1,
     "sop_documents": 5,
     "sop_sections": 19
