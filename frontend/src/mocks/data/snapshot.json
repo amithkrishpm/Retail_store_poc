@@ -1,0 +1,2127 @@
+{
+ "store": {
+  "store_id": "Store-04",
+  "store_name": "Riverside Mall – Store 04",
+  "timezone": "America/New_York",
+  "city": "Hackensack",
+  "state": "NJ"
+ },
+ "zones": [
+  {
+   "zone_id": "Z-BREAKRM",
+   "zone_name": "Staff Break Room",
+   "zone_type": "break_room"
+  },
+  {
+   "zone_id": "Z-CHECKOUT",
+   "zone_name": "Checkout Counters",
+   "zone_type": "checkout"
+  },
+  {
+   "zone_id": "Z-DOCK-1",
+   "zone_name": "Receiving Dock Bay 1",
+   "zone_type": "receiving_dock"
+  },
+  {
+   "zone_id": "Z-DOCK-2",
+   "zone_name": "Receiving Dock Bay 2",
+   "zone_type": "receiving_dock"
+  },
+  {
+   "zone_id": "Z-FITTING",
+   "zone_name": "Fitting Rooms",
+   "zone_type": "fitting_room"
+  },
+  {
+   "zone_id": "Z-FLOOR-A",
+   "zone_name": "Sales Floor Section A (Apparel)",
+   "zone_type": "sales_floor"
+  },
+  {
+   "zone_id": "Z-FLOOR-B",
+   "zone_name": "Sales Floor Section B (Electronics)",
+   "zone_type": "sales_floor"
+  },
+  {
+   "zone_id": "Z-FLOOR-C",
+   "zone_name": "Sales Floor Section C (Footwear & Acc)",
+   "zone_type": "sales_floor"
+  },
+  {
+   "zone_id": "Z-STOCK-1",
+   "zone_name": "Stockroom Main",
+   "zone_type": "stockroom"
+  },
+  {
+   "zone_id": "Z-STOCK-2",
+   "zone_name": "Stockroom Overflow",
+   "zone_type": "stockroom"
+  }
+ ],
+ "employees": [
+  {
+   "employee_id": "EMP-04-001",
+   "display_name": "Sarah Mitchell",
+   "first_name": "Sarah",
+   "role": "store_manager",
+   "employment_type": "full_time",
+   "email": "sarah.mitchell@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "display_name": "James Rodriguez",
+   "first_name": "James",
+   "role": "shift_lead",
+   "employment_type": "full_time",
+   "email": "james.rodriguez@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-003",
+   "display_name": "Priya Sharma",
+   "first_name": "Priya",
+   "role": "shift_lead",
+   "employment_type": "full_time",
+   "email": "priya.sharma@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-004",
+   "display_name": "Marcus Johnson",
+   "first_name": "Marcus",
+   "role": "associate",
+   "employment_type": "full_time",
+   "email": "marcus.johnson@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-005",
+   "display_name": "Emily Chen",
+   "first_name": "Emily",
+   "role": "associate",
+   "employment_type": "part_time",
+   "email": "emily.chen@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-006",
+   "display_name": "David Kim",
+   "first_name": "David",
+   "role": "associate",
+   "employment_type": "full_time",
+   "email": "david.kim@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-007",
+   "display_name": "Aisha Okafor",
+   "first_name": "Aisha",
+   "role": "associate",
+   "employment_type": "full_time",
+   "email": "aisha.okafor@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-008",
+   "display_name": "Tyler Brooks",
+   "first_name": "Tyler",
+   "role": "associate",
+   "employment_type": "full_time",
+   "email": "tyler.brooks@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-009",
+   "display_name": "Megan Rivera",
+   "first_name": "Megan",
+   "role": "associate",
+   "employment_type": "part_time",
+   "email": "megan.rivera@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-010",
+   "display_name": "Jordan Patel",
+   "first_name": "Jordan",
+   "role": "associate",
+   "employment_type": "part_time",
+   "email": "jordan.patel@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-011",
+   "display_name": "Chloe Nguyen",
+   "first_name": "Chloe",
+   "role": "associate",
+   "employment_type": "part_time",
+   "email": "chloe.nguyen@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-012",
+   "display_name": "Liam O'Brien",
+   "first_name": "Liam",
+   "role": "specialist",
+   "employment_type": "full_time",
+   "email": "liam.o'brien@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-013",
+   "display_name": "Sofia Martinez",
+   "first_name": "Sofia",
+   "role": "seasonal",
+   "employment_type": "part_time",
+   "email": "sofia.martinez@example.invalid"
+  },
+  {
+   "employee_id": "EMP-04-014",
+   "display_name": "Noah Williams",
+   "first_name": "Noah",
+   "role": "seasonal",
+   "employment_type": "part_time",
+   "email": "noah.williams@example.invalid"
+  }
+ ],
+ "skills": [
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "LOSS_PREVENTION",
+   "skill_name": "Loss Prevention",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "RECEIVING",
+   "skill_name": "Receiving",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-001",
+   "skill_code": "RETURNS",
+   "skill_name": "Returns",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "skill_code": "RECEIVING",
+   "skill_name": "Receiving",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-002",
+   "skill_code": "RETURNS",
+   "skill_name": "Returns",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-003",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-003",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-003",
+   "skill_code": "LOSS_PREVENTION",
+   "skill_name": "Loss Prevention",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-003",
+   "skill_code": "VISUAL_MERCH",
+   "skill_name": "Visual Merch",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-004",
+   "skill_code": "ELECTRONICS",
+   "skill_name": "Electronics",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-004",
+   "skill_code": "FORKLIFT",
+   "skill_name": "Forklift",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-004",
+   "skill_code": "RECEIVING",
+   "skill_name": "Receiving",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-005",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-005",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-005",
+   "skill_code": "FITTING_ROOM",
+   "skill_name": "Fitting Room",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-005",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-006",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-006",
+   "skill_code": "ELECTRONICS",
+   "skill_name": "Electronics",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-006",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-007",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-007",
+   "skill_code": "LOSS_PREVENTION",
+   "skill_name": "Loss Prevention",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-007",
+   "skill_code": "RETURNS",
+   "skill_name": "Returns",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-008",
+   "skill_code": "FORKLIFT",
+   "skill_name": "Forklift",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-008",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-008",
+   "skill_code": "RECEIVING",
+   "skill_name": "Receiving",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-009",
+   "skill_code": "FITTING_ROOM",
+   "skill_name": "Fitting Room",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-009",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-009",
+   "skill_code": "VISUAL_MERCH",
+   "skill_name": "Visual Merch",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-010",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-010",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-010",
+   "skill_code": "ELECTRONICS",
+   "skill_name": "Electronics",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-011",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-011",
+   "skill_code": "FITTING_ROOM",
+   "skill_name": "Fitting Room",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-011",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-012",
+   "skill_code": "CUSTOMER_SERVICE",
+   "skill_name": "Customer Service",
+   "proficiency": 4,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-012",
+   "skill_code": "ELECTRONICS",
+   "skill_name": "Electronics",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-012",
+   "skill_code": "LOSS_PREVENTION",
+   "skill_name": "Loss Prevention",
+   "proficiency": 5,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-013",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-013",
+   "skill_code": "FITTING_ROOM",
+   "skill_name": "Fitting Room",
+   "proficiency": 3,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-014",
+   "skill_code": "CASHIER",
+   "skill_name": "Cashier",
+   "proficiency": 2,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  },
+  {
+   "employee_id": "EMP-04-014",
+   "skill_code": "PICKUP",
+   "skill_name": "Pickup",
+   "proficiency": 2,
+   "certified_on": "2025-01-01",
+   "cert_expires": null
+  }
+ ],
+ "roster": [
+  {
+   "assignment_id": "SA-001",
+   "shift_id": "SHIFT-OPEN",
+   "employee_id": "EMP-04-002",
+   "role_during_shift": "shift_lead",
+   "zone_id": "Z-CHECKOUT",
+   "planned_start": "2026-11-27T11:00:00Z",
+   "planned_end": "2026-11-27T20:00:00Z",
+   "break_start": "2026-11-27T15:00:00Z",
+   "break_end": "2026-11-27T15:30:00Z",
+   "status": "active",
+   "available_minutes": 510
+  },
+  {
+   "assignment_id": "SA-002",
+   "shift_id": "SHIFT-OPEN",
+   "employee_id": "EMP-04-004",
+   "role_during_shift": "receiving",
+   "zone_id": "Z-DOCK-1",
+   "planned_start": "2026-11-27T11:00:00Z",
+   "planned_end": "2026-11-27T20:00:00Z",
+   "break_start": "2026-11-27T17:00:00Z",
+   "break_end": "2026-11-27T17:30:00Z",
+   "status": "active",
+   "available_minutes": 510
+  },
+  {
+   "assignment_id": "SA-003",
+   "shift_id": "SHIFT-OPEN",
+   "employee_id": "EMP-04-005",
+   "role_during_shift": "pickup",
+   "zone_id": "Z-FLOOR-A",
+   "planned_start": "2026-11-27T11:00:00Z",
+   "planned_end": "2026-11-27T20:00:00Z",
+   "break_start": "2026-11-27T16:00:00Z",
+   "break_end": "2026-11-27T16:30:00Z",
+   "status": "active",
+   "available_minutes": 510
+  },
+  {
+   "assignment_id": "SA-004",
+   "shift_id": "SHIFT-OPEN",
+   "employee_id": "EMP-04-008",
+   "role_during_shift": "receiving",
+   "zone_id": "Z-DOCK-2",
+   "planned_start": "2026-11-27T11:00:00Z",
+   "planned_end": "2026-11-27T20:00:00Z",
+   "break_start": "2026-11-27T17:15:00Z",
+   "break_end": "2026-11-27T17:45:00Z",
+   "status": "active",
+   "available_minutes": 510
+  },
+  {
+   "assignment_id": "SA-005",
+   "shift_id": "SHIFT-OPEN",
+   "employee_id": "EMP-04-012",
+   "role_during_shift": "floor",
+   "zone_id": "Z-FLOOR-B",
+   "planned_start": "2026-11-27T11:00:00Z",
+   "planned_end": "2026-11-27T20:00:00Z",
+   "break_start": "2026-11-27T15:30:00Z",
+   "break_end": "2026-11-27T16:00:00Z",
+   "status": "active",
+   "available_minutes": 510
+  },
+  {
+   "assignment_id": "SA-006",
+   "shift_id": "SHIFT-MID",
+   "employee_id": "EMP-04-003",
+   "role_during_shift": "shift_lead",
+   "zone_id": "Z-CHECKOUT",
+   "planned_start": "2026-11-27T15:00:00Z",
+   "planned_end": "2026-11-27T23:00:00Z",
+   "break_start": "2026-11-27T19:30:00Z",
+   "break_end": "2026-11-27T20:00:00Z",
+   "status": "scheduled",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-007",
+   "shift_id": "SHIFT-MID",
+   "employee_id": "EMP-04-006",
+   "role_during_shift": "floor",
+   "zone_id": "Z-FLOOR-B",
+   "planned_start": "2026-11-27T15:00:00Z",
+   "planned_end": "2026-11-27T23:00:00Z",
+   "break_start": "2026-11-27T18:00:00Z",
+   "break_end": "2026-11-27T18:30:00Z",
+   "status": "active",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-008",
+   "shift_id": "SHIFT-MID",
+   "employee_id": "EMP-04-009",
+   "role_during_shift": "floor",
+   "zone_id": "Z-FLOOR-A",
+   "planned_start": "2026-11-27T15:00:00Z",
+   "planned_end": "2026-11-27T23:00:00Z",
+   "break_start": "2026-11-27T19:15:00Z",
+   "break_end": "2026-11-27T19:45:00Z",
+   "status": "active",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-009",
+   "shift_id": "SHIFT-MID",
+   "employee_id": "EMP-04-013",
+   "role_during_shift": "fitting_room",
+   "zone_id": "Z-FITTING",
+   "planned_start": "2026-11-27T15:00:00Z",
+   "planned_end": "2026-11-27T23:00:00Z",
+   "break_start": "2026-11-27T18:30:00Z",
+   "break_end": "2026-11-27T19:00:00Z",
+   "status": "called_out",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-010",
+   "shift_id": "SHIFT-CLOSE",
+   "employee_id": "EMP-04-007",
+   "role_during_shift": "returns",
+   "zone_id": "Z-CHECKOUT",
+   "planned_start": "2026-11-27T19:00:00Z",
+   "planned_end": "2026-11-28T03:00:00Z",
+   "break_start": "2026-11-27T22:30:00Z",
+   "break_end": "2026-11-27T23:00:00Z",
+   "status": "scheduled",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-011",
+   "shift_id": "SHIFT-CLOSE",
+   "employee_id": "EMP-04-010",
+   "role_during_shift": "floor",
+   "zone_id": "Z-FLOOR-C",
+   "planned_start": "2026-11-27T19:00:00Z",
+   "planned_end": "2026-11-28T03:00:00Z",
+   "break_start": "2026-11-27T23:00:00Z",
+   "break_end": "2026-11-27T23:30:00Z",
+   "status": "scheduled",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-012",
+   "shift_id": "SHIFT-CLOSE",
+   "employee_id": "EMP-04-011",
+   "role_during_shift": "fitting_room",
+   "zone_id": "Z-FITTING",
+   "planned_start": "2026-11-27T19:00:00Z",
+   "planned_end": "2026-11-28T03:00:00Z",
+   "break_start": "2026-11-27T23:30:00Z",
+   "break_end": "2026-11-28T00:00:00Z",
+   "status": "scheduled",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-013",
+   "shift_id": "SHIFT-CLOSE",
+   "employee_id": "EMP-04-014",
+   "role_during_shift": "cashier",
+   "zone_id": "Z-CHECKOUT",
+   "planned_start": "2026-11-27T19:00:00Z",
+   "planned_end": "2026-11-28T03:00:00Z",
+   "break_start": "2026-11-28T00:00:00Z",
+   "break_end": "2026-11-28T00:30:00Z",
+   "status": "scheduled",
+   "available_minutes": 450
+  },
+  {
+   "assignment_id": "SA-014",
+   "shift_id": "SHIFT-FLEX",
+   "employee_id": "EMP-04-001",
+   "role_during_shift": "store_manager",
+   "zone_id": "Z-CHECKOUT",
+   "planned_start": "2026-11-27T17:00:00Z",
+   "planned_end": "2026-11-28T01:00:00Z",
+   "break_start": "2026-11-27T21:00:00Z",
+   "break_end": "2026-11-27T21:30:00Z",
+   "status": "active",
+   "available_minutes": 450
+  }
+ ],
+ "buckets": [
+  {
+   "bucket_id": "BKT-PICKUP",
+   "bucket_name": "Pickup Orders"
+  },
+  {
+   "bucket_id": "BKT-RECV",
+   "bucket_name": "Receiving & Putaway"
+  },
+  {
+   "bucket_id": "BKT-FLOOR",
+   "bucket_name": "Floor & Replenishment"
+  },
+  {
+   "bucket_id": "BKT-RETURNS",
+   "bucket_name": "Returns & Exchanges"
+  },
+  {
+   "bucket_id": "BKT-LP",
+   "bucket_name": "Loss Prevention"
+  },
+  {
+   "bucket_id": "BKT-COMPLY",
+   "bucket_name": "Compliance & Audits"
+  },
+  {
+   "bucket_id": "BKT-MAINT",
+   "bucket_name": "Maintenance & Facilities"
+  },
+  {
+   "bucket_id": "BKT-VMERCH",
+   "bucket_name": "Visual Merchandising"
+  },
+  {
+   "bucket_id": "BKT-CUST-SVC",
+   "bucket_name": "Customer Service"
+  },
+  {
+   "bucket_id": "BKT-HANDOVER",
+   "bucket_name": "Shift Handover"
+  }
+ ],
+ "tasks": [
+  {
+   "task_id": "TSK-CMP-001",
+   "bucket_id": "BKT-COMPLY",
+   "title": "Morning Store Safety Checklist",
+   "description": "Verify emergency exits and first aid kit inspections.",
+   "status": "completed",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 15,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-FLOOR-A",
+   "assigned_to": "EMP-04-002",
+   "original_due_at": "2026-11-27T12:00:00Z",
+   "due_at": "2026-11-27T12:00:00Z",
+   "planned_start_at": "2026-11-27T11:15:00Z",
+   "planned_end_at": "2026-11-27T11:30:00Z",
+   "source_type": "compliance",
+   "source_reference_id": "CHK-SAFE-01",
+   "checklist_json": null,
+   "sop_id": null,
+   "sop_version_id": null,
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-FLR-010",
+   "bucket_id": "BKT-FLOOR",
+   "title": "Restock Floor Displays in Electronics",
+   "description": "Routine restock of headphone demo units from stockroom.",
+   "status": "not_started",
+   "priority": 5,
+   "original_priority": 5,
+   "estimated_duration_minutes": 20,
+   "required_staff_count": 1,
+   "is_deferrable": true,
+   "zone_id": "Z-FLOOR-B",
+   "assigned_to": "EMP-04-006",
+   "original_due_at": "2026-11-27T22:00:00Z",
+   "due_at": "2026-11-27T22:00:00Z",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T19:15:00Z",
+   "source_type": "manual",
+   "source_reference_id": "ROUTINE-FLR-010",
+   "checklist_json": null,
+   "sop_id": null,
+   "sop_version_id": null,
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-001",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10041",
+   "description": "Pick 1x Apple iPad Air 256GB Space Black (APL-IPAD-AIR-256-BLK) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T18:59:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010011",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-002",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10042",
+   "description": "Pick 1x Apple iPad Air 256GB Sky Blue (APL-IPAD-AIR-256-BLU) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T18:59:00Z",
+   "planned_end_at": "2026-11-27T19:03:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010012",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-003",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10043",
+   "description": "Pick 1x Beats Studio Pro Headphones Black (BTS-STU-PRO-BLK) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T19:03:00Z",
+   "planned_end_at": "2026-11-27T19:07:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010013",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-004",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10044",
+   "description": "Pick 1x Beats Studio Pro Headphones Navy (BTS-STU-PRO-NVY) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T19:07:00Z",
+   "planned_end_at": "2026-11-27T19:11:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010014",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-005",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10045",
+   "description": "Pick 1x Dyson V15 Detect Cordless Vacuum (DYS-V15-DETECT) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T19:11:00Z",
+   "planned_end_at": "2026-11-27T19:15:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010015",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-006",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10046",
+   "description": "Pick 1x Apple Watch SE 44mm Midnight (APL-WTCH-SE-44-MID) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-005",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T19:15:00Z",
+   "planned_end_at": "2026-11-27T19:19:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010016",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-007",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10047",
+   "description": "Pick 1x Apple AirPods Pro 2nd Gen USB-C (APL-AIRPOD-PRO2) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-006",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T18:59:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010017",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-PU-008",
+   "bucket_id": "BKT-PICKUP",
+   "title": "BOPIS Pick & Stage Order #10048",
+   "description": "Pick 1x Samsung Galaxy Buds3 Pro Silver (SMG-GBUDS3-PRO-SLV) and stage at Checkout Counter.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 4,
+   "required_staff_count": 1,
+   "is_deferrable": false,
+   "zone_id": "Z-CHECKOUT",
+   "assigned_to": "EMP-04-006",
+   "original_due_at": "2026-11-27T19:20:00Z",
+   "due_at": "2026-11-27T19:20:00Z",
+   "planned_start_at": "2026-11-27T18:59:00Z",
+   "planned_end_at": "2026-11-27T19:03:00Z",
+   "source_type": "oms_pickup",
+   "source_reference_id": "6001000010018",
+   "checklist_json": null,
+   "sop_id": "SOP-PU-001",
+   "sop_version_id": "SOP-PU-001@v1.2",
+   "plan_revision": 1
+  },
+  {
+   "task_id": "TSK-RCV-003",
+   "bucket_id": "BKT-RECV",
+   "title": "Unload Late Truck ASN-2026-11-27-003",
+   "description": "Unload 16 cases from trailer at Dock Bay 1. Requires 2 certified unloaders.",
+   "status": "not_started",
+   "priority": 1,
+   "original_priority": 1,
+   "estimated_duration_minutes": 30,
+   "required_staff_count": 2,
+   "is_deferrable": false,
+   "zone_id": "Z-DOCK-1",
+   "assigned_to": "EMP-04-004",
+   "original_due_at": "2026-11-27T19:30:00Z",
+   "due_at": "2026-11-27T19:30:00Z",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T19:25:00Z",
+   "source_type": "receiving",
+   "source_reference_id": "ASN-2026-11-27-003",
+   "checklist_json": null,
+   "sop_id": "SOP-RCV-001",
+   "sop_version_id": "SOP-RCV-001@v2.0",
+   "plan_revision": 1
+  }
+ ],
+ "task_assignments": [
+  {
+   "task_assignment_id": "TA-TSK-FLR-010-006",
+   "task_id": "TSK-FLR-010",
+   "employee_id": "EMP-04-006",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T19:15:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-001-005",
+   "task_id": "TSK-PU-001",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T18:59:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-002-005",
+   "task_id": "TSK-PU-002",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:59:00Z",
+   "planned_end_at": "2026-11-27T19:03:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-003-005",
+   "task_id": "TSK-PU-003",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T19:03:00Z",
+   "planned_end_at": "2026-11-27T19:07:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-004-005",
+   "task_id": "TSK-PU-004",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T19:07:00Z",
+   "planned_end_at": "2026-11-27T19:11:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-005-005",
+   "task_id": "TSK-PU-005",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T19:11:00Z",
+   "planned_end_at": "2026-11-27T19:15:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-006-005",
+   "task_id": "TSK-PU-006",
+   "employee_id": "EMP-04-005",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T19:15:00Z",
+   "planned_end_at": "2026-11-27T19:19:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-007-006",
+   "task_id": "TSK-PU-007",
+   "employee_id": "EMP-04-006",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T18:59:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-PU-008-006",
+   "task_id": "TSK-PU-008",
+   "employee_id": "EMP-04-006",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:59:00Z",
+   "planned_end_at": "2026-11-27T19:03:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-RCV-003-004",
+   "task_id": "TSK-RCV-003",
+   "employee_id": "EMP-04-004",
+   "assignment_role": "primary",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T19:25:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  },
+  {
+   "task_assignment_id": "TA-TSK-RCV-003-008",
+   "task_id": "TSK-RCV-003",
+   "employee_id": "EMP-04-008",
+   "assignment_role": "secondary",
+   "planned_start_at": "2026-11-27T18:55:00Z",
+   "planned_end_at": "2026-11-27T19:25:00Z",
+   "assignment_state": "planned",
+   "plan_revision": 1
+  }
+ ],
+ "skill_requirements": [
+  {
+   "task_id": "TSK-FLR-010",
+   "skill_code": "ELECTRONICS",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-001",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-002",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-003",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-004",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-005",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-006",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-007",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-PU-008",
+   "skill_code": "PICKUP",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 1
+  },
+  {
+   "task_id": "TSK-RCV-003",
+   "skill_code": "RECEIVING",
+   "min_proficiency": 3,
+   "require_valid_cert": true,
+   "required_count": 2
+  }
+ ],
+ "shipments": [
+  {
+   "shipment_header_id": 80001,
+   "shipment_nbr": "ASN-2026-11-27-001",
+   "vendor_name": "Nike Distribution Center",
+   "status": "received",
+   "expected_receipt_date": "2026-11-27T12:30:00Z",
+   "actual_arrival_date": "2026-11-27T12:28:00Z",
+   "carrier_code": "FEDEX-FREIGHT",
+   "total_cases": 12,
+   "total_units": 144,
+   "dock_door": "DOCK-1",
+   "processing_status": "complete"
+  },
+  {
+   "shipment_header_id": 80003,
+   "shipment_nbr": "ASN-2026-11-27-003",
+   "vendor_name": "Regional Electronics Logistics",
+   "status": "in_transit",
+   "expected_receipt_date": "2026-11-27T17:30:00Z",
+   "actual_arrival_date": null,
+   "carrier_code": "XPO-LOGISTICS",
+   "total_cases": 16,
+   "total_units": 96,
+   "dock_door": null,
+   "processing_status": "pending"
+  },
+  {
+   "shipment_header_id": 80004,
+   "shipment_nbr": "ASN-2026-11-27-004",
+   "vendor_name": "Footwear Express",
+   "status": "in_transit",
+   "expected_receipt_date": "2026-11-27T20:30:00Z",
+   "actual_arrival_date": null,
+   "carrier_code": "OLD-DOMINION",
+   "total_cases": 10,
+   "total_units": 120,
+   "dock_door": "DOCK-2",
+   "processing_status": "pending"
+  }
+ ],
+ "pickups": [
+  {
+   "fulfillment_order_id": 6001000010041,
+   "order_name": "#100101",
+   "status": "closed",
+   "fulfill_by": "2026-11-27T15:15:00Z",
+   "pickup_ready_at": "2026-11-27T14:00:00Z",
+   "order_total": 69.5
+  },
+  {
+   "fulfillment_order_id": 6001000010042,
+   "order_name": "#100102",
+   "status": "closed",
+   "fulfill_by": "2026-11-27T15:30:00Z",
+   "pickup_ready_at": "2026-11-27T14:00:00Z",
+   "order_total": 330.0
+  },
+  {
+   "fulfillment_order_id": 6001000010043,
+   "order_name": "#100103",
+   "status": "closed",
+   "fulfill_by": "2026-11-27T15:45:00Z",
+   "pickup_ready_at": "2026-11-27T14:00:00Z",
+   "order_total": 55.0
+  },
+  {
+   "fulfillment_order_id": 6001000010044,
+   "order_name": "#100104",
+   "status": "closed",
+   "fulfill_by": "2026-11-27T16:00:00Z",
+   "pickup_ready_at": "2026-11-27T14:00:00Z",
+   "order_total": 65.0
+  },
+  {
+   "fulfillment_order_id": 6001000010045,
+   "order_name": "#100105",
+   "status": "closed",
+   "fulfill_by": "2026-11-27T16:15:00Z",
+   "pickup_ready_at": "2026-11-27T14:00:00Z",
+   "order_total": 35.0
+  },
+  {
+   "fulfillment_order_id": 6001000010011,
+   "order_name": "#10041",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010012,
+   "order_name": "#10042",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010013,
+   "order_name": "#10043",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 349.99
+  },
+  {
+   "fulfillment_order_id": 6001000010014,
+   "order_name": "#10044",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 349.99
+  },
+  {
+   "fulfillment_order_id": 6001000010015,
+   "order_name": "#10045",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010016,
+   "order_name": "#10046",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 249.99
+  },
+  {
+   "fulfillment_order_id": 6001000010017,
+   "order_name": "#10047",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 249.99
+  },
+  {
+   "fulfillment_order_id": 6001000010018,
+   "order_name": "#10048",
+   "status": "open",
+   "fulfill_by": "2026-11-27T19:20:00Z",
+   "pickup_ready_at": null,
+   "order_total": 229.99
+  },
+  {
+   "fulfillment_order_id": 6001000010046,
+   "order_name": "#100106",
+   "status": "open",
+   "fulfill_by": "2026-11-27T21:00:00Z",
+   "pickup_ready_at": null,
+   "order_total": 190.0
+  },
+  {
+   "fulfillment_order_id": 6001000010047,
+   "order_name": "#100107",
+   "status": "open",
+   "fulfill_by": "2026-11-27T21:00:00Z",
+   "pickup_ready_at": null,
+   "order_total": 330.0
+  },
+  {
+   "fulfillment_order_id": 6001000010048,
+   "order_name": "#100108",
+   "status": "open",
+   "fulfill_by": "2026-11-27T21:00:00Z",
+   "pickup_ready_at": null,
+   "order_total": 98.0
+  }
+ ],
+ "inventory": [
+  {
+   "sku": "ADI-SAMBA-OG-10-WHT",
+   "title": "Adidas Samba OG 10 Cloud White",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "ADI-TIRO-PANT-L-BLK",
+   "title": "Adidas Tiro 23 League Pants L Black",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "ADI-UB-22-W-8-BLK",
+   "title": "Adidas Ultraboost 22 Running Shoes W8",
+   "department": "apparel_women",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "APL-AIRPOD-PRO2",
+   "title": "Apple AirPods Pro 2nd Gen USB-C",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "APL-IPAD-AIR-256-BLK",
+   "title": "Apple iPad Air 256GB Space Black",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "APL-IPAD-AIR-256-BLU",
+   "title": "Apple iPad Air 256GB Sky Blue",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "APL-WTCH-SE-44-MID",
+   "title": "Apple Watch SE 44mm Midnight",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "BTS-STU-PRO-BLK",
+   "title": "Beats Studio Pro Headphones Black",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "BTS-STU-PRO-NVY",
+   "title": "Beats Studio Pro Headphones Navy",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "CRX-CLSC-CLG-9-BLK",
+   "title": "Crocs Classic Clog 9 Black",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "DYS-PURIF-TP07-WHT",
+   "title": "Dyson Purifier Cool TP07 White",
+   "department": "home",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "DYS-V15-DETECT",
+   "title": "Dyson V15 Detect Cordless Vacuum",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "HSL-LTLAM-BKPK-BLK",
+   "title": "Herschel Little America Backpack 25L",
+   "department": "accessories",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "KRG-KSLIM-BRWR",
+   "title": "Keurig K-Slim Single Serve Brewer",
+   "department": "home",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "LLL-ALN-PANT-6-BLK",
+   "title": "Lululemon Align High-Rise Pant 25\" 6",
+   "department": "apparel_women",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "LVI-501-ORIG-30-32",
+   "title": "Levi's 501 Original Fit Jeans 30x32",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "LVI-501-ORIG-32-34",
+   "title": "Levi's 501 Original Fit Jeans 32x34",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NB-574-9-GRY",
+   "title": "New Balance 574 Core 9 Grey",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-AF1-LOW-10-WHT",
+   "title": "Nike Air Force 1 '07 Low 10 White",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-AF1-LOW-9-WHT",
+   "title": "Nike Air Force 1 '07 Low 9 White",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-BRSLA-DUFF-GRY",
+   "title": "Nike Brasilia Medium Duffel Bag Grey",
+   "department": "accessories",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-DRI-FIT-TEE-L-NVY",
+   "title": "Nike Dri-FIT Legend Tee L Navy",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 35,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "NKE-DRI-FIT-TEE-M-BLK",
+   "title": "Nike Dri-FIT Legend Tee M Black",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 35,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "NKE-DRI-FIT-TEE-S-RSE",
+   "title": "Nike Dri-FIT One Luxe Tee S Rose",
+   "department": "apparel_women",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-DUNK-LOW-11-PND",
+   "title": "Nike Dunk Low Retro 11 Panda",
+   "department": "footwear",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "NKE-ELMNT-HOOD-XL-GRY",
+   "title": "Nike Club Fleece Hoodie XL Grey",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "RBN-AVTR-GLD",
+   "title": "Ray-Ban Aviator Classic Gold",
+   "department": "accessories",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "RBN-WFR-CLB-BLK",
+   "title": "Ray-Ban Classic Wayfarer Club Black",
+   "department": "accessories",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "SMG-GBUDS3-PRO-SLV",
+   "title": "Samsung Galaxy Buds3 Pro Silver",
+   "department": "electronics",
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 36,
+   "active_reserved_sellable": 1,
+   "available_to_promise": 35
+  },
+  {
+   "sku": "SMPL-SNSR-SOAP-9-ST",
+   "title": "simplehuman Sensor Pump 9 oz Steel",
+   "department": "home",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "TNF-NUTPS-JKT-M-BLK",
+   "title": "The North Face 1996 Nuptse Jacket M",
+   "department": "apparel_men",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "TNF-NUTPS-JKT-S-RSE",
+   "title": "The North Face Nuptse Jacket S Rose",
+   "department": "apparel_women",
+   "zone_id": "Z-FLOOR-A",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  },
+  {
+   "sku": "YET-RAMB-26-BLK",
+   "title": "YETI Rambler 26 oz Bottle Black",
+   "department": "home",
+   "zone_id": "Z-FLOOR-C",
+   "sellable_on_hand": 65,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 65
+  }
+ ],
+ "sop_documents": [
+  {
+   "version_id": "SOP-LP-001@v1.5",
+   "sop_id": "SOP-LP-001",
+   "title": "Electronic Article Surveillance (EAS) Alarm Response",
+   "process_area": "loss_prevention",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate",
+    "specialist"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-PU-001@v1.2",
+   "sop_id": "SOP-PU-001",
+   "title": "BOPIS Normal Pick & Stage Protocol",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-PU-002@v2.1",
+   "sop_id": "SOP-PU-002",
+   "title": "Missing Item During Pickup Fulfillment",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-PU-003@v1.0",
+   "sop_id": "SOP-PU-003",
+   "title": "Customer Pickup Hold & Return-to-Shelf Policy",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-RCV-001@v2.0",
+   "sop_id": "SOP-RCV-001",
+   "title": "Standard Dock Receiving Procedure",
+   "process_area": "receiving",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  }
+ ],
+ "sop_sections": [
+  {
+   "section_id": "SOP-LP-001@v1.5#S01",
+   "sop_id": "SOP-LP-001",
+   "version_id": "SOP-LP-001@v1.5",
+   "section_anchor": "S01",
+   "section_title": "Customer Greeting & Approach",
+   "body_text": "When EAS tower sounds: approach customer with a polite greeting. Assume tag deactivation oversight.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-LP-001@v1.5#S02",
+   "sop_id": "SOP-LP-001",
+   "version_id": "SOP-LP-001@v1.5",
+   "section_anchor": "S02",
+   "section_title": "Receipt & Bag Check",
+   "body_text": "Ask customer politely: 'May we inspect your receipt to ensure the cashier deactivated all tags?' Check receipt line by line.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-LP-001@v1.5#S03",
+   "sop_id": "SOP-LP-001",
+   "version_id": "SOP-LP-001@v1.5",
+   "section_anchor": "S03",
+   "section_title": "De-escalation & Incident Log",
+   "body_text": "Never physically touch or detain customer. If customer refuses and departs, note description and record LP incident in log.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-001@v1.2#S01",
+   "sop_id": "SOP-PU-001",
+   "version_id": "SOP-PU-001@v1.2",
+   "section_anchor": "S01",
+   "section_title": "Order Queue & Priority Order",
+   "body_text": "Review open pickup tasks in Planner. Pick in order of earliest promised fulfillment deadline.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-001@v1.2#S02",
+   "sop_id": "SOP-PU-001",
+   "version_id": "SOP-PU-001@v1.2",
+   "section_anchor": "S02",
+   "section_title": "Optimal Pick Path",
+   "body_text": "Follow sequential zone routing: Sales Floor A -> B -> C -> Stockroom. Pick exact SKU match including color and size.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-001@v1.2#S03",
+   "sop_id": "SOP-PU-001",
+   "version_id": "SOP-PU-001@v1.2",
+   "section_anchor": "S03",
+   "section_title": "Item Verification & Scan",
+   "body_text": "Scan product barcode. If barcode matches order line, place into clean tote bag with order tag.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-001@v1.2#S04",
+   "sop_id": "SOP-PU-001",
+   "version_id": "SOP-PU-001@v1.2",
+   "section_anchor": "S04",
+   "section_title": "Staging at Pickup Counter",
+   "body_text": "Place tote on staged shelf in Checkout Zone. Mark fulfillment order as 'Ready for Pickup' in Shopify POS, triggering customer SMS.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-PU-002@v2.1#S01",
+   "sop_id": "SOP-PU-002",
+   "version_id": "SOP-PU-002@v2.1",
+   "section_anchor": "S01",
+   "section_title": "Thorough Search Protocol",
+   "body_text": "If product is not found at primary shelf tag: inspect adjacent facing, top-stock riser, fitting room return rack, and recent arrival staging.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-002@v2.1#S02",
+   "sop_id": "SOP-PU-002",
+   "version_id": "SOP-PU-002@v2.1",
+   "section_anchor": "S02",
+   "section_title": "System Stock & Recent Sales Check",
+   "body_text": "Check inventory handheld for recent register transactions, in-transit transfers, or reserved items.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-002@v2.1#S03",
+   "sop_id": "SOP-PU-002",
+   "version_id": "SOP-PU-002@v2.1",
+   "section_anchor": "S03",
+   "section_title": "Report Blocker & Escalation",
+   "body_text": "If unresolved after 3 minutes: open task in Planner, report Blocker with reason 'item_not_found', specify exact SKU and zone. Do not cancel order or write off inventory without Lead approval.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-002@v2.1#S04",
+   "sop_id": "SOP-PU-002",
+   "version_id": "SOP-PU-002@v2.1",
+   "section_anchor": "S04",
+   "section_title": "Customer Communication & Resolution",
+   "body_text": "Shift Lead reviews blocker, authorizes backroom deep-search, offers pre-approved substitute variant if accepted by customer, or initiates refund.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-PU-003@v1.0#S01",
+   "sop_id": "SOP-PU-003",
+   "version_id": "SOP-PU-003@v1.0",
+   "section_anchor": "S01",
+   "section_title": "48-Hour Reservation Window",
+   "body_text": "Orders marked 'Ready for Pickup' remain reserved at staging shelves for exactly 48 hours.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-003@v1.0#S02",
+   "sop_id": "SOP-PU-003",
+   "version_id": "SOP-PU-003@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Automated Customer Reminders",
+   "body_text": "System generates 24-hour reminder SMS and 44-hour final notice prior to reservation expiration.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-003@v1.0#S03",
+   "sop_id": "SOP-PU-003",
+   "version_id": "SOP-PU-003@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Return to Shelf Protocol",
+   "body_text": "After 48 hours without collection, Lead authorizes release. Associate returns items to floor/stockroom and system releases reservation.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RCV-001@v2.0#S01",
+   "sop_id": "SOP-RCV-001",
+   "version_id": "SOP-RCV-001@v2.0",
+   "section_anchor": "S01",
+   "section_title": "Pre-Arrival Preparation",
+   "body_text": "Verify dock doors are clear, inspect safety barriers, confirm pallet jack availability, and check WMS expected schedule.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-RCV-001@v2.0#S02",
+   "sop_id": "SOP-RCV-001",
+   "version_id": "SOP-RCV-001@v2.0",
+   "section_anchor": "S02",
+   "section_title": "Truck Check-In & Manifest Review",
+   "body_text": "Check driver credentials, sign bill of lading arrival timestamp, inspect trailer seals, and log dock door assignment in WMS.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-RCV-001@v2.0#S03",
+   "sop_id": "SOP-RCV-001",
+   "version_id": "SOP-RCV-001@v2.0",
+   "section_anchor": "S03",
+   "section_title": "Unload Protocol & Unloader Protection",
+   "body_text": "Maintain minimum two qualified material handlers in dock zone throughout powered equipment unloading. Never reassign dock staff during active unload operations.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RCV-001@v2.0#S04",
+   "sop_id": "SOP-RCV-001",
+   "version_id": "SOP-RCV-001@v2.0",
+   "section_anchor": "S04",
+   "section_title": "RF Scan & Discrepancy Reporting",
+   "body_text": "Scan carton LPN barcodes against ASN line items. Immediately quarantine overages, shortages, or damaged units.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-RCV-001@v2.0#S05",
+   "sop_id": "SOP-RCV-001",
+   "version_id": "SOP-RCV-001@v2.0",
+   "section_anchor": "S05",
+   "section_title": "Staging & Putaway Completion",
+   "body_text": "Transport accepted cartons to designated stockroom or sales floor putaway zones. Confirm putaway transaction in WMS to release inventory.",
+   "order_index": 5
+  }
+ ],
+ "rules": [
+  {
+   "rule_id": "RULE-001",
+   "rule_name": "Protect Unloading Crew",
+   "rule_description": "Keep the minimum unloading crew on the dock for the protection window once a truck is at the dock.",
+   "rule_type": "capacity_protection",
+   "is_hard_constraint": true,
+   "policy_version": "1.0.0",
+   "priority_order": 1
+  },
+  {
+   "rule_id": "RULE-002",
+   "rule_name": "Pickup Deadline Guard",
+   "rule_description": "Escalate pickup orders approaching their pickup deadline.",
+   "rule_type": "deadline_enforcement",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 2
+  },
+  {
+   "rule_id": "RULE-003",
+   "rule_name": "Minimum Floor Coverage",
+   "rule_description": "Never drop floor coverage below the configured minimum headcount.",
+   "rule_type": "safety_minimum",
+   "is_hard_constraint": true,
+   "policy_version": "1.0.0",
+   "priority_order": 3
+  },
+  {
+   "rule_id": "RULE-004",
+   "rule_name": "Break Stagger",
+   "rule_description": "Stagger breaks so consecutive breaks are separated by a minimum gap.",
+   "rule_type": "break_compliance",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 4
+  },
+  {
+   "rule_id": "RULE-005",
+   "rule_name": "Skill Coverage",
+   "rule_description": "Only assign work to employees whose required certification is valid at task time.",
+   "rule_type": "skill_requirement",
+   "is_hard_constraint": true,
+   "policy_version": "1.0.0",
+   "priority_order": 5
+  },
+  {
+   "rule_id": "RULE-006",
+   "rule_name": "Blocker Auto-Escalate",
+   "rule_description": "Escalate blockers that stay unacknowledged beyond the configured time.",
+   "rule_type": "priority_escalation",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 6
+  },
+  {
+   "rule_id": "RULE-007",
+   "rule_name": "Compliance Overdue",
+   "rule_description": "Flag compliance checklists still open after the daily cut-off time.",
+   "rule_type": "compliance_overdue",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 7
+  },
+  {
+   "rule_id": "RULE-008",
+   "rule_name": "LP Alert Response",
+   "rule_description": "Respond to loss-prevention incidents at or above the trigger severity.",
+   "rule_type": "lp_response",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 8
+  },
+  {
+   "rule_id": "RULE-009",
+   "rule_name": "Inventory Variance",
+   "rule_description": "Flag inventory variance above the strict threshold.",
+   "rule_type": "inventory_variance",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 9
+  },
+  {
+   "rule_id": "RULE-010",
+   "rule_name": "Overtime Warning",
+   "rule_description": "Warn when an employee's remaining weekly minutes fall below the threshold.",
+   "rule_type": "overtime_warning",
+   "is_hard_constraint": false,
+   "policy_version": "1.0.0",
+   "priority_order": 10
+  }
+ ],
+ "heartbeats": [
+  {
+   "source_system": "inventory_sys",
+   "last_observed_at": "2026-11-27T14:00:00Z",
+   "freshness_threshold_minutes": 10
+  },
+  {
+   "source_system": "oms_shopify",
+   "last_observed_at": "2026-11-27T14:00:00Z",
+   "freshness_threshold_minutes": 10
+  },
+  {
+   "source_system": "planner",
+   "last_observed_at": "2026-11-27T14:00:00Z",
+   "freshness_threshold_minutes": 10
+  },
+  {
+   "source_system": "roster",
+   "last_observed_at": "2026-11-27T14:00:00Z",
+   "freshness_threshold_minutes": 10
+  },
+  {
+   "source_system": "wms_oracle",
+   "last_observed_at": "2026-11-27T14:00:00Z",
+   "freshness_threshold_minutes": 10
+  }
+ ],
+ "clock": {
+  "logical_now": "2026-11-27T14:00:00Z",
+  "mode": "paused",
+  "snapshot_version": 1
+ },
+ "users": [
+  {
+   "user_id": "USR-EMP-04-001",
+   "employee_id": "EMP-04-001",
+   "app_role": "lead",
+   "is_demo_admin": true
+  },
+  {
+   "user_id": "USR-EMP-04-002",
+   "employee_id": "EMP-04-002",
+   "app_role": "lead",
+   "is_demo_admin": true
+  },
+  {
+   "user_id": "USR-EMP-04-003",
+   "employee_id": "EMP-04-003",
+   "app_role": "lead",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-004",
+   "employee_id": "EMP-04-004",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-005",
+   "employee_id": "EMP-04-005",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-006",
+   "employee_id": "EMP-04-006",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-007",
+   "employee_id": "EMP-04-007",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-008",
+   "employee_id": "EMP-04-008",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-009",
+   "employee_id": "EMP-04-009",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-010",
+   "employee_id": "EMP-04-010",
+   "app_role": "associate",
+   "is_demo_admin": false
+  },
+  {
+   "user_id": "USR-EMP-04-011",
+   "employee_id": "EMP-04-011",
+   "app_role": "associate",
+   "is_demo_admin": false
+  }
+ ]
+}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
+
+@layer base {
+  html {
+    font-family: theme(fontFamily.sans);
+    color: theme(colors.ink);
+    background: theme(colors.canvas);
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "ss01";
+  }
+  body {
+    min-height: 100dvh;
+  }
+  :focus-visible {
+    outline: 3px solid theme(colors.info);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: theme(colors.orange-tint);
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  .bg-gradient-orange-red {
+    background-image: linear-gradient(100deg, theme(colors.orange) 0%, theme(colors.red) 100%);
+  }
+  .bg-gradient-red-maroon {
+    background-image: linear-gradient(100deg, theme(colors.red) 0%, theme(colors.maroon) 100%);
+  }
+  .bg-gradient-maroon-deep {
+    background-image: linear-gradient(100deg, theme(colors.maroon) 0%, theme(colors.maroon-deep) 100%);
+  }
+  .bg-gradient-brand {
+    background-image: linear-gradient(
+      135deg,
+      theme(colors.orange) 0%,
+      theme(colors.red) 45%,
+      theme(colors.maroon-deep) 100%
+    );
+  }
+  .divider-dotted {
+    background-image: radial-gradient(circle, theme(colors.stone-deep) 1px, transparent 1.5px);
+    background-size: 8px 4px;
+    background-repeat: repeat-x;
+    height: 4px;
+  }
+  .divider-dotted-inverse {
+    background-image: radial-gradient(circle, color-mix(in srgb, theme(colors.white) 60%, transparent) 1px, transparent 1.5px);
+    background-size: 8px 4px;
+    background-repeat: repeat-x;
+    height: 4px;
+  }
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, theme(colors.maroon) 14%, transparent) 0 6px,
+      transparent 6px 12px
+    );
+  }
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: theme(colors.stone) transparent;
+  }
+}
+
+:root {
+  --rail-w: 0px;
+}
+@media (min-width: 768px) {
+  :root {
+    --rail-w: 72px;
+  }
+}
+@media (min-width: 1100px) {
+  :root {
+    --rail-w: 248px;
+  }
+}
+
+@keyframes flash-new {
+  from {
+    background-color: theme(colors.orange-tint);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+.flash-new {
+  animation: flash-new 1.6s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

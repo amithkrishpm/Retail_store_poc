@@ -17,6 +17,8 @@ node_modules/
 frontend/dist/
 frontend/playwright-report/
 frontend/test-results/
+frontend/walkthrough-shots/
+*.tsbuildinfo
 
 # OS / editor
 .DS_Store

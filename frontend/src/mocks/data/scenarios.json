@@ -1,0 +1,41 @@
+{
+  "scenarios": [
+    {
+      "scenario_id": "inbound_delay",
+      "name": "Late inbound truck during the pickup peak",
+      "description": "A delayed truck checks in at the dock while customer pickups are due. The protected unloading crew cannot help with pickups.",
+      "calm_at": "2026-11-27T18:40:00Z",
+      "event_at": "2026-11-27T18:55:00Z",
+      "trigger": { "shipment_id": "ASN-2026-11-27-003", "dock": "DOCK-1", "task_id": "TSK-RCV-003" },
+      "pickup_bucket": "BKT-PICKUP"
+    }
+  ],
+  "feed_labels": {
+    "oms_shopify": "Order system",
+    "wms_oracle": "Receiving system",
+    "planner": "Task board",
+    "roster": "Roster",
+    "inventory_sys": "Inventory"
+  },
+  "blocker_reasons": [
+    { "code": "item_not_found", "label": "Item not found" },
+    { "code": "item_damaged", "label": "Item is damaged" },
+    { "code": "wrong_location", "label": "Item is in the wrong location" },
+    { "code": "equipment", "label": "Equipment problem" },
+    { "code": "safety", "label": "Safety concern" },
+    { "code": "other", "label": "Something else" }
+  ],
+  "reject_reasons": [
+    { "code": "wrong_priority", "label": "Wrong priority" },
+    { "code": "staff_unavailable", "label": "Staff not actually available" },
+    { "code": "data_wrong", "label": "The data is wrong" },
+    { "code": "handled_manually", "label": "I will handle it manually" },
+    { "code": "other", "label": "Other" }
+  ],
+  "constraint_options": [
+    { "code": "no_defer_floor", "label": "Do not defer floor tasks" },
+    { "code": "manager_off_floor", "label": "Keep the Store Manager off the floor" },
+    { "code": "min_moves", "label": "Move as few people as possible" }
+  ],
+  "demo_password": "g10x-demo-only"
+}
