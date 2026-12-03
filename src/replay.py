@@ -10,9 +10,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from psycopg2.extensions import connection as PgConnection
-
-from src.db import get_conn
+from src.db import PgConnection, get_conn
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCENARIOS_DIR = REPO_ROOT / "scenarios"
