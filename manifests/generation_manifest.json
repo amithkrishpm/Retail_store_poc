@@ -1,0 +1,28 @@
+{
+  "generator_version": "1.0.0",
+  "seed": 42,
+  "generated_at": "2026-12-01T05:50:46.810017+00:00",
+  "store_id": "Store-04",
+  "demo_date": "2026-11-27",
+  "counts": {
+    "master_store.json": 1,
+    "master_store_zones.json": 10,
+    "master_products.json": 33,
+    "master_uom_conversions.json": 66,
+    "master_entity_mappings.json": 132,
+    "fixture_oms_orders.json": 22,
+    "fixture_oms_fulfillment_orders.json": 22,
+    "fixture_oms_line_items.json": 22,
+    "fixture_wms_shipments.json": 3,
+    "fixture_roster_employees.json": 14,
+    "fixture_roster_shifts.json": 5,
+    "fixture_roster_assignments.json": 14,
+    "fixture_store_inventory.json": 33,
+    "fixture_inventory_reservations.json": 8,
+    "fixture_task_buckets.json": 10,
+    "fixture_task_board_tasks.json": 11,
+    "fixture_shift_publications.json": 1,
+    "sop_documents": 5,
+    "sop_sections": 19
+  }
+}

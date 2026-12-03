@@ -1,0 +1,15 @@
+{
+  "store_id": "Store-04",
+  "store_name": "Riverside Mall \u2013 Store 04",
+  "timezone": "America/New_York",
+  "address_line1": "100 Riverside Mall Way",
+  "city": "Hackensack",
+  "state": "NJ",
+  "zip": "07601",
+  "store_type": "Full-line",
+  "operating_open_time": "06:00:00",
+  "operating_close_time": "22:00:00",
+  "trading_open_time": "09:00:00",
+  "trading_close_time": "21:00:00",
+  "created_at": "2026-09-28T06:00:00-05:00"
+}

@@ -1,0 +1,52 @@
+[
+  [
+    "BKT-PICKUP",
+    "Pickup Orders",
+    1
+  ],
+  [
+    "BKT-RECV",
+    "Receiving & Putaway",
+    2
+  ],
+  [
+    "BKT-FLOOR",
+    "Floor & Replenishment",
+    3
+  ],
+  [
+    "BKT-RETURNS",
+    "Returns & Exchanges",
+    4
+  ],
+  [
+    "BKT-LP",
+    "Loss Prevention",
+    5
+  ],
+  [
+    "BKT-COMPLY",
+    "Compliance & Audits",
+    6
+  ],
+  [
+    "BKT-MAINT",
+    "Maintenance & Facilities",
+    7
+  ],
+  [
+    "BKT-VMERCH",
+    "Visual Merchandising",
+    8
+  ],
+  [
+    "BKT-CUST-SVC",
+    "Customer Service",
+    9
+  ],
+  [
+    "BKT-HANDOVER",
+    "Shift Handover",
+    10
+  ]
+]

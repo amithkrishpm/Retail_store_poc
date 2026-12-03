@@ -1,0 +1,47 @@
+[
+  {
+    "shift_id": "SHIFT-OPEN",
+    "shift_name": "Opening Shift",
+    "shift_date": "2026-11-27",
+    "start": "2026-11-27T06:00:00-05:00",
+    "end": "2026-11-27T14:00:00-05:00",
+    "min_headcount": 4,
+    "break_minutes": 30
+  },
+  {
+    "shift_id": "SHIFT-MID",
+    "shift_name": "Mid-Day Shift",
+    "shift_date": "2026-11-27",
+    "start": "2026-11-27T10:00:00-05:00",
+    "end": "2026-11-27T18:00:00-05:00",
+    "min_headcount": 4,
+    "break_minutes": 30
+  },
+  {
+    "shift_id": "SHIFT-CLOSE",
+    "shift_name": "Closing Shift",
+    "shift_date": "2026-11-27",
+    "start": "2026-11-27T14:00:00-05:00",
+    "end": "2026-11-27T22:00:00-05:00",
+    "min_headcount": 4,
+    "break_minutes": 30
+  },
+  {
+    "shift_id": "SHIFT-RECV",
+    "shift_name": "Receiving Window",
+    "shift_date": "2026-11-27",
+    "start": "2026-11-27T11:00:00-05:00",
+    "end": "2026-11-27T15:00:00-05:00",
+    "min_headcount": 2,
+    "break_minutes": 0
+  },
+  {
+    "shift_id": "SHIFT-FLEX",
+    "shift_name": "Flex Floor Coverage",
+    "shift_date": "2026-11-27",
+    "start": "2026-11-27T12:00:00-05:00",
+    "end": "2026-11-27T20:00:00-05:00",
+    "min_headcount": 1,
+    "break_minutes": 30
+  }
+]

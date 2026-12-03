@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    container_name: store_ops_poc_demo_pg
+    environment:
+      POSTGRES_DB: store_ops_poc_demo
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: demo_local_only
+    ports:
+      - "55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d store_ops_poc_demo"]
+      interval: 5s
+      timeout: 5s
+      retries: 5

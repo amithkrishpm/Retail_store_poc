@@ -1,0 +1,926 @@
+[
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "store",
+    "native_id": "shop-004",
+    "scope_key": "GLOBAL",
+    "canonical_id": "Store-04"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "store",
+    "native_id": "RCV-04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "Store-04"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "store",
+    "native_id": "PLAN-STORE-04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "Store-04"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "store",
+    "native_id": "North-4",
+    "scope_key": "GLOBAL",
+    "canonical_id": "Store-04"
+  },
+  {
+    "source_system": "sop_sharepoint",
+    "entity_type": "store",
+    "native_id": "SITE-RIVERSIDE",
+    "scope_key": "GLOBAL",
+    "canonical_id": "Store-04"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-APL-IPAD-AIR-256-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-APL-IPAD-AIR-256-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-APL-IPAD-AIR-256-BLU",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLU"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLU"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-APL-IPAD-AIR-256-BLU",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-IPAD-AIR-256-BLU"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-BTS-STU-PRO-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-BTS-STU-PRO-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-BTS-STU-PRO-NVY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-NVY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-NVY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-BTS-STU-PRO-NVY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "BTS-STU-PRO-NVY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-DYS-V15-DETECT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-V15-DETECT"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E05",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-V15-DETECT"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-DYS-V15-DETECT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-V15-DETECT"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-APL-WTCH-SE-44-MID",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-WTCH-SE-44-MID"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E06",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-WTCH-SE-44-MID"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-APL-WTCH-SE-44-MID",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-WTCH-SE-44-MID"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-APL-AIRPOD-PRO2",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-AIRPOD-PRO2"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E07",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-AIRPOD-PRO2"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-APL-AIRPOD-PRO2",
+    "scope_key": "GLOBAL",
+    "canonical_id": "APL-AIRPOD-PRO2"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-SMG-GBUDS3-PRO-SLV",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-SLV"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E08",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-SLV"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-SMG-GBUDS3-PRO-SLV",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-SLV"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-DRI-FIT-TEE-L-NVY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-L-NVY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-L-NVY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-DRI-FIT-TEE-L-NVY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-L-NVY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-DRI-FIT-TEE-M-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-M-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-M-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-DRI-FIT-TEE-M-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-M-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-LVI-501-ORIG-32-34",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-32-34"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-32-34"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-LVI-501-ORIG-32-34",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-32-34"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-LVI-501-ORIG-30-32",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-30-32"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-30-32"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-LVI-501-ORIG-30-32",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LVI-501-ORIG-30-32"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-TNF-NUTPS-JKT-M-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-M-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M05",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-M-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-TNF-NUTPS-JKT-M-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-M-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-ADI-TIRO-PANT-L-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-TIRO-PANT-L-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M06",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-TIRO-PANT-L-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-ADI-TIRO-PANT-L-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-TIRO-PANT-L-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-ELMNT-HOOD-XL-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-ELMNT-HOOD-XL-GRY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-M07",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-ELMNT-HOOD-XL-GRY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-ELMNT-HOOD-XL-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-ELMNT-HOOD-XL-GRY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-DRI-FIT-TEE-S-RSE",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-S-RSE"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-W01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-S-RSE"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-DRI-FIT-TEE-S-RSE",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DRI-FIT-TEE-S-RSE"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-ADI-UB-22-W-8-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-UB-22-W-8-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-W02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-UB-22-W-8-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-ADI-UB-22-W-8-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-UB-22-W-8-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-TNF-NUTPS-JKT-S-RSE",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-S-RSE"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-W03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-S-RSE"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-TNF-NUTPS-JKT-S-RSE",
+    "scope_key": "GLOBAL",
+    "canonical_id": "TNF-NUTPS-JKT-S-RSE"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-LLL-ALN-PANT-6-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LLL-ALN-PANT-6-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-W04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LLL-ALN-PANT-6-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-LLL-ALN-PANT-6-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "LLL-ALN-PANT-6-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-AF1-LOW-10-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-10-WHT"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-10-WHT"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-AF1-LOW-10-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-10-WHT"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-AF1-LOW-9-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-9-WHT"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-9-WHT"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-AF1-LOW-9-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-AF1-LOW-9-WHT"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NB-574-9-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NB-574-9-GRY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NB-574-9-GRY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NB-574-9-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NB-574-9-GRY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-ADI-SAMBA-OG-10-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-SAMBA-OG-10-WHT"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-SAMBA-OG-10-WHT"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-ADI-SAMBA-OG-10-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "ADI-SAMBA-OG-10-WHT"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-DUNK-LOW-11-PND",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DUNK-LOW-11-PND"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F05",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DUNK-LOW-11-PND"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-DUNK-LOW-11-PND",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-DUNK-LOW-11-PND"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-CRX-CLSC-CLG-9-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "CRX-CLSC-CLG-9-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-F06",
+    "scope_key": "GLOBAL",
+    "canonical_id": "CRX-CLSC-CLG-9-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-CRX-CLSC-CLG-9-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "CRX-CLSC-CLG-9-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-RBN-WFR-CLB-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-WFR-CLB-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-A01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-WFR-CLB-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-RBN-WFR-CLB-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-WFR-CLB-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-RBN-AVTR-GLD",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-AVTR-GLD"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-A02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-AVTR-GLD"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-RBN-AVTR-GLD",
+    "scope_key": "GLOBAL",
+    "canonical_id": "RBN-AVTR-GLD"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-HSL-LTLAM-BKPK-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "HSL-LTLAM-BKPK-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-A03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "HSL-LTLAM-BKPK-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-HSL-LTLAM-BKPK-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "HSL-LTLAM-BKPK-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-NKE-BRSLA-DUFF-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-BRSLA-DUFF-GRY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-A04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-BRSLA-DUFF-GRY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-NKE-BRSLA-DUFF-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "NKE-BRSLA-DUFF-GRY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-DYS-PURIF-TP07-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-PURIF-TP07-WHT"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-H01",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-PURIF-TP07-WHT"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-DYS-PURIF-TP07-WHT",
+    "scope_key": "GLOBAL",
+    "canonical_id": "DYS-PURIF-TP07-WHT"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-KRG-KSLIM-BRWR",
+    "scope_key": "GLOBAL",
+    "canonical_id": "KRG-KSLIM-BRWR"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-H02",
+    "scope_key": "GLOBAL",
+    "canonical_id": "KRG-KSLIM-BRWR"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-KRG-KSLIM-BRWR",
+    "scope_key": "GLOBAL",
+    "canonical_id": "KRG-KSLIM-BRWR"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-YET-RAMB-26-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "YET-RAMB-26-BLK"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-H03",
+    "scope_key": "GLOBAL",
+    "canonical_id": "YET-RAMB-26-BLK"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-YET-RAMB-26-BLK",
+    "scope_key": "GLOBAL",
+    "canonical_id": "YET-RAMB-26-BLK"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
+    "native_id": "SHOP-SMPL-SNSR-SOAP-9-ST",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMPL-SNSR-SOAP-9-ST"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-H04",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMPL-SNSR-SOAP-9-ST"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-SMPL-SNSR-SOAP-9-ST",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMPL-SNSR-SOAP-9-ST"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-001",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-001"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-001",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-001"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-002",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-002"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-002",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-002"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-003",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-003"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-003",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-003"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-004",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-004"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-004",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-004"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-005",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-005"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-005",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-005"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-006",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-006"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-006",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-006"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-007",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-007"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-007",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-007"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-008",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-008"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-008",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-008"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-009",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-009"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-009",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-009"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-010",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-010"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-010",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-010"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-011",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-011"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-011",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-011"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-012",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-012"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-012",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-012"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-013",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-013"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-013",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-013"
+  },
+  {
+    "source_system": "roster",
+    "entity_type": "employee",
+    "native_id": "W-EMP-04-014",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-014"
+  },
+  {
+    "source_system": "planner",
+    "entity_type": "employee",
+    "native_id": "USR-EMP-04-014",
+    "scope_key": "GLOBAL",
+    "canonical_id": "EMP-04-014"
+  }
+]

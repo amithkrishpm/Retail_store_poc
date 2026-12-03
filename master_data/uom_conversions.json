@@ -1,0 +1,464 @@
+[
+  {
+    "product_id": "PRD-E01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E05",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E05",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E06",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E06",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E07",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E07",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E08",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E08",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M05",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M05",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M06",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M06",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M07",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-M07",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-W04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F05",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F05",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F06",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-F06",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 12,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-A04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H01",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H01",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H02",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H02",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H03",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H03",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H04",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-H04",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  }
+]

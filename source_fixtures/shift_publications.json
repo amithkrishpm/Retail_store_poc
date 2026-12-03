@@ -1,0 +1,27 @@
+[
+  {
+    "publication_id": "PUB-001",
+    "store_id": "Store-04",
+    "shift_id": "SHIFT-OPEN",
+    "published_by": "EMP-04-002",
+    "published_at": "2026-11-27T06:15:00-05:00",
+    "revision": 1,
+    "task_snapshot": [
+      "TSK-PU-001",
+      "TSK-PU-002",
+      "TSK-PU-003",
+      "TSK-PU-004",
+      "TSK-PU-005",
+      "TSK-PU-006",
+      "TSK-PU-007",
+      "TSK-PU-008",
+      "TSK-FLR-010",
+      "TSK-RCV-003",
+      "TSK-CMP-001"
+    ],
+    "trigger_event": "shift_start",
+    "notes": "Initial morning published shift schedule.",
+    "status": "active",
+    "idempotency_key": "IDEMP-PUB-001-REV1"
+  }
+]

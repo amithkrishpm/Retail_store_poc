@@ -1,0 +1,83 @@
+[
+  {
+    "sop_id": "SOP-RCV-001",
+    "version_id": "SOP-RCV-001@v2.0",
+    "title": "Standard Dock Receiving Procedure",
+    "process_area": "receiving",
+    "document_status": "approved",
+    "scope_type": "global",
+    "applicable_roles": [
+      "shift_lead",
+      "associate"
+    ],
+    "version": "v2.0",
+    "file_name": "SOP-RCV-001.md",
+    "content_sha256": "710b561321212f887e27b782c6b7507ed71bb46cd434d3abec955793704e991b",
+    "sections_count": 5
+  },
+  {
+    "sop_id": "SOP-PU-001",
+    "version_id": "SOP-PU-001@v1.2",
+    "title": "BOPIS Normal Pick & Stage Protocol",
+    "process_area": "pickup_fulfillment",
+    "document_status": "approved",
+    "scope_type": "global",
+    "applicable_roles": [
+      "shift_lead",
+      "associate"
+    ],
+    "version": "v1.2",
+    "file_name": "SOP-PU-001.md",
+    "content_sha256": "f336824a40b63f63e4c1a927d3599831c2e2e262598f830ac40e425edacbd005",
+    "sections_count": 4
+  },
+  {
+    "sop_id": "SOP-PU-002",
+    "version_id": "SOP-PU-002@v2.1",
+    "title": "Missing Item During Pickup Fulfillment",
+    "process_area": "pickup_fulfillment",
+    "document_status": "approved",
+    "scope_type": "global",
+    "applicable_roles": [
+      "shift_lead",
+      "associate"
+    ],
+    "version": "v2.1",
+    "file_name": "SOP-PU-002.md",
+    "content_sha256": "fec8e9e65e1ee7817c1c114a0800f2e69ccb836cd78e41c8fa6a187ecc2e7f8e",
+    "sections_count": 4
+  },
+  {
+    "sop_id": "SOP-PU-003",
+    "version_id": "SOP-PU-003@v1.0",
+    "title": "Customer Pickup Hold & Return-to-Shelf Policy",
+    "process_area": "pickup_fulfillment",
+    "document_status": "approved",
+    "scope_type": "global",
+    "applicable_roles": [
+      "shift_lead",
+      "associate"
+    ],
+    "version": "v1.0",
+    "file_name": "SOP-PU-003.md",
+    "content_sha256": "4949dbb5986d7343107f7b82e40a38ae62f9172c1674cf6d3aa6a5bc17744ae9",
+    "sections_count": 3
+  },
+  {
+    "sop_id": "SOP-LP-001",
+    "version_id": "SOP-LP-001@v1.5",
+    "title": "Electronic Article Surveillance (EAS) Alarm Response",
+    "process_area": "loss_prevention",
+    "document_status": "approved",
+    "scope_type": "global",
+    "applicable_roles": [
+      "shift_lead",
+      "associate",
+      "specialist"
+    ],
+    "version": "v1.5",
+    "file_name": "SOP-LP-001.md",
+    "content_sha256": "6e63ef0e9d01bced9946a95b5fc2ac9df08d87b6570fbe28d7d7e9c657d15157",
+    "sections_count": 3
+  }
+]

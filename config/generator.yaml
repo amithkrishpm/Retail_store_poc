@@ -1,0 +1,29 @@
+generator_version: "1.0.0"
+default_seed: 42
+store_id: "Store-04"
+store_timezone: "America/New_York"
+demo_date: "2026-11-27"
+history_days: 7
+operating_window:
+  start: "06:00"
+  end: "22:00"
+trading_hours:
+  open: "09:00"
+  close: "21:00"
+volumes:
+  products: 110
+  employees: 14
+  orders: 165
+  shipments: 10
+  background_tasks: 36
+  sop_documents: 15
+  lp_incidents: 6
+assortment:
+  departments:
+    - electronics
+    - apparel_men
+    - apparel_women
+    - footwear
+    - accessories
+    - home
+  food_handling_in_scope: false

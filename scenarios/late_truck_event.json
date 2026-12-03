@@ -1,0 +1,20 @@
+{
+  "contract_version": "1.0",
+  "event_id": "evt-wms-000103",
+  "source_system": "wms_oracle",
+  "source_entity_type": "shipment",
+  "source_record_id": "ASN-2026-11-27-003",
+  "native_store_id": "RCV-04",
+  "event_type": "shipment_checkin",
+  "source_revision": 2,
+  "event_time": "2026-11-27T13:55:00-05:00",
+  "available_at": "2026-11-27T13:55:00-05:00",
+  "correlation_id": "corr-asn-003",
+  "payload": {
+    "shipment_nbr": "ASN-2026-11-27-003",
+    "facility_code": "RCV-04",
+    "status": "at_dock",
+    "expected_receipt_date": "2026-11-27T12:30:00-05:00",
+    "actual_arrival_date": "2026-11-27T13:55:00-05:00"
+  }
+}

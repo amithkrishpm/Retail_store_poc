@@ -1,0 +1,316 @@
+[
+  {
+    "id": "EMP-04-001",
+    "first": "Sarah",
+    "last": "Mitchell",
+    "role": "store_manager",
+    "max_h": 40,
+    "skills": [
+      [
+        "CASHIER",
+        5
+      ],
+      [
+        "RECEIVING",
+        5
+      ],
+      [
+        "PICKUP",
+        5
+      ],
+      [
+        "RETURNS",
+        5
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        5
+      ],
+      [
+        "LOSS_PREVENTION",
+        5
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-002",
+    "first": "James",
+    "last": "Rodriguez",
+    "role": "shift_lead",
+    "max_h": 40,
+    "skills": [
+      [
+        "CASHIER",
+        4
+      ],
+      [
+        "RECEIVING",
+        4
+      ],
+      [
+        "PICKUP",
+        4
+      ],
+      [
+        "RETURNS",
+        4
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-003",
+    "first": "Priya",
+    "last": "Sharma",
+    "role": "shift_lead",
+    "max_h": 40,
+    "skills": [
+      [
+        "CASHIER",
+        4
+      ],
+      [
+        "VISUAL_MERCH",
+        4
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        4
+      ],
+      [
+        "LOSS_PREVENTION",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-004",
+    "first": "Marcus",
+    "last": "Johnson",
+    "role": "associate",
+    "max_h": 40,
+    "skills": [
+      [
+        "RECEIVING",
+        5
+      ],
+      [
+        "FORKLIFT",
+        5
+      ],
+      [
+        "ELECTRONICS",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-005",
+    "first": "Emily",
+    "last": "Chen",
+    "role": "associate",
+    "max_h": 32,
+    "skills": [
+      [
+        "CASHIER",
+        4
+      ],
+      [
+        "PICKUP",
+        4
+      ],
+      [
+        "FITTING_ROOM",
+        4
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-006",
+    "first": "David",
+    "last": "Kim",
+    "role": "associate",
+    "max_h": 35,
+    "skills": [
+      [
+        "ELECTRONICS",
+        4
+      ],
+      [
+        "PICKUP",
+        4
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-007",
+    "first": "Aisha",
+    "last": "Okafor",
+    "role": "associate",
+    "max_h": 40,
+    "skills": [
+      [
+        "CASHIER",
+        4
+      ],
+      [
+        "RETURNS",
+        4
+      ],
+      [
+        "LOSS_PREVENTION",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-008",
+    "first": "Tyler",
+    "last": "Brooks",
+    "role": "associate",
+    "max_h": 40,
+    "skills": [
+      [
+        "RECEIVING",
+        4
+      ],
+      [
+        "FORKLIFT",
+        4
+      ],
+      [
+        "PICKUP",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-009",
+    "first": "Megan",
+    "last": "Rivera",
+    "role": "associate",
+    "max_h": 25,
+    "skills": [
+      [
+        "VISUAL_MERCH",
+        4
+      ],
+      [
+        "FITTING_ROOM",
+        4
+      ],
+      [
+        "PICKUP",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-010",
+    "first": "Jordan",
+    "last": "Patel",
+    "role": "associate",
+    "max_h": 30,
+    "skills": [
+      [
+        "CASHIER",
+        4
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        4
+      ],
+      [
+        "ELECTRONICS",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-011",
+    "first": "Chloe",
+    "last": "Nguyen",
+    "role": "associate",
+    "max_h": 20,
+    "skills": [
+      [
+        "CASHIER",
+        3
+      ],
+      [
+        "FITTING_ROOM",
+        3
+      ],
+      [
+        "PICKUP",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-012",
+    "first": "Liam",
+    "last": "O'Brien",
+    "role": "specialist",
+    "max_h": 40,
+    "skills": [
+      [
+        "ELECTRONICS",
+        5
+      ],
+      [
+        "LOSS_PREVENTION",
+        5
+      ],
+      [
+        "CUSTOMER_SERVICE",
+        4
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-013",
+    "first": "Sofia",
+    "last": "Martinez",
+    "role": "seasonal",
+    "max_h": 20,
+    "skills": [
+      [
+        "CASHIER",
+        3
+      ],
+      [
+        "FITTING_ROOM",
+        3
+      ]
+    ]
+  },
+  {
+    "id": "EMP-04-014",
+    "first": "Noah",
+    "last": "Williams",
+    "role": "seasonal",
+    "max_h": 20,
+    "skills": [
+      [
+        "CASHIER",
+        2
+      ],
+      [
+        "PICKUP",
+        2
+      ]
+    ]
+  }
+]

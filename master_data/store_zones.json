@@ -1,0 +1,62 @@
+[
+  {
+    "zone_id": "Z-FLOOR-A",
+    "zone_name": "Sales Floor Section A (Apparel)",
+    "zone_type": "sales_floor",
+    "capacity_staff": 8
+  },
+  {
+    "zone_id": "Z-FLOOR-B",
+    "zone_name": "Sales Floor Section B (Electronics)",
+    "zone_type": "sales_floor",
+    "capacity_staff": 6
+  },
+  {
+    "zone_id": "Z-FLOOR-C",
+    "zone_name": "Sales Floor Section C (Footwear & Acc)",
+    "zone_type": "sales_floor",
+    "capacity_staff": 6
+  },
+  {
+    "zone_id": "Z-STOCK-1",
+    "zone_name": "Stockroom Main",
+    "zone_type": "stockroom",
+    "capacity_staff": 6
+  },
+  {
+    "zone_id": "Z-STOCK-2",
+    "zone_name": "Stockroom Overflow",
+    "zone_type": "stockroom",
+    "capacity_staff": 4
+  },
+  {
+    "zone_id": "Z-DOCK-1",
+    "zone_name": "Receiving Dock Bay 1",
+    "zone_type": "receiving_dock",
+    "capacity_staff": 4
+  },
+  {
+    "zone_id": "Z-DOCK-2",
+    "zone_name": "Receiving Dock Bay 2",
+    "zone_type": "receiving_dock",
+    "capacity_staff": 4
+  },
+  {
+    "zone_id": "Z-FITTING",
+    "zone_name": "Fitting Rooms",
+    "zone_type": "fitting_room",
+    "capacity_staff": 3
+  },
+  {
+    "zone_id": "Z-CHECKOUT",
+    "zone_name": "Checkout Counters",
+    "zone_type": "checkout",
+    "capacity_staff": 8
+  },
+  {
+    "zone_id": "Z-BREAKRM",
+    "zone_name": "Staff Break Room",
+    "zone_type": "break_room",
+    "capacity_staff": 10
+  }
+]

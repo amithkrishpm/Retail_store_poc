@@ -1,0 +1,64 @@
+policy_version: "1.0.0"
+workweek:
+  start_day: "Sunday"
+  max_weekly_minutes: 2400
+  unpaid_break_deducted: true
+freshness_thresholds_minutes:
+  oms_shopify: 10
+  wms_oracle: 10
+  planner: 10
+  roster: 10
+  inventory: 10
+golden_scenario:
+  pickup_task_duration_minutes: 4
+  pickup_horizon_minutes: 30
+  protected_dock_staff_count: 2
+  protected_dock_window_minutes: 30
+  minimum_floor_staff_count: 2
+rules:
+  RULE-001:
+    name: "Protect Unloading Crew"
+    horizon_minutes: 30
+    min_unloading_staff: 2
+    dock_protection_minutes: 30
+    hard_constraint: true
+  RULE-002:
+    name: "Pickup Deadline Guard"
+    due_within_minutes: 20
+    escalate_priority: 1
+    hard_constraint: false
+  RULE-003:
+    name: "Minimum Floor Coverage"
+    min_floor_staff: 2
+    hard_constraint: true
+  RULE-004:
+    name: "Break Stagger"
+    min_gap_minutes: 10
+    hard_constraint: false
+  RULE-005:
+    name: "Skill Coverage"
+    require_valid_certification: true
+    hard_constraint: true
+  RULE-006:
+    name: "Blocker Auto-Escalate"
+    unacknowledged_minutes: 15
+    hard_constraint: false
+  RULE-007:
+    name: "Compliance Overdue"
+    cutoff_time: "10:00"
+    hard_constraint: false
+  RULE-008:
+    name: "LP Alert Response"
+    trigger_severity: "critical"
+    hard_constraint: false
+  RULE-009:
+    name: "Inventory Variance"
+    strict_variance_threshold: 5
+    hard_constraint: false
+  RULE-010:
+    name: "Overtime Warning"
+    remaining_minutes_threshold: 120
+    hard_constraint: false
+sop_policies:
+  noshow_hold_hours: 48
+  require_approved_status: true
