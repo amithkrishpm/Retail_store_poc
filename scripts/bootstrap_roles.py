@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from psycopg import sql  # noqa: E402
 
-from src.db import get_conn  # noqa: E402
+from src.db import get_admin_conn  # noqa: E402
 
 ROLES = {
     "store_app": "STORE_APP_PASSWORD",
@@ -25,7 +25,7 @@ ROLES = {
 
 
 def main() -> None:
-    with get_conn(autocommit=True) as conn:
+    with get_admin_conn(autocommit=True) as conn:
         for role, env_name in ROLES.items():
             password = os.environ.get(env_name)
             if not password:

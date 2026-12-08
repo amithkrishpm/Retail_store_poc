@@ -1,0 +1,28 @@
+# Maps store tasks to SOP documents for associate task help (section bodies are authoritative).
+by_task_id:
+  TSK-RCV-003: [SOP-RCV-002, SOP-RCV-001, SOP-RCV-004]
+  TSK-FLR-010: [SOP-FLR-001]
+  TSK-CMP-001: [SOP-CMP-001]
+by_bucket_id:
+  BKT-PICKUP: [SOP-PU-001, SOP-PU-004, SOP-PU-005, SOP-PU-002]
+by_title_regex:
+  - pattern: "(?i)pick.*stage|bopis"
+    sops: [SOP-PU-001, SOP-PU-004, SOP-PU-005]
+  - pattern: "(?i)restock|floor display"
+    sops: [SOP-FLR-001]
+  - pattern: "(?i)safety checklist"
+    sops: [SOP-CMP-001]
+  - pattern: "(?i)unload|truck|asn"
+    sops: [SOP-RCV-002, SOP-RCV-004]
+by_blocker_reason:
+  item_not_found: [SOP-PU-004, SOP-PU-002]
+  item_damaged: [SOP-PU-002]
+  wrong_location: [SOP-PU-004]
+  equipment: [SOP-RCV-004, SOP-LEAD-002]
+  safety: [SOP-RCV-004, SOP-CMP-001]
+intent_keywords:
+  how_to: [how, do, perform, stage, pick, unload, restock, check, start]
+  missing_item: [find, missing, not found, wrong location, cannot locate, can't find]
+  can_i_defer: [defer, postpone, later, delay, skip]
+  who_to_tell: [who, tell, escalate, manager, report, blocker]
+  what_next: [next, first, should, now]

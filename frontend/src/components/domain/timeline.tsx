@@ -1,5 +1,5 @@
 import { Flag, List, Rows3 } from "lucide-react";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import type { Tone, TimelineView } from "@/lib/api/types";
 import { fmtTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -8,6 +8,12 @@ const LABEL_W = 188;
 const LANE_H = 46;
 const AXIS_H = 30;
 const MIN = 60_000;
+
+function ms(iso: string | null | undefined): number | null {
+  if (!iso) return null;
+  const n = new Date(iso).getTime();
+  return Number.isNaN(n) ? null : n;
+}
 
 const BAR: Record<Tone, string> = {
   risk: "fill-red",
@@ -28,6 +34,9 @@ export function ShiftTimeline({
   zoomHours: 1 | 2 | 4;
   className?: string;
 }) {
+  const uid = useId().replace(/:/g, "");
+  const hatchId = `tl-hatch-${uid}`;
+  const breakId = `tl-break-${uid}`;
   const [asList, setAsList] = useState(false);
   const [width, setWidth] = useState(900);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -38,8 +47,11 @@ export function ShiftTimeline({
     ro.observe(el);
     return () => ro.disconnect();
   }, [asList]);
-  const ws = new Date(view.window_start).getTime();
-  const we = new Date(view.window_end).getTime();
+  const ws = ms(view.window_start);
+  const we = ms(view.window_end);
+  if (ws === null || we === null) {
+    return <p className="rounded-button border border-stone bg-sand px-4 py-6 text-center text-[14px] text-ink-muted">Timeline data is not available right now.</p>;
+  }
   const span = zoomHours * 60 * MIN;
   const anchor = nowMs ?? ws + (we - ws) / 2;
   let start = anchor - span * 0.3;
@@ -56,12 +68,14 @@ export function ShiftTimeline({
     for (const l of view.lanes) {
       const bars = l.bars.filter((b) => !b.ghost).sort((a, b) => a.start.localeCompare(b.start));
       const rowEnds: number[] = [];
-      const placed = bars.map((b) => {
-        const s0 = new Date(b.start).getTime();
+      const placed = bars.flatMap((b) => {
+        const s0 = ms(b.start);
+        const e0 = ms(b.end);
+        if (s0 === null || e0 === null) return [];
         let row = rowEnds.findIndex((e) => e <= s0);
         if (row === -1) row = rowEnds.length;
-        rowEnds[row] = new Date(b.end).getTime();
-        return { b, row };
+        rowEnds[row] = e0;
+        return [{ b, row }];
       });
       const rows = Math.min(2, Math.max(1, rowEnds.length));
       placed.forEach(({ b, row }) => out.set(`${l.lane_id}|${b.task_id}`, { row: Math.min(row, 1), rows }));
@@ -69,13 +83,21 @@ export function ShiftTimeline({
     return out;
   }, [view.lanes]);
   const height = AXIS_H + lanes.length * LANE_H + 8;
-  const tickStep = zoomHours === 1 ? 10 : zoomHours === 2 ? 15 : 30;
-  const ticks = useMemo(() => {
+  /** Wider labels need fewer ticks so times do not overlap on narrow dashboards. */
+  const { ticks } = useMemo(() => {
+    const stepsMin: number[] = zoomHours === 1 ? [10, 15, 30] : zoomHours === 2 ? [15, 30, 60] : [30, 60];
+    const minPx = 76;
+    const maxTicks = Math.max(3, Math.floor(plotW / minPx));
+    let step = stepsMin[0] ?? 30;
+    for (const candidate of stepsMin) {
+      step = candidate;
+      if (span / (candidate * MIN) <= maxTicks) break;
+    }
     const out: number[] = [];
-    const first = Math.ceil(start / (tickStep * MIN)) * tickStep * MIN;
-    for (let t = first; t <= end; t += tickStep * MIN) out.push(t);
-    return out;
-  }, [start, end, tickStep]);
+    const first = Math.ceil(start / (step * MIN)) * step * MIN;
+    for (let t = first; t <= end; t += step * MIN) out.push(t);
+    return { ticks: out };
+  }, [start, end, span, plotW, zoomHours]);
 
   return (
     <div className={cn("relative", className)}>
@@ -118,11 +140,11 @@ export function ShiftTimeline({
         <div className="scrollbar-thin overflow-x-auto" ref={boxRef}>
           <svg width={width} height={height} role="img" aria-label="Shift timeline. Use View as list for a text version." className="block">
             <defs>
-              <pattern id="tl-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <pattern id={hatchId} width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
                 <rect width="8" height="8" className="fill-maroon/[0.06]" />
                 <line x1="0" y1="0" x2="0" y2="8" className="stroke-maroon/30" strokeWidth="3" />
               </pattern>
-              <pattern id="tl-break" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+              <pattern id={breakId} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
                 <line x1="0" y1="0" x2="0" y2="6" className="stroke-stone" strokeWidth="2" />
               </pattern>
             </defs>
@@ -143,34 +165,34 @@ export function ShiftTimeline({
                     {l.label}
                   </text>
                   <text x={12} y={y + 36} className="fill-ink-muted text-[11px]">
-                    {l.sublabel.length > 30 ? `${l.sublabel.slice(0, 29)}…` : l.sublabel}
+                    {(l.sublabel ?? "").length > 30 ? `${(l.sublabel ?? "").slice(0, 29)}…` : (l.sublabel ?? "")}
                   </text>
                   {l.breaks.map((b) => {
-                    const b0 = new Date(b.start).getTime();
-                    const b1 = new Date(b.end).getTime();
-                    if (b1 < start || b0 > end) return null;
+                    const b0 = ms(b.start);
+                    const b1 = ms(b.end);
+                    if (b0 === null || b1 === null || b1 < start || b0 > end) return null;
                     return (
                       <g key={b.start}>
-                        <rect x={clampX(b0)} y={y + 8} width={Math.max(0, clampX(b1) - clampX(b0))} height={LANE_H - 16} rx={6} fill="url(#tl-break)" className="stroke-stone" />
+                        <rect x={clampX(b0)} y={y + 8} width={Math.max(0, clampX(b1) - clampX(b0))} height={LANE_H - 16} rx={6} fill={`url(#${breakId})`} className="stroke-stone" />
                         <title>Break {fmtTime(b.start)}–{fmtTime(b.end)}</title>
                       </g>
                     );
                   })}
                   {l.protected.map((p) => {
-                    const p0 = new Date(p.start).getTime();
-                    const p1 = new Date(p.end).getTime();
-                    if (p1 < start || p0 > end) return null;
+                    const p0 = ms(p.start);
+                    const p1 = ms(p.end);
+                    if (p0 === null || p1 === null || p1 < start || p0 > end) return null;
                     return (
                       <g key={p.start}>
-                        <rect x={clampX(p0)} y={y + 3} width={Math.max(0, clampX(p1) - clampX(p0))} height={LANE_H - 6} rx={8} fill="url(#tl-hatch)" className="stroke-maroon/40" strokeDasharray="4 3" />
+                        <rect x={clampX(p0)} y={y + 3} width={Math.max(0, clampX(p1) - clampX(p0))} height={LANE_H - 6} rx={8} fill={`url(#${hatchId})`} className="stroke-maroon/40" strokeDasharray="4 3" />
                         <title>{p.label}</title>
                       </g>
                     );
                   })}
                   {l.bars.map((b) => {
-                    const b0 = new Date(b.start).getTime();
-                    const b1 = new Date(b.end).getTime();
-                    if (b1 < start || b0 > end) return null;
+                    const b0 = ms(b.start);
+                    const b1 = ms(b.end);
+                    if (b0 === null || b1 === null || b1 < start || b0 > end) return null;
                     const bx = clampX(b0);
                     const bw = Math.max(4, clampX(b1) - bx - 2);
                     const { row, rows } = b.ghost ? { row: 0, rows: 1 } : (stack.get(`${l.lane_id}|${b.task_id}`) ?? { row: 0, rows: 1 });
@@ -206,8 +228,8 @@ export function ShiftTimeline({
               );
             })}
             {view.deadlines.map((d) => {
-              const t = new Date(d.at).getTime();
-              if (t < start || t > end) return null;
+              const t = ms(d.at);
+              if (t === null || t < start || t > end) return null;
               return (
                 <g key={d.at}>
                   <line x1={x(t)} x2={x(t)} y1={AXIS_H - 4} y2={height} className="stroke-maroon" strokeWidth={1.5} strokeDasharray="6 4" />

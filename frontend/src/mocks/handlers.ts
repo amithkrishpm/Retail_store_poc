@@ -2,7 +2,7 @@
 import { HttpResponse, delay, http } from "msw";
 import type { ApproveRequest, Modification, PresenterStep } from "@/lib/api/types";
 import { type MockState, SCENARIOS, freshState, loadState, logicalMs, logicalNow, nextId, saveState, transact } from "./db";
-import { addEvent, applyApproval, createProposal, detect, iso, ms, notify, scenarioById, situationAnalysis, staleFeeds, task, taskAssignees, validate } from "./engine";
+import { addEvent, applyApproval, createProposal, detect, employee, iso, ms, notify, scenarioById, situationAnalysis, staleFeeds, task, taskAssignees, validate } from "./engine";
 import { explainProposal, explainSituation, taskHelp } from "./lumix";
 import {
   blockerView,
@@ -95,7 +95,7 @@ export const handlers = [
   http.get(`${B}/auth/config`, async () => {
     const s = loadState();
     const accounts = s.snapshot.users
-      .filter((u) => ["EMP-04-001", "EMP-04-002", "EMP-04-005", "EMP-04-006"].includes(u.employee_id))
+      .filter((u) => ["EMP-04-001", "EMP-04-005", "EMP-04-006"].includes(u.employee_id))
       .map((u) => {
         const v = sessionView(s, u.employee_id);
         return { email: s.snapshot.employees.find((e) => e.employee_id === u.employee_id)!.email, display_name: v.display_name, role_label: v.role_label, role: v.role };
@@ -165,7 +165,8 @@ export const handlers = [
   http.get(`${B}/timeline`, async ({ request }) => {
     await think(80, 220);
     const u = new URL(request.url);
-    return ok(timelineView(loadState(), u.searchParams.get("proposal_id"), (u.searchParams.get("view") as "current") ?? "current"));
+    const view = (u.searchParams.get("view") || "current") as "current" | "before" | "after";
+    return ok(timelineView(loadState(), u.searchParams.get("proposal_id"), view));
   }),
 
   // ---------------------------------------------------------------- situations
@@ -443,6 +444,8 @@ export const handlers = [
       if (roleOf(s, emp) !== "lead" && !taskAssignees(s, t).includes(emp)) return problem(403, "FORBIDDEN_TASK", "This task is not assigned to you.");
       if (params.action === "complete") {
         t.status = "completed";
+        t.remaining_duration_minutes = 0;
+        t.percent_complete = 100;
         addEvent(s, null, "task", "Task completed", `${t.title}`, s.snapshot.employees.find((e) => e.employee_id === emp)?.display_name ?? emp);
       } else if (params.action === "ack") {
         t.acknowledged_by = [...new Set([...(t.acknowledged_by ?? []), emp])];
@@ -484,8 +487,11 @@ export const handlers = [
         s.flags.blocker_seen = true;
         if (b.status === "open") b.status = "acknowledged";
         if (sit) {
-          sit.status = "replanning";
-          addEvent(s, sit.situation_id, "replanning", "Replan requested", [...(body.constraints ?? []), body.note].filter(Boolean).join(" · ") || "Blocker as constraint", lead);
+          const pid = createProposal(s, sit.situation_id, body.constraints ?? [], null);
+          sit.status = "proposed";
+          addEvent(s, sit.situation_id, "proposed", "Replan requested", body.note || "Plan options built", lead);
+          emit("proposal_ready", { situation_id: sit.situation_id, proposal_id: pid, blocker_id: b.blocker_id });
+          return ok({ ...blockerView(s, b), proposal_id: pid });
         }
       }
       if (sit) sit.updated_at = logicalNow(s);
@@ -536,13 +542,87 @@ export const handlers = [
     await think();
     const s = loadState();
     const inbound = s.situations.find((x) => x.type === "inbound_delay");
-    const risk = new Set(inbound && !s.publications.length ? (situationAnalysis(s, inbound.situation_id)?.atRisk.map((t) => t.source_reference_id) ?? []) : []);
-    return ok(
-      s.snapshot.pickups.map((o) => {
-        const t = s.tasks.find((x) => x.source_reference_id === String(o.fulfillment_order_id));
-        return { order_id: String(o.fulfillment_order_id), order_name: o.order_name, status: o.status, promise_at: o.fulfill_by, exposure: o.order_total, task_id: t?.task_id ?? null, at_risk: risk.has(String(o.fulfillment_order_id)) };
-      }),
-    );
+    const analysis = inbound && !s.publications.length ? situationAnalysis(s, inbound.situation_id) : null;
+    const risk = new Set(analysis?.atRisk.map((t) => t.source_reference_id) ?? []);
+    const conflictName = analysis?.conflictPerson ? employee(s, analysis.conflictPerson)?.display_name : null;
+    const dockEnd = analysis?.dock.planned_end_at;
+    type InvRow = (typeof s.snapshot.inventory)[0] & { brand_name?: string; retail_price?: number };
+    const pickupLine = (fid: string | number) =>
+      (s.snapshot as { pickup_lines?: { fulfillment_order_id: number; sku: string; product_title: string; variant_title?: string }[] }).pickup_lines?.find(
+        (ln) => String(ln.fulfillment_order_id) === String(fid),
+      );
+    const pickupTask = (orderName: string, fid: string | number) => {
+      const id = String(fid);
+      let t = s.tasks.find((x) => x.source_reference_id === id);
+      if (!t) {
+        const hint = orderName.replace(/^#/, "");
+        t = s.tasks.find((x) => hint && (x.title ?? "").includes(hint));
+      }
+      return t;
+    };
+    const productFromTask = (t: (typeof s.tasks)[0] | undefined) => {
+      const desc = t?.description ?? "";
+      let m = /Pick\s+\d+x\s+(.+?)\s+\(/i.exec(desc);
+      if (m) return m[1].trim();
+      m = /Pick\s+\d+x\s+(.+?)\s+and\s+stage/i.exec(desc);
+      if (m) return m[1].trim();
+      return t?.title?.replace("BOPIS Pick & Stage ", "") ?? null;
+    };
+    const substituteSkus = (sku: string) => {
+      const ref = s.snapshot.inventory.find((i) => i.sku === sku) as InvRow | undefined;
+      if (!ref?.parent_style) return [];
+      const { parent_style: style, brand_name: brand, department: dept, retail_price: price } = ref;
+      return s.snapshot.inventory
+        .filter((i) => {
+          const r = i as InvRow;
+          if (r.sku === sku) return false;
+          if (r.parent_style !== style) return false;
+          if (brand && r.brand_name !== brand) return false;
+          if (dept && r.department !== dept) return false;
+          if (price != null && r.retail_price !== price) return false;
+          return (r.available_to_promise ?? r.sellable_on_hand ?? 0) >= 1;
+        })
+        .map((i) => i.sku);
+    };
+    const rows = s.snapshot.pickups.map((o) => {
+      const t = pickupTask(o.order_name, o.fulfillment_order_id);
+      const line = pickupLine(o.fulfillment_order_id);
+      const atRisk = risk.has(String(o.fulfillment_order_id));
+      const assigneeId = t?.assigned_to ?? (t ? taskAssignees(s, t)[0] : undefined);
+      const assigneeName = assigneeId ? employee(s, assigneeId)?.display_name : null;
+      let sku = line?.sku ?? null;
+      if (!sku && t?.description) {
+        const sm = /\(([A-Z0-9-]+)\)/.exec(t.description);
+        if (sm) sku = sm[1];
+      }
+      const product_line = line?.product_title ?? productFromTask(t);
+      const subs = sku ? substituteSkus(sku) : [];
+      const substitute_sku = subs[0] ?? null;
+      const substitute_product_line = substitute_sku ? s.snapshot.inventory.find((i) => i.sku === substitute_sku)?.title ?? null : null;
+      const riskReason =
+        atRisk && conflictName
+          ? `${assigneeName ?? conflictName} is on the protected unloading crew through ${dockEnd ?? "the late truck window"}; this order may miss the promise time unless the plan is approved.`
+          : null;
+      return {
+        order_id: String(o.fulfillment_order_id),
+        order_name: o.order_name,
+        status: o.status,
+        promise_at: o.fulfill_by,
+        exposure: o.order_total,
+        task_id: t?.task_id ?? null,
+        at_risk: atRisk,
+        sku,
+        product_line,
+        variant_line: line?.variant_title ?? null,
+        substitute_sku,
+        substitute_product_line,
+        assignee_name: assigneeName,
+        task_description: t?.description ?? null,
+        risk_reason: riskReason,
+      };
+    });
+    rows.sort((a, b) => (a.at_risk === b.at_risk ? 0 : a.at_risk ? -1 : 1) || a.promise_at.localeCompare(b.promise_at));
+    return ok(rows);
   }),
   http.get(`${B}/inventory`, async () => {
     await think();
@@ -579,6 +659,7 @@ export const handlers = [
       s.snapshot.sop_documents
         .filter((d) => d.document_status === "approved")
         .map((d) => ({
+          sop_id: d.sop_id,
           version_id: d.version_id,
           sop_title: d.title,
           version_label: d.version_id.split("@")[1] ?? "",
@@ -606,6 +687,60 @@ export const handlers = [
     });
   }),
   http.post(`${B}/assistant/feedback`, async () => new HttpResponse(null, { status: 204 })),
+  http.get(`${B}/assistant/briefing`, () =>
+    HttpResponse.json({
+      status: "answered",
+      blocks: [
+        {
+          kind: "paragraph",
+          text: "Good morning — the store is on plan; nothing needs your decision right now. Here is the numbered rundown.",
+        },
+        {
+          kind: "steps",
+          items: [
+            "Situations & decisions: There are no open situations or pending plans.",
+            "Staffing: 12 associates on shift now; 1 call-out: Sofia Martinez.",
+            "Customer pickups: Tracked customer pickups: 8 orders (0 completed, 8 open), due at 2:20 PM; none at risk.",
+            "Inbound: ASN-2026-11-27-003 from Regional Electronics: at_dock, checked in at 1:55 PM (25 minutes late).",
+            "Sales: Today so far: $24,000 net sales from 340 transactions. That is 26% of the $92,000 Black Friday target.",
+            "All source data feeds are fresh.",
+          ],
+        },
+      ],
+      briefing: {
+        headline: "Store is on plan — nothing needs your decision.",
+        tone: "ok",
+        as_of: "9:00 AM",
+        tiles: [
+          { key: "pickups", label: "Customer pickups", value: "8 of 8 on track", detail: "due 2:20 PM", tone: "ok" },
+          { key: "inbound", label: "Inbound truck", value: "Due 12:30 PM", detail: "Regional Electronics Logistics · 96 units", tone: "neutral" },
+          { key: "team", label: "Team on shift", value: "12 working", detail: "1 called out: Sofia Martinez", tone: "warn" },
+          { key: "sales", label: "Sales today", value: "$24,000", detail: "26% of $92,000 target · 340 sales", tone: "neutral" },
+        ],
+        fresh: { ok: true, stale: [] },
+        open_situation_id: null,
+      },
+      citations: [],
+      evidence_refs: [],
+      trace_id: "mock-brief",
+      degraded: false,
+      answered_at: new Date().toISOString(),
+      clarification_question: null,
+    }),
+  ),
+  http.post(`${B}/assistant/chat`, async ({ request }) => {
+    const body = (await request.json()) as { message?: string };
+    return HttpResponse.json({
+      status: "answered",
+      blocks: [{ kind: "paragraph", text: `Mock LumiX: you asked "${body.message ?? ""}". Connect the real API for DB-grounded answers.` }],
+      citations: [],
+      evidence_refs: [],
+      trace_id: "mock-chat",
+      degraded: false,
+      answered_at: new Date().toISOString(),
+      clarification_question: null,
+    });
+  }),
 
   // ---------------------------------------------------------------- demo controls
   http.get(`${B}/demo/state`, async () => {

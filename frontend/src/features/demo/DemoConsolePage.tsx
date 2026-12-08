@@ -1,6 +1,6 @@
-import { CheckCircle2, Circle, Clock3, ExternalLink, FastForward, Pause, Play, RotateCcw, Smartphone, Sparkles, WifiOff, Zap } from "lucide-react";
+import { CheckCircle2, Circle, Clock3, ExternalLink, FastForward, Lock, Pause, Play, RotateCcw, Smartphone, Sparkles, WifiOff, Zap } from "lucide-react";
 import { useState } from "react";
-import { ForbiddenState, PageHeader } from "@/components/domain/states";
+import { CardSkeleton, EmptyState, ErrorState, PageHeader } from "@/components/domain/states";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
@@ -9,7 +9,9 @@ import { Input, Label, Select } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
 import { useDemoAction, useDemoState, useFreshness } from "@/lib/api/queries";
 import type { PresenterStep } from "@/lib/api/types";
-import { useSessionValue } from "@/lib/auth";
+import { Link } from "react-router-dom";
+import { useLogout, useSessionValue } from "@/lib/auth";
+import { USE_MOCK_API } from "@/lib/api/client";
 import { useLogicalNow } from "@/lib/clock";
 import { STORE_TZ, fmtTime } from "@/lib/format";
 import { errorMessage } from "@/lib/messages";
@@ -39,11 +41,63 @@ export function DemoConsolePage() {
   const [resetOpen, setResetOpen] = useState(false);
   const [staleFeed, setStaleFeed] = useState("");
 
-  if (!session.is_demo_admin) return <ForbiddenState who="the demo presenter" back="/lead/dashboard" />;
-  const sc = demo.data?.scenarios[0];
-  const steps = demo.data?.steps ?? [];
-  const next = steps.find((s) => !s.done);
-  const doneCount = steps.filter((s) => s.done).length;
+  const logout = useLogout();
+
+  if (!session.is_demo_admin) {
+    return (
+      <EmptyState
+        icon={Lock}
+        title="Presenter account required"
+        hint={`You are signed in as ${session.display_name}. Presenter controls only work for a store lead. Associates cannot open this page — use a separate browser window signed in as the store lead.`}
+        action={
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="secondary" onClick={() => void logout()}>
+              Sign out and switch account
+            </Button>
+            <Button asChild>
+              <Link to="/lead/dashboard">Back to dashboard</Link>
+            </Button>
+          </div>
+        }
+        className="rounded-card border border-dashed border-stone bg-sand"
+      />
+    );
+  }
+
+  if (demo.isLoading) {
+    return (
+      <div className="space-y-5">
+        <PageHeader crumbs={["Presenter"]} title="Presenter controls" subtitle="Loading…" />
+        <CardSkeleton lines={8} />
+      </div>
+    );
+  }
+
+  if (demo.error) {
+    return (
+      <div className="space-y-5">
+        <PageHeader crumbs={["Presenter"]} title="Presenter controls" subtitle="Could not reach the demo API." />
+        <ErrorState error={demo.error} onRetry={() => void demo.refetch()} className="rounded-card border border-stone bg-white" />
+        <Card tone="white">
+          <CardBody className="space-y-2 text-[15px] text-ink-muted">
+            <p className="font-semibold text-ink">Start the demo stack:</p>
+            <ol className="list-decimal space-y-1 pl-5">
+              <li>
+                Backend: <code className="text-[13px]">.\scripts\run_backend.ps1</code>
+              </li>
+              <li>
+                Frontend: <code className="text-[13px]">cd frontend; npm run dev</code> with <code className="text-[13px]">VITE_API_MOCK=false</code>
+              </li>
+              <li>
+                Top bar should say <strong className="text-ink">Live API</strong>
+                {USE_MOCK_API ? " (you are still on mock — fix .env.local)" : ""}
+              </li>
+            </ol>
+          </CardBody>
+        </Card>
+      </div>
+    );
+  }
 
   const run = async (path: string, body?: unknown, ok?: string) => {
     try {
@@ -54,9 +108,33 @@ export function DemoConsolePage() {
     }
   };
 
+  const sc = demo.data?.scenarios.find((x) => !x.kind) ?? demo.data?.scenarios[0];
+  const moreStories = (demo.data?.scenarios ?? []).filter((x) => x.kind && x.scenario_id !== sc?.scenario_id);
+  const steps = demo.data?.steps ?? [];
+  const next = steps.find((s) => !s.done);
+  const doneCount = steps.filter((s) => s.done).length;
+
+  if (!sc) {
+    return (
+      <div className="space-y-5">
+        <PageHeader crumbs={["Presenter"]} title="Presenter controls" subtitle="No scenario is configured." />
+        <EmptyState
+          title="Scenario data is missing"
+          hint="Reset the demo database, then reload this page."
+          action={
+            <Button variant="hero" onClick={() => void run("reset", undefined, "Demo reset")} loading={act.isPending}>
+              <RotateCcw /> Reset demo
+            </Button>
+          }
+          className="rounded-card border border-dashed border-stone bg-sand"
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-5">
-      <PageHeader crumbs={["Tools", "Demo"]} title="Demo console" subtitle="Presenter controls. Synthetic demo data only. Everything here is recorded in the audit trail." />
+      <PageHeader crumbs={["Presenter"]} title="Presenter controls" subtitle="Reset, replay, and drills for the live walkthrough. Not linked from the product navigation." />
       <div className="grid gap-5 xl:grid-cols-12">
         <div className="space-y-5 xl:col-span-7">
           <Card className="overflow-hidden">
@@ -119,6 +197,26 @@ export function DemoConsolePage() {
               </form>
             </CardBody>
           </Card>
+
+          {moreStories.length > 0 && (
+            <Card>
+              <CardHeader>
+                <CardTitle>More stories</CardTitle>
+              </CardHeader>
+              <CardBody className="space-y-4">
+                {moreStories.map((story) => (
+                  <div key={story.scenario_id} className="rounded-button border border-stone bg-white p-4">
+                    <p className="text-[15px] font-semibold text-ink">{story.name}</p>
+                    <p className="mt-1 text-[13px] text-ink-muted">{story.description}</p>
+                    <p className="mt-1 text-[13px] text-ink-muted">Works best right after a reset, with the clock at the event time.</p>
+                    <Button className="mt-3" variant="secondary" onClick={() => void run("inject", { scenario_id: story.scenario_id }, "Story started")} loading={act.isPending && act.variables?.path === "inject"}>
+                      <Zap /> Start this story
+                    </Button>
+                  </div>
+                ))}
+              </CardBody>
+            </Card>
+          )}
 
           <Card>
             <CardHeader>

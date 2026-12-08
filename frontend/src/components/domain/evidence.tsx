@@ -56,8 +56,29 @@ export function SopSectionDialog({ citation, open, onOpenChange }: { citation: C
   );
 }
 
-export function CitationCard({ citation, large, className }: { citation: Citation; large?: boolean; className?: string }) {
+export function CitationCard({ citation, large, className, compact }: { citation: Citation; large?: boolean; className?: string; compact?: boolean }) {
   const [open, setOpen] = useState(false);
+  if (compact) {
+    return (
+      <>
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className={cn("group flex w-full items-center gap-2.5 rounded-button border border-stone bg-white px-3 py-2 text-left transition-colors hover:border-maroon/40 hover:bg-sand", className)}
+        >
+          <BookOpenCheck className="size-4 shrink-0 text-maroon" aria-hidden />
+          <span className="min-w-0 flex-1">
+            <span className="block truncate text-[13px] font-semibold text-ink">{citation.sop_title}</span>
+            <span className="block truncate text-[12px] text-ink-muted">
+              {citation.version_label} · {citation.section_anchor} {citation.section_title}
+            </span>
+          </span>
+          <ExternalLink className="size-3.5 shrink-0 text-ink-muted group-hover:text-maroon" aria-hidden />
+        </button>
+        <SopSectionDialog citation={citation} open={open} onOpenChange={setOpen} />
+      </>
+    );
+  }
   return (
     <>
       <div className={cn("rounded-button border border-stone bg-white p-3.5", className)}>

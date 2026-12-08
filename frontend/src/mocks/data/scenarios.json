@@ -3,10 +3,20 @@
     {
       "scenario_id": "inbound_delay",
       "name": "Late inbound truck during the pickup peak",
-      "description": "A delayed truck checks in at the dock while customer pickups are due. The protected unloading crew cannot help with pickups.",
+      "description": "Regional Electronics arrives ~85 minutes late. The unload window shifts into the pickup peak, so Tyler Brooks (on the unload crew and scheduled for two pickups) cannot cover orders #10047–#10048 until unloading ends.",
       "calm_at": "2026-11-27T18:40:00Z",
       "event_at": "2026-11-27T18:55:00Z",
       "trigger": { "shipment_id": "ASN-2026-11-27-003", "dock": "DOCK-1", "task_id": "TSK-RCV-003" },
+      "pickup_bucket": "BKT-PICKUP"
+    },
+    {
+      "scenario_id": "staff_callout",
+      "kind": "staff_callout",
+      "name": "Associate calls out during the pickup peak",
+      "description": "Emily Chen calls out at 1:55 PM with six customer pickups (#10041–#10046) still ahead of her, all due 2:20 PM. LumiX checks who is free and qualified and proposes a new owner for each order.",
+      "calm_at": "2026-11-27T18:40:00Z",
+      "event_at": "2026-11-27T18:55:00Z",
+      "trigger": { "employee_id": "EMP-04-005" },
       "pickup_bucket": "BKT-PICKUP"
     }
   ],
@@ -37,5 +47,20 @@
     { "code": "manager_off_floor", "label": "Keep the Store Manager off the floor" },
     { "code": "min_moves", "label": "Move as few people as possible" }
   ],
+  "constraint_options_by_situation": {
+    "inbound_delay": [
+      { "code": "manager_off_floor", "label": "Keep the Store Manager off the floor" },
+      { "code": "min_moves", "label": "Move as few people as possible" }
+    ],
+    "staff_callout": [
+      { "code": "no_defer_floor", "label": "Do not defer floor tasks" },
+      { "code": "manager_off_floor", "label": "Keep the Store Manager off the floor" },
+      { "code": "min_moves", "label": "Move as few people as possible" }
+    ]
+  },
+  "alternative_note_hints": {
+    "inbound_delay": "Optional context for LumiX (e.g. who must stay on the dock). Use the options above to change the plan.",
+    "staff_callout": "Optional context for LumiX (e.g. split pickups across two names). Use the options above to change the plan."
+  },
   "demo_password": "g10x-demo-only"
 }

@@ -1,0 +1,30 @@
+# G10X Store Operations LumiX pack (W7). Memory retriever is populated per request from
+# evidence.eligible_sop_sections (see backend/app/lumix/runner.py).
+reasoning:
+  profiles_enabled: [grounded]
+  workflow:
+    retrieval:
+      sources: [default]
+      mode: keyword
+      rerank: false
+    memory:
+      layers: [conversation]
+
+models:
+  aliases:
+    # Primary LumiX (instruction-following, grounded answers) — Claude Haiku 4.5 on Bedrock
+    answer.strong: bedrock/us.anthropic.claude-haiku-4-5-20251001-v1:0
+    # Lighter steps / summarize — GPT-6 Luna (extraction & short Q&A on Bedrock)
+    answer.fast: bedrock/us.openai.gpt-6-luna
+  timeout_seconds: 60
+  summarize_alias: answer.fast
+
+adapters:
+  model: litellm
+  retrievers:
+    default:
+      plugin: memory
+  memory:
+    enabled: false
+  cache:
+    enabled: false

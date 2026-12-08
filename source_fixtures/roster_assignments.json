@@ -1,17 +1,5 @@
 [
   {
-    "id": "SA-001",
-    "shift_id": "SHIFT-OPEN",
-    "emp_id": "EMP-04-002",
-    "role": "shift_lead",
-    "zone_id": "Z-CHECKOUT",
-    "start": "2026-11-27T06:00:00-05:00",
-    "end": "2026-11-27T15:00:00-05:00",
-    "break_start": "2026-11-27T10:00:00-05:00",
-    "break_end": "2026-11-27T10:30:00-05:00",
-    "status": "active"
-  },
-  {
     "id": "SA-002",
     "shift_id": "SHIFT-OPEN",
     "emp_id": "EMP-04-004",

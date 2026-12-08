@@ -10,6 +10,31 @@ export const USE_MOCK_API = import.meta.env.VITE_API_MOCK !== "false";
  * side by side. The live backend uses an httpOnly cookie instead and ignores this header.
  */
 const MOCK_SESSION_KEY = "g10x.mock.session";
+/** Dev only: survives refresh in this tab, cleared when the tab closes — so Vite restarts do not inherit yesterday's cookie. */
+const TAB_AUTH_KEY = "g10x.auth.tab";
+
+export function markTabAuthenticated() {
+  sessionStorage.setItem(TAB_AUTH_KEY, "1");
+}
+
+export function clearTabAuthenticated() {
+  sessionStorage.removeItem(TAB_AUTH_KEY);
+}
+
+function isTabAuthenticated() {
+  return sessionStorage.getItem(TAB_AUTH_KEY) === "1";
+}
+
+/** Drop any persisted backend/mock session unless this tab explicitly signed in (development builds only). */
+export async function ensureDevSignedOutUnlessTabAuth() {
+  if (!import.meta.env.DEV || isTabAuthenticated()) return;
+  setMockSessionToken(null);
+  try {
+    await api<void>("/auth/logout", { method: "POST" });
+  } catch {
+    /* no cookie yet, or CSRF edge case — still treat as signed out in the UI */
+  }
+}
 
 export function setMockSessionToken(token: string | null) {
   if (token) sessionStorage.setItem(MOCK_SESSION_KEY, token);

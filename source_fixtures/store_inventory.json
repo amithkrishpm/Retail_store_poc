@@ -112,6 +112,20 @@
     "as_of_time": "2026-11-27T09:00:00-05:00"
   },
   {
+    "product_id": "PRD-E08B",
+    "sku": "SMG-GBUDS3-PRO-GRY",
+    "zone_id": "Z-FLOOR-B",
+    "floor_sellable": 12,
+    "backroom_sellable": 18,
+    "staged_sellable": 0,
+    "nonsellable": 0,
+    "active_reserved_sellable": 0,
+    "reorder_point": 8,
+    "last_cycle_count_date": "2026-11-25",
+    "last_cycle_count_qty": 30,
+    "as_of_time": "2026-11-27T09:00:00-05:00"
+  },
+  {
     "product_id": "PRD-M01",
     "sku": "NKE-DRI-FIT-TEE-L-NVY",
     "zone_id": "Z-FLOOR-A",

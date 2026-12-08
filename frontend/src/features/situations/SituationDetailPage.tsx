@@ -1,10 +1,10 @@
-import { ArrowLeft, ArrowRight, Check, CheckCircle2, Lightbulb, RotateCcw, XCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lightbulb, RotateCcw, XCircle } from "lucide-react";
 import { useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { CitationCard, EvidenceChip } from "@/components/domain/evidence";
 import { SituationCard } from "@/components/domain/situation-cards";
 import { CardSkeleton, ErrorState, ForbiddenState, StaleBanner } from "@/components/domain/states";
-import { EvidenceGauge, SeverityBadge, StatusChip } from "@/components/domain/status";
+import { SeverityBadge, StatusChip } from "@/components/domain/status";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -126,7 +126,7 @@ export function SituationDetailPage() {
         <div className="mt-2 flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <p className="text-[13px] font-semibold text-maroon">
-              {s.type_label} · detected {fmtTime(s.detected_at)} (scenario time)
+              {s.type_label} · detected {fmtTime(s.detected_at)}
             </p>
             <h1 className="mt-1 text-[32px] font-light leading-10 text-ink">{s.title}</h1>
             <div className="mt-2 flex flex-wrap items-center gap-2">
@@ -160,9 +160,9 @@ export function SituationDetailPage() {
           <Tabs defaultValue="overview">
             <TabsList>
               <TabsTrigger value="overview">Overview</TabsTrigger>
-              <TabsTrigger value="events">Events</TabsTrigger>
-              <TabsTrigger value="evidence">Evidence</TabsTrigger>
-              <TabsTrigger value="proposals">Proposals</TabsTrigger>
+              <TabsTrigger value="events">Timeline</TabsTrigger>
+              <TabsTrigger value="evidence">Data & procedures</TabsTrigger>
+              <TabsTrigger value="proposals">Plan history</TabsTrigger>
             </TabsList>
             <TabsContent value="overview" className="pt-5">
               <Card>
@@ -216,11 +216,11 @@ export function SituationDetailPage() {
               <Card>
                 <CardBody className="space-y-2">
                   {s.proposal_ids.length === 0 && <p className="text-[14px] text-ink-muted">No proposals for this situation.</p>}
-                  {[...s.proposal_ids].reverse().map((pid, i) => (
+                  {[...s.proposal_ids].reverse().map((pid) => (
                     <Link key={pid} to={`/lead/proposals/${pid}`} className="flex items-center justify-between rounded-button border border-stone bg-white px-4 py-3 hover:border-stone-deep">
                       <span className="text-[15px] font-semibold text-ink">
-                        Proposal revision {s.proposal_ids.length - i}
-                        {pid === s.current_proposal_id ? <span className="ml-2 text-[12px] font-bold text-success-ink">Current</span> : <span className="ml-2 text-[12px] font-semibold text-ink-muted">Superseded</span>}
+                        {pid === s.current_proposal_id ? "Current plan" : "Earlier plan"}
+                        {pid === s.current_proposal_id ? <span className="ml-2 text-[12px] font-bold text-success-ink">Active</span> : <span className="ml-2 text-[12px] font-semibold text-ink-muted">Superseded</span>}
                       </span>
                       <ArrowRight className="size-4 text-ink-muted" />
                     </Link>
@@ -253,21 +253,14 @@ export function SituationDetailPage() {
             </Card>
             <Card>
               <CardHeader>
-                <CardTitle>Solvability</CardTitle>
+                <CardTitle>Store rules</CardTitle>
               </CardHeader>
-              <CardBody className="space-y-4">
-                <EvidenceGauge passed={s.solvability.checks_passed} total={s.solvability.checks_total} />
-                <ul className="space-y-2">
-                  {s.solvability.checks.map((c) => (
-                    <li key={c.code} className="flex items-start gap-2.5 text-[14px]">
-                      {c.passed ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-label="Passed" /> : <XCircle className="mt-0.5 size-4 shrink-0 text-red" aria-label="Failed" />}
-                      <span>
-                        <span className="font-semibold text-ink">{c.label}</span>
-                        <span className="block text-[13px] text-ink-muted">{c.reason}</span>
-                      </span>
-                    </li>
-                  ))}
-                </ul>
+              <CardBody>
+                <p className="text-[15px] font-semibold text-ink">
+                  {s.solvability.checks_passed === s.solvability.checks_total
+                    ? "All store safety checks pass for the recommended plan."
+                    : `${s.solvability.checks_passed} of ${s.solvability.checks_total} checks pass — review the plan before approving.`}
+                </p>
               </CardBody>
             </Card>
           </div>

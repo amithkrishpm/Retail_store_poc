@@ -55,7 +55,7 @@ def test_reset_builds_the_corrected_baseline(empty_test_db):
         cur.execute("SELECT count(*) FROM evidence.v_source_freshness WHERE is_fresh")
         assert cur.fetchone()[0] == 5
         cur.execute("SELECT app_role, count(*) FROM app_users GROUP BY 1 ORDER BY 1")
-        assert dict(cur.fetchall()) == {"associate": 8, "lead": 3}
+        assert dict(cur.fetchall()) == {"associate": 8, "lead": 2}
 
 
 @pytest.mark.parametrize("runtime_table", [
@@ -64,8 +64,17 @@ def test_reset_builds_the_corrected_baseline(empty_test_db):
 ])
 def test_runtime_tables_start_empty(empty_test_db, runtime_table):
     reset_demo_database(empty_test_db, "test_reset_probe")
+    # seed_knowledge deliberately plants ONE past situation (SIT-HIST-001 / PRP-HIST-001 / ACT-HIST-001, Nov 16)
+    # and one audit entry (Nov 27 11:15 shift publish) as history for LumiX; nothing from the live run may exist.
+    seeded_history = {
+        "situations": "situation_id NOT LIKE 'SIT-HIST-%'",
+        "decision_proposals": "proposal_id NOT LIKE 'PRP-HIST-%'",
+        "decision_actions": "action_id NOT LIKE 'ACT-HIST-%'",
+        "audit_log": "NOT (entity_id = 'PUB-001' AND action = 'shift_published')",
+    }
+    where = seeded_history.get(runtime_table, "true")
     with empty_test_db.cursor() as cur:
-        cur.execute(f"SELECT count(*) FROM {runtime_table}")
+        cur.execute(f"SELECT count(*) FROM {runtime_table} WHERE {where}")
         assert cur.fetchone()[0] == 0
 
 

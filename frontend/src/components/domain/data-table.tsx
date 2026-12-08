@@ -25,6 +25,8 @@ export function DataTable<T>({
   onRowClick,
   expand,
   label,
+  /** Applied before column sort so urgent rows (e.g. at-risk pickups) stay on top. */
+  tieBreakSort,
 }: {
   rows: T[] | undefined;
   columns: Column<T>[];
@@ -37,6 +39,7 @@ export function DataTable<T>({
   onRowClick?: (row: T) => void;
   expand?: (row: T) => React.ReactNode;
   label: string;
+  tieBreakSort?: (a: T, b: T) => number;
 }) {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null);
@@ -45,9 +48,18 @@ export function DataTable<T>({
     let r = rows ?? [];
     if (search && q) r = r.filter((x) => search(x).toLowerCase().includes(q.toLowerCase()));
     const col = sort && columns.find((c) => c.key === sort.key);
-    if (col?.sort && sort) r = [...r].sort((a, b) => (col.sort!(a) > col.sort!(b) ? 1 : col.sort!(a) < col.sort!(b) ? -1 : 0) * sort.dir);
+    r = [...r].sort((a, b) => {
+      const tie = tieBreakSort?.(a, b) ?? 0;
+      if (tie !== 0) return tie;
+      if (col?.sort && sort) {
+        const va = col.sort(a);
+        const vb = col.sort(b);
+        return (va > vb ? 1 : va < vb ? -1 : 0) * sort.dir;
+      }
+      return 0;
+    });
     return r;
-  }, [rows, q, sort, columns, search]);
+  }, [rows, q, sort, columns, search, tieBreakSort]);
 
   if (loading) return <CardSkeleton lines={6} />;
   if (error) return <ErrorState error={error} onRetry={onRetry} />;

@@ -1,6 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useConnection } from "../stream";
-import { api, newIdempotencyKey } from "./client";
+import { ApiError, api, clearTabAuthenticated, ensureDevSignedOutUnlessTabAuth, newIdempotencyKey } from "./client";
 import type {
   ApproveRequest,
   ApproveResponse,
@@ -72,8 +72,20 @@ function usePollingFallback() {
 }
 
 export const useAuthConfig = () => useQuery({ queryKey: qk.authConfig, queryFn: () => api<AuthConfig>("/auth/config") });
-export const useSession = () =>
-  useQuery({ queryKey: qk.session, queryFn: () => api<Session>("/auth/me"), retry: false, staleTime: 60_000 });
+/** `null` means "signed out" (a 401 is an answer, not a failure) so guards redirect instead of retrying. */
+async function fetchSession(): Promise<Session | null> {
+  await ensureDevSignedOutUnlessTabAuth();
+  try {
+    return await api<Session>("/auth/me");
+  } catch (e) {
+    if (e instanceof ApiError && e.status === 401) {
+      clearTabAuthenticated();
+      return null;
+    }
+    throw e;
+  }
+}
+export const useSession = () => useQuery({ queryKey: qk.session, queryFn: fetchSession, retry: false, staleTime: 60_000 });
 
 export function useClockQuery() {
   const refetchInterval = usePollingFallback();
@@ -110,7 +122,6 @@ export function useTimeline(proposalId: string | null, view: "current" | "before
   return useQuery({
     queryKey: qk.timeline(proposalId, view),
     queryFn: () => api<TimelineView>(`/timeline?${params.toString()}`),
-    placeholderData: (prev) => prev,
   });
 }
 
@@ -227,6 +238,26 @@ export function useAssistantFeedback() {
   return useMutation({
     mutationFn: ({ traceId, helpful }: { traceId: string; helpful: boolean }) =>
       api<void>("/assistant/feedback", { method: "POST", body: { trace_id: traceId, helpful } }),
+  });
+}
+
+export function useLumixChat() {
+  return useMutation({
+    mutationFn: (body: {
+      message: string;
+      anchor?: { kind: string; id: string };
+      /** Last few turns so follow-ups like "and which tasks does that move?" resolve correctly. */
+      history?: { role: "user" | "assistant"; text: string }[];
+    }) =>
+      api<AssistantAnswer>("/assistant/chat", { method: "POST", body, idempotencyKey: newIdempotencyKey() }),
+  });
+}
+
+export function useLumixBriefing() {
+  return useQuery({
+    queryKey: ["assistant", "briefing"],
+    queryFn: () => api<AssistantAnswer>("/assistant/briefing"),
+    staleTime: 60_000,
   });
 }
 

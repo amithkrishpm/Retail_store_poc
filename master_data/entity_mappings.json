@@ -205,6 +205,27 @@
   {
     "source_system": "oms_shopify",
     "entity_type": "product_variant",
+    "native_id": "SHOP-SMG-GBUDS3-PRO-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-GRY"
+  },
+  {
+    "source_system": "wms_oracle",
+    "entity_type": "product_variant",
+    "native_id": "ITM-PRD-E08B",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-GRY"
+  },
+  {
+    "source_system": "inventory_sys",
+    "entity_type": "product_variant",
+    "native_id": "INV-SMG-GBUDS3-PRO-GRY",
+    "scope_key": "GLOBAL",
+    "canonical_id": "SMG-GBUDS3-PRO-GRY"
+  },
+  {
+    "source_system": "oms_shopify",
+    "entity_type": "product_variant",
     "native_id": "SHOP-NKE-DRI-FIT-TEE-L-NVY",
     "scope_key": "GLOBAL",
     "canonical_id": "NKE-DRI-FIT-TEE-L-NVY"
@@ -740,20 +761,6 @@
     "native_id": "USR-EMP-04-001",
     "scope_key": "GLOBAL",
     "canonical_id": "EMP-04-001"
-  },
-  {
-    "source_system": "roster",
-    "entity_type": "employee",
-    "native_id": "W-EMP-04-002",
-    "scope_key": "GLOBAL",
-    "canonical_id": "EMP-04-002"
-  },
-  {
-    "source_system": "planner",
-    "entity_type": "employee",
-    "native_id": "USR-EMP-04-002",
-    "scope_key": "GLOBAL",
-    "canonical_id": "EMP-04-002"
   },
   {
     "source_system": "roster",

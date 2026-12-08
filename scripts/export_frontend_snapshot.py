@@ -51,8 +51,16 @@ QUERIES: dict[str, str] = {
         "FROM oms_fulfillment_orders f JOIN oms_orders o USING (order_id, store_id) "
         "WHERE f.delivery_method_type = 'pickup' ORDER BY f.fulfill_by, f.fulfillment_order_id"
     ),
+    "pickup_lines": (
+        "SELECT l.fulfillment_order_id, l.sku, l.product_title, l.variant_title, l.quantity, l.unit_price "
+        "FROM oms_order_line_items l "
+        "JOIN oms_fulfillment_orders f ON f.fulfillment_order_id = l.fulfillment_order_id "
+        "WHERE f.delivery_method_type = 'pickup' ORDER BY l.fulfillment_order_id, l.line_item_id"
+    ),
     "inventory": (
-        "SELECT i.sku, p.title, p.department, i.zone_id, i.sellable_on_hand, i.active_reserved_sellable, i.available_to_promise "
+        "SELECT i.sku, p.title, p.department, p.parent_style, p.brand AS brand_name, "
+        "p.unit_retail_price AS retail_price, i.zone_id, i.sellable_on_hand, i.active_reserved_sellable, "
+        "i.available_to_promise "
         "FROM store_inventory i JOIN product_master p USING (product_id) ORDER BY i.sku"
     ),
     "sop_documents": (

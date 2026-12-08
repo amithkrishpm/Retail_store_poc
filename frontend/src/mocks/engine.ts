@@ -46,11 +46,70 @@ export function taskAssignees(s: MockState, t: SnapTask): string[] {
   const extra = s.snapshot.task_assignments.filter((a) => a.task_id === t.task_id).map((a) => a.employee_id);
   return Array.from(new Set([t.assigned_to, ...extra].filter((x): x is string => !!x)));
 }
+function assigneeWindow(s: MockState, t: SnapTask, eid: string): [number, number] {
+  const row = s.snapshot.task_assignments.find((a) => a.task_id === t.task_id && a.employee_id === eid);
+  if (row?.planned_start_at && row.planned_end_at) return [ms(row.planned_start_at), ms(row.planned_end_at)];
+  return [ms(t.planned_start_at), ms(t.planned_end_at)];
+}
 export function onShiftAt(s: MockState, id: string, at: number) {
   const r = rosterOf(s, id);
-  return !!r && ms(r.planned_start) <= at && at < ms(r.planned_end);
+  if (!r || r.status === "called_out") return false;
+  return ms(r.planned_start) <= at && at < ms(r.planned_end);
 }
 const overlaps = (a0: number, a1: number, b0: number, b1: number) => a0 < b1 && b0 < a1;
+
+function syncAssignmentWindow(s: MockState, taskId: string, employeeId: string | null, start: string, end: string) {
+  if (!employeeId) return;
+  const row = s.snapshot.task_assignments.find((a) => a.task_id === taskId && a.employee_id === employeeId);
+  if (row) {
+    row.planned_start_at = start;
+    row.planned_end_at = end;
+  }
+}
+
+export function anchorDockToLateArrival(s: MockState, dock: SnapTask, arrivedAt: string) {
+  let duration = ms(dock.planned_end_at) - ms(dock.planned_start_at);
+  if (duration <= 0) duration = 30 * MIN;
+  const start = ms(arrivedAt);
+  const end = start + duration;
+  dock.planned_start_at = iso(start);
+  dock.planned_end_at = iso(end);
+  dock.status = "in_progress";
+  for (const eid of taskAssignees(s, dock)) syncAssignmentWindow(s, dock.task_id, eid, dock.planned_start_at, dock.planned_end_at);
+}
+
+function isDockTask(sc: Scenario, t: SnapTask | null | undefined) {
+  return !!t && t.task_id === sc.trigger.task_id;
+}
+
+function employeeBusyDuring(s: MockState, eid: string, windowStart: number, windowEnd: number, ignoreTaskId?: string) {
+  for (const t of s.tasks) {
+    if (t.status === "completed" || t.task_id === ignoreTaskId) continue;
+    if (!taskAssignees(s, t).includes(eid)) continue;
+    const [a0, a1] = assigneeWindow(s, t, eid);
+    if (a1 > a0 && overlaps(windowStart, windowEnd, a0, a1)) return true;
+  }
+  return false;
+}
+
+function backupPickerForAtRisk(s: MockState, a: Analysis, atMs: number): string | null {
+  for (const e of s.snapshot.employees) {
+    const eid = e.employee_id;
+    if (a.crew.includes(eid) || e.role === "store_manager" || e.role === "shift_lead") continue;
+    if (!onShiftAt(s, eid, atMs) || !hasSkill(s, eid, "PICKUP")) continue;
+    let blocked = false;
+    for (const p of a.atRisk) {
+      let [w0, w1] = assigneeWindow(s, p, a.conflictPerson ?? p.assigned_to ?? "");
+      if (w1 <= w0) [w0, w1] = assigneeWindow(s, p, p.assigned_to ?? "");
+      if (employeeBusyDuring(s, eid, w0, w1)) {
+        blocked = true;
+        break;
+      }
+    }
+    if (!blocked) return eid;
+  }
+  return null;
+}
 
 export function ruleName(s: MockState, id: string) {
   return s.snapshot.rules.find((r) => r.rule_id === id)?.rule_name ?? id;
@@ -117,21 +176,26 @@ export function analyse(s: MockState, sc: Scenario): Analysis | null {
   const crew = taskAssignees(s, dock);
   const pickups = s.tasks.filter((t) => t.bucket_id === sc.pickup_bucket && t.status !== "completed");
   const atRisk: SnapTask[] = [];
+  const seenRisk = new Set<string>();
   let conflictTask: SnapTask | null = null;
   for (const p of pickups) {
-    const who = p.assigned_to;
-    if (!who) continue;
-    const clash = s.tasks.find(
-      (o) =>
-        o.task_id !== p.task_id &&
-        o.bucket_id !== sc.pickup_bucket &&
-        o.status !== "completed" &&
-        taskAssignees(s, o).includes(who) &&
-        overlaps(ms(p.planned_start_at), ms(p.planned_end_at), ms(o.planned_start_at), ms(o.planned_end_at)),
-    );
-    if (clash) {
-      atRisk.push(p);
-      conflictTask = clash;
+    for (const who of taskAssignees(s, p)) {
+      const [p0, p1] = assigneeWindow(s, p, who);
+      if (p1 <= p0) continue;
+      const clashes = s.tasks.filter(
+        (o) =>
+          o.task_id !== p.task_id &&
+          o.bucket_id !== sc.pickup_bucket &&
+          o.status !== "completed" &&
+          taskAssignees(s, o).includes(who) &&
+          overlaps(p0, p1, ...assigneeWindow(s, o, who)),
+      );
+      const clash = clashes.find((o) => o.task_id === sc.trigger.task_id) ?? clashes[0];
+      if (clash && !seenRisk.has(p.task_id)) {
+        atRisk.push(p);
+        seenRisk.add(p.task_id);
+        conflictTask = clash;
+      }
     }
   }
   const at = ms(sc.event_at);
@@ -297,8 +361,40 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
   const due = fmtTime(a.dueAt);
   const list: Alternative[] = [];
   const dockEnd = ms(a.dock.planned_end_at);
+  const atMs = ms(a.scenario.event_at);
+  const backup = a.conflictTask && a.atRisk.length ? backupPickerForAtRisk(s, a, atMs) : null;
 
-  if (a.conflictTask && a.conflictPerson) {
+  if (a.conflictTask && a.atRisk.length && isDockTask(a.scenario, a.conflictTask) && backup) {
+    const backupName = employee(s, backup)?.display_name ?? backup;
+    const conflictName = a.conflictPerson ? employee(s, a.conflictPerson)?.display_name ?? a.conflictPerson : "Picker";
+    let t0 = ms(a.scenario.event_at);
+    const diffs = a.atRisk.map((p) => {
+      const d = diff(s, p, "reassigned", { who: backup, start: t0, end: t0 + 4 * MIN }, `${backupName} covers while ${conflictName} stays on the unload crew`, true);
+      t0 += 4 * MIN;
+      return d;
+    });
+    list.push({
+      alternative_id: "ALT-REASSIGN",
+      kind: "recommended",
+      name: `Reassign ${a.atRisk.length} pickups to ${backupName}`,
+      summary: `The truck arrived ${a.lateMinutes} min late, so unloading runs through ${fmtTime(a.dock.planned_end_at)}. The optimizer keeps ${conflictName} on the unload crew in that window. ${backupName} is free and qualified for pickups.`,
+      impact_chips: [
+        { label: `${total} of ${total} on time`, tone: "ok" },
+        { label: "Dock crew protected", tone: "ok" },
+      ],
+      methods: ["optimisation", "sop"],
+      diffs,
+      impact: [],
+      reason_codes: [
+        { code: "DEADLINE_MET", text: `All ${total} pickups finish before ${due}.` },
+        { code: "LATE_TRUCK", text: `Inbound arrived ${a.lateMinutes} min late; unload window shifted to the pickup peak.` },
+        { code: "CREW_PROTECTED", text: "Unload crew stays scheduled on the dock until unloading finishes; those hours are not available for pickups." },
+      ],
+      on_time: { met: total, total },
+    });
+  }
+
+  if (a.conflictTask && a.conflictPerson && !isDockTask(a.scenario, a.conflictTask)) {
     const c = a.conflictTask;
     const dur = ms(c.planned_end_at) - ms(c.planned_start_at);
     const deferOk = c.is_deferrable && dockEnd + dur <= ms(c.due_at);
@@ -313,7 +409,7 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
           { label: "1 person affected", tone: "neutral" },
           { label: "Dock crew protected", tone: "ok" },
         ],
-        methods: ["rules", "optimisation", "sop"],
+        methods: ["optimisation", "sop"],
         diffs: [
           ...a.atRisk.map((p) =>
             diff(s, p, "moved_up", {}, `Picked before ${c.title.toLowerCase()} instead of competing with it`, true),
@@ -324,7 +420,7 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
         reason_codes: [
           { code: "DEADLINE_MET", text: `All ${total} pickups finish before ${due}.` },
           { code: "DEFERRABLE_TASK", text: `${c.title} is marked deferrable and keeps its ${fmtTime(c.due_at)} deadline.` },
-          { code: "CREW_PROTECTED", text: "The unloading crew stays at the dock until unloading ends (RULE-001)." },
+          { code: "CREW_PROTECTED", text: "Unload crew remains on the dock in the optimized schedule." },
         ],
         on_time: { met: total, total },
       });
@@ -339,7 +435,7 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
     }
   }
 
-  if (a.manager) {
+  if (a.manager && !list.some((x) => x.alternative_id === "ALT-REASSIGN" && x.kind === "recommended")) {
     const mgr = a.manager;
     let t0 = ms(a.scenario.event_at);
     const diffs = a.atRisk.map((p) => {
@@ -388,7 +484,12 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
     methods: ["rules"],
     diffs: [],
     impact: impact(s, a, { people: [], moved: 0, reassigned: 0, deferred: 0, met: total - a.atRisk.length, deadlines: `Pickups ${due} (unchanged)` }),
-    reason_codes: [{ code: "DOUBLE_BOOKED", text: `${employee(s, a.conflictPerson ?? "")?.display_name ?? "One associate"} is booked on two tasks at once.` }],
+    reason_codes: [
+      {
+        code: "LATE_TRUCK_DOCK",
+        text: `${employee(s, a.conflictPerson ?? "")?.display_name ?? "An associate"} is on the unloading crew through ${fmtTime(a.dock.planned_end_at)} while pickups are due.`,
+      },
+    ],
     on_time: { met: total - a.atRisk.length, total },
   });
 
@@ -416,10 +517,16 @@ export function buildAlternatives(s: MockState, a: Analysis, constraints: string
       defer.kind = "infeasible";
       defer.reason_codes = [{ code: "LEAD_CONSTRAINT", text: "You asked not to defer floor tasks." }];
     }
-    const mgr = list.find((x) => x.alternative_id === "ALT-MANAGER");
-    if (mgr) {
-      mgr.kind = "recommended";
-      recommended = mgr.alternative_id;
+    const reassign = list.find((x) => x.alternative_id === "ALT-REASSIGN");
+    if (reassign && reassign.kind !== "infeasible") {
+      reassign.kind = "recommended";
+      recommended = reassign.alternative_id;
+    } else {
+      const mgr = list.find((x) => x.alternative_id === "ALT-MANAGER");
+      if (mgr) {
+        mgr.kind = "recommended";
+        recommended = mgr.alternative_id;
+      }
     }
   }
   if (constraints.includes("manager_off_floor")) {
@@ -525,6 +632,82 @@ function recordRules(s: MockState, proposalId: string, a: Analysis) {
   }
 }
 
+function buildBlockerAlternatives(s: MockState, situationId: string, constraints: string[]): { list: Alternative[]; recommended: string; assumptions: string[] } {
+  const sit = s.situations.find((x) => x.situation_id === situationId);
+  const tid = (sit?.data as { task_id?: string })?.task_id;
+  const blocked = tid ? task(s, tid) : undefined;
+  const bucket = SCENARIOS.scenarios[0]?.pickup_bucket ?? "BKT-PICKUP";
+  const total = s.tasks.filter((t) => t.bucket_id === bucket && t.status !== "completed").length;
+  const baseline: Alternative = {
+    alternative_id: "ALT-BASELINE",
+    kind: "baseline",
+    name: "If we do nothing",
+    summary: blocked ? `${blocked.title} stays blocked.` : "No change.",
+    impact_chips: [{ label: `${Math.max(0, total - 1)} of ${total} on time`, tone: "risk" }],
+    methods: ["rules"],
+    diffs: [],
+    impact: [],
+    reason_codes: [{ code: "UNRESOLVED_BLOCKER", text: "Blocker unresolved." }],
+    on_time: { met: Math.max(0, total - 1), total },
+  };
+  if (!blocked) return { list: [baseline], recommended: "ALT-BASELINE", assumptions: [] };
+  const megan = employee(s, "EMP-04-009");
+  const chloe = employee(s, "EMP-04-011");
+  const backroom = constraints.includes("backroom_checked")
+    ? ({
+        alternative_id: "ALT-BACKROOM",
+        kind: "infeasible" as const,
+        name: "Search the backroom, then pick",
+        summary: "Backroom already checked.",
+        impact_chips: [{ label: `0 of ${total} on time`, tone: "risk" }],
+        methods: ["rules", "sop"],
+        diffs: [],
+        impact: [],
+        reason_codes: [],
+        on_time: { met: 0, total },
+      } satisfies Alternative)
+    : ({
+        alternative_id: "ALT-BACKROOM",
+        kind: "recommended" as const,
+        name: "Search the backroom, then pick",
+        summary: `${megan?.display_name ?? "Megan"} searches Z-STOCK-1, then stages the order; ${chloe?.display_name ?? "Chloe"} may cover the next pickup.`,
+        impact_chips: [{ label: `${total} of ${total} on time`, tone: "ok" }],
+        methods: ["rules", "sop"],
+        diffs: [
+          diff(s, blocked, "reassigned", { who: "EMP-04-009", start: ms(logicalNow(s)), end: ms(logicalNow(s)) + 9 * MIN }, "Backroom search then pick", true),
+        ],
+        impact: [],
+        reason_codes: [{ code: "BACKROOM_SEARCH", text: "Book shows 1 unit in stockroom." }],
+        on_time: { met: total, total },
+      } satisfies Alternative);
+  const truck: Alternative = {
+    alternative_id: "ALT-TRUCK",
+    kind: "feasible",
+    name: "Pull from the inbound truck",
+    summary: "Priority-scan the AirPods case on ASN-2026-11-27-003, then stage from the dock.",
+    impact_chips: [{ label: `${total} of ${total} on time`, tone: "ok" }],
+    methods: ["rules", "sop"],
+    diffs: [],
+    impact: [],
+    reason_codes: [{ code: "INBOUND_SUPPLY", text: "Late electronics truck carries this SKU." }],
+    on_time: { met: total, total },
+  };
+  const customer: Alternative = {
+    alternative_id: "ALT-CUSTOMER",
+    kind: "feasible",
+    name: "Tell the customer now",
+    summary: "Honest ready time after inbound put-away.",
+    impact_chips: [{ label: `${total - 1} of ${total} on time`, tone: "warn" }],
+    methods: ["rules", "sop"],
+    diffs: [],
+    impact: [],
+    reason_codes: [],
+    on_time: { met: total - 1, total },
+  };
+  const recommended = backroom.kind === "recommended" ? "ALT-BACKROOM" : "ALT-TRUCK";
+  return { list: [backroom, truck, customer, baseline], recommended, assumptions: ["Each pickup takes 4 minutes."] };
+}
+
 export function createProposal(s: MockState, situationId: string, constraints: string[], supersedes: string | null) {
   const pid = nextId(s, "PRP");
   const prev = s.proposals.filter((p) => p.situation_id === situationId).length;
@@ -554,6 +737,22 @@ export function createProposal(s: MockState, situationId: string, constraints: s
   }
   const sit = s.situations.find((x) => x.situation_id === situationId);
   sit?.proposal_ids.push(pid);
+  if (sit?.type === "task_blocker") {
+    const { list, recommended, assumptions } = buildBlockerAlternatives(s, situationId, constraints);
+    const t = task(s, (sit.data as { task_id?: string }).task_id ?? "");
+    const solv = solvabilityChecks(s, null);
+    solv.checks[0] = { ...solv.checks[0]!, passed: true, reason: "Blocker task loaded." };
+    solv.checks_passed = solv.checks.filter((c) => c.passed).length;
+    solv.passed = solv.checks_passed === solv.checks_total;
+    s.proposals.at(-1)!.frozen = {
+      alternatives: list,
+      recommended,
+      solvability: solv,
+      original_deadline_at: t?.original_due_at ?? logicalNow(s),
+      assumptions,
+    };
+    return pid;
+  }
   const a = situationAnalysis(s, situationId);
   if (a) {
     const { list, recommended } = buildAlternatives(s, a, constraints);
@@ -573,7 +772,7 @@ export function detect(s: MockState, sc: Scenario, emit: Emit) {
     shipment.processing_status = "running";
   }
   const dock = task(s, sc.trigger.task_id);
-  if (dock) dock.status = "in_progress";
+  if (dock) anchorDockToLateArrival(s, dock, at);
   const a = analyse(s, sc);
   if (!a) return;
   const sid = nextId(s, "SIT");

@@ -30,11 +30,11 @@ export function onStreamEvent(fn: Listener): () => void {
 }
 
 const INVALIDATIONS: Record<StreamEventKind, string[]> = {
-  situation_updated: ["situations", "dashboard", "feed", "proposals", "timeline"],
-  proposal_ready: ["situations", "dashboard", "feed", "proposals", "timeline", "notifications"],
-  plan_published: ["situations", "dashboard", "feed", "proposals", "timeline", "tasks", "plan-banner", "notifications", "executed", "audit", "rule-executions"],
+  situation_updated: ["situations", "dashboard", "feed", "proposals", "timeline", "assistant", "tasks", "blockers", "notifications"],
+  proposal_ready: ["situations", "dashboard", "feed", "proposals", "timeline", "notifications", "assistant"],
+  plan_published: ["situations", "dashboard", "feed", "proposals", "timeline", "tasks", "plan-banner", "notifications", "executed", "audit", "rule-executions", "blockers", "assistant"],
   info_requested: ["situations", "dashboard", "notifications"],
-  blocker_raised: ["blockers", "situations", "dashboard", "feed", "tasks", "notifications"],
+  blocker_raised: ["blockers", "situations", "dashboard", "feed", "tasks", "notifications", "assistant"],
   clock: ["clock", "freshness", "dashboard"],
   freshness: ["freshness", "dashboard", "proposals"],
   reset: [],

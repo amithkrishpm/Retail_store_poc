@@ -1,0 +1,16 @@
+import { BASE, JAMES, launch, login, shot, watch, issues, api } from "./e2e_lib.mjs";
+const { browser, ctx } = await launch();
+const page = await ctx.newPage();
+watch(page, "lead");
+await login(page, JAMES);
+await page.waitForURL(/\/lead\//);
+const det = (await api(page, "GET", "/situations")).data;
+const list = det.items ?? det;
+const sid = list.find((s) => s.status === "proposed")?.situation_id;
+const sd = (await api(page, "GET", `/situations/${sid}`)).data;
+await page.goto(`${BASE}/lead/proposals/${sd.current_proposal_id}`, { waitUntil: "domcontentloaded" });
+await page.waitForTimeout(3000);
+await shot(page, "10-proposal-new");
+await shot(page, "10b-proposal-new-full", true);
+console.log(issues.join("\n"));
+await browser.close();

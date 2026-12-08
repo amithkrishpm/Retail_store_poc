@@ -233,6 +233,7 @@ export function ExecutedQueue() {
 
 // ---------------------------------------------------------------- Blockers
 function ReplanDialog({ blocker, onClose }: { blocker: BlockerView | null; onClose: () => void }) {
+  const navigate = useNavigate();
   const act = useBlockerAction();
   const [note, setNote] = useState("");
   const [err, setErr] = useState<string | null>(null);
@@ -271,9 +272,16 @@ function ReplanDialog({ blocker, onClose }: { blocker: BlockerView | null; onClo
             onClick={async () => {
               if (!blocker) return;
               try {
-                await act.mutateAsync({ blockerId: blocker.blocker_id, action: "replan", body: { constraints: [blocker.reason_code], note } });
+                const res = await act.mutateAsync({
+                  blockerId: blocker.blocker_id,
+                  action: "replan",
+                  body: { constraints: [blocker.reason_code], note },
+                });
                 setNote("");
                 onClose();
+                const pid = (res as BlockerView & { proposal_id?: string }).proposal_id;
+                if (pid) navigate(`/lead/proposals/${pid}`);
+                else if (res.situation_id) navigate(`/lead/situations/${res.situation_id}`);
               } catch (e) {
                 setErr(errorMessage(e));
               }
@@ -287,11 +295,17 @@ function ReplanDialog({ blocker, onClose }: { blocker: BlockerView | null; onClo
   );
 }
 
-const BLOCKER_STATUS = {
-  open: { label: "Open", tone: "risk" as const },
-  acknowledged: { label: "Acknowledged", tone: "warn" as const },
-  resolved: { label: "Resolved", tone: "ok" as const },
+const BLOCKER_STATUS: Record<string, { label: string; tone: "risk" | "warn" | "ok" | "neutral" }> = {
+  open: { label: "Open", tone: "risk" },
+  acknowledged: { label: "Acknowledged", tone: "warn" },
+  in_progress: { label: "Plan in progress", tone: "ok" },
+  escalated: { label: "Escalated", tone: "risk" },
+  resolved: { label: "Resolved", tone: "ok" },
 };
+
+function blockerStatusMeta(status: string) {
+  return BLOCKER_STATUS[status] ?? { label: status.replaceAll("_", " "), tone: "neutral" as const };
+}
 
 export function BlockersQueue() {
   const q = useBlockers();
@@ -310,7 +324,9 @@ export function BlockersQueue() {
         empty={rows.length ? null : { title: "No blockers", hint: "When an associate reports a blocker, it appears here straight away." }}
         emptyIcon={ShieldCheck}
       >
-        {rows.map((b) => (
+        {rows.map((b) => {
+          const statusMeta = blockerStatusMeta(b.status);
+          return (
           <QueueRow key={b.blocker_id} className={b.status === "resolved" ? "opacity-75" : undefined}>
             <DeadlineCountdown originalAt={b.original_due_at} size="lg" className="min-w-[180px]" />
             <div className="min-w-0 flex-1">
@@ -323,7 +339,7 @@ export function BlockersQueue() {
                 {b.note ? ` · “${b.note}”` : ""}
               </p>
             </div>
-            <Chip tone={BLOCKER_STATUS[b.status].tone}>{BLOCKER_STATUS[b.status].label}</Chip>
+            <Chip tone={statusMeta.tone}>{statusMeta.label}</Chip>
             {b.status !== "resolved" && (
               <div className="flex flex-wrap gap-2">
                 {b.status === "open" && (
@@ -331,9 +347,16 @@ export function BlockersQueue() {
                     Acknowledge
                   </Button>
                 )}
+                {b.status !== "in_progress" && (
                 <Button variant="secondary" onClick={() => setReplan(b)}>
                   <RefreshCcw /> Replan…
                 </Button>
+                )}
+                {b.proposal_id && (
+                  <Link to={`/lead/proposals/${b.proposal_id}`} className="text-[14px] font-semibold text-maroon hover:underline self-center px-2">
+                    View plan
+                  </Link>
+                )}
                 <Button variant="tertiary" onClick={() => act.mutate({ blockerId: b.blocker_id, action: "resolve" })}>
                   Resolve
                 </Button>
@@ -345,7 +368,8 @@ export function BlockersQueue() {
               </Link>
             )}
           </QueueRow>
-        ))}
+          );
+        })}
       </QueueTemplate>
       <ReplanDialog blocker={replan} onClose={() => setReplan(null)} />
     </>

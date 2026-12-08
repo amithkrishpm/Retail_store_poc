@@ -1,39 +1,29 @@
 import * as DM from "@radix-ui/react-dropdown-menu";
 import {
   AlertOctagon,
-  BarChart3,
   BookMarked,
   Boxes,
   ChevronDown,
-  ClipboardCheck,
   ClipboardList,
-  Eye,
-  FlaskConical,
-  History,
   Inbox,
   LayoutDashboard,
-  Lightbulb,
-  ListChecks,
   LogOut,
-  MessageCircleQuestion,
-  RefreshCcw,
-  Scale,
   ShieldCheck,
   Truck,
   Users,
 } from "lucide-react";
 import { useEffect } from "react";
-import { NavLink, Outlet } from "react-router-dom";
-import { ConfidentialFooter, DemoBar, Logo } from "@/components/domain/brand";
-import { FreshnessIndicator, NotificationBell, ReconnectingChip, ScenarioClockChip } from "@/components/domain/topbar";
-import { Button } from "@/components/ui/button";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { ApiModeBar } from "@/components/domain/ApiModeBar";
+import { Logo } from "@/components/domain/brand";
+import { FreshnessIndicator, ReconnectingChip, StoreTimeChip } from "@/components/domain/topbar";
 import { CountBadge } from "@/components/ui/chip";
 import { Tooltip } from "@/components/ui/misc";
 import { toast } from "@/components/ui/toast";
-import { AssistantDrawer } from "@/features/assistant/AssistantDrawer";
+import { ChatDock } from "@/features/assistant/ChatDock";
 import { useAssistant } from "@/features/assistant/store";
-import { useClockQuery, useDashboard } from "@/lib/api/queries";
-import { useLogout, useSessionValue } from "@/lib/auth";
+import { useDashboard } from "@/lib/api/queries";
+import { PRESENTER_CONSOLE_PATH, useLogout, useSessionValue } from "@/lib/auth";
 import { initials } from "@/lib/format";
 import { onStreamEvent, useEventStream } from "@/lib/stream";
 import { cn } from "@/lib/utils";
@@ -47,66 +37,49 @@ interface NavItem {
 
 export function LeadShell() {
   const session = useSessionValue();
+  const navigate = useNavigate();
   useEventStream(true);
   const { data: summary } = useDashboard();
-  const { data: clock } = useClockQuery();
   const logout = useLogout();
-  const pageAnchor = useAssistant((s) => s.pageAnchor);
-  const openForPage = useAssistant((s) => s.openForPage);
+  const dockOpen = useAssistant((s) => s.dockOpen);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (!session.is_demo_admin) return;
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === "d") {
+        e.preventDefault();
+        void navigate(PRESENTER_CONSOLE_PATH);
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate, session.is_demo_admin]);
 
   useEffect(
     () =>
       onStreamEvent((e) => {
-        if (e.kind === "proposal_ready") toast({ tone: "info", title: "A proposal is ready", body: "Review it before anything changes." });
+        if (e.kind === "proposal_ready") toast({ tone: "info", title: "A plan is ready", body: "Review it on Situations." });
         if (e.kind === "blocker_raised" && e.payload.situation_id) toast({ tone: "warn", title: "Blocker reported", body: "An associate is blocked. See Blockers." });
       }),
     [],
   );
 
-  const groups: { title: string; items: NavItem[] }[] = [
-    { title: "Today", items: [{ to: "/lead/dashboard", label: "Dashboard", icon: LayoutDashboard }] },
-    {
-      title: "Decisions",
-      items: [
-        { to: "/lead/situations", label: "Situations", icon: AlertOctagon },
-        { to: "/lead/approvals", label: "Approvals", icon: ClipboardCheck, badge: summary?.pending_decisions },
-        { to: "/lead/needs-info", label: "Needs info", icon: MessageCircleQuestion, badge: summary?.needs_info },
-        { to: "/lead/monitoring", label: "Monitoring", icon: Eye },
-        { to: "/lead/executed", label: "Executed", icon: ListChecks },
-      ],
-    },
-    {
-      title: "Problems",
-      items: [
-        { to: "/lead/blockers", label: "Blockers", icon: ShieldCheck, badge: summary?.open_blockers },
-        { to: "/lead/replanning", label: "Replanning", icon: RefreshCcw },
-      ],
-    },
-    {
-      title: "Store",
-      items: [
-        { to: "/lead/tasks", label: "Tasks", icon: ClipboardList },
-        { to: "/lead/staff", label: "Staff", icon: Users },
-        { to: "/lead/inbound", label: "Inbound", icon: Truck },
-        { to: "/lead/inventory", label: "Inventory", icon: Boxes },
-        { to: "/lead/rules", label: "Rules", icon: Scale },
-        { to: "/lead/audit", label: "Audit", icon: History },
-      ],
-    },
-    {
-      title: "Tools",
-      items: [
-        { to: "/lead/playbooks", label: "Playbooks", icon: BookMarked },
-        { to: "/lead/insights", label: "Insights", icon: BarChart3 },
-        ...(session.is_demo_admin && clock?.demo_mode ? [{ to: "/lead/demo", label: "Demo", icon: FlaskConical }] : []),
-      ],
-    },
+  const items: NavItem[] = [
+    { to: "/lead/dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { to: "/lead/situations", label: "Situations", icon: AlertOctagon, badge: summary?.pending_decisions },
+    { to: "/lead/blockers", label: "Blockers", icon: ShieldCheck, badge: summary?.open_blockers },
+    { to: "/lead/tasks", label: "Tasks", icon: ClipboardList },
+    { to: "/lead/staff", label: "Staff", icon: Users },
+    { to: "/lead/inbound", label: "Inbound", icon: Truck },
+    { to: "/lead/inventory", label: "Pickups", icon: Boxes },
+    { to: "/lead/playbooks", label: "SOP library", icon: BookMarked },
   ];
 
   return (
     <div className="flex min-h-dvh flex-col">
-      {clock?.demo_mode && <DemoBar />}
-      <div className="flex flex-1">
+      <ApiModeBar />
+      {/* On wide screens an open chat pushes the page aside so the plan stays readable next to it. */}
+      <div className={cn("flex flex-1 transition-[padding] duration-200", dockOpen && "2xl:pr-[420px]")}>
         <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col border-r border-stone bg-sand md:flex min-[1100px]:w-[248px]">
           <div className="flex h-16 items-center px-4 min-[1100px]:px-5">
             <Logo variant="mark" className="h-8 min-[1100px]:hidden" />
@@ -119,32 +92,27 @@ export function LeadShell() {
             </div>
           </div>
           <nav aria-label="Main" className="scrollbar-thin flex-1 overflow-y-auto px-3 pb-4">
-            {groups.map((g) => (
-              <div key={g.title} className="mt-4 first:mt-1">
-                <p className="mb-1 hidden px-3 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted min-[1100px]:block">{g.title}</p>
-                <ul className="space-y-0.5">
-                  {g.items.map((it) => (
-                    <li key={it.to}>
-                      <Tooltip content={<span className="min-[1100px]:hidden">{it.label}</span>} side="right">
-                        <NavLink
-                          to={it.to}
-                          className={({ isActive }) =>
-                            cn(
-                              "relative flex h-11 items-center gap-3 rounded-button px-3 text-[15px] font-semibold transition-colors",
-                              isActive ? "bg-white text-maroon shadow-card before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-chip before:bg-red" : "text-ink hover:bg-sand-deep",
-                            )
-                          }
-                        >
-                          <it.icon className="size-[18px] shrink-0" aria-hidden />
-                          <span className="hidden flex-1 min-[1100px]:block">{it.label}</span>
-                          {!!it.badge && <CountBadge count={it.badge} className="max-[1099px]:absolute max-[1099px]:right-1 max-[1099px]:top-1" />}
-                        </NavLink>
-                      </Tooltip>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+            <ul className="mt-2 space-y-0.5">
+              {items.map((it) => (
+                <li key={it.to}>
+                  <Tooltip content={<span className="min-[1100px]:hidden">{it.label}</span>} side="right">
+                    <NavLink
+                      to={it.to}
+                      className={({ isActive }) =>
+                        cn(
+                          "relative flex h-11 items-center gap-3 rounded-button px-3 text-[15px] font-semibold transition-colors",
+                          isActive ? "bg-white text-maroon shadow-card before:absolute before:inset-y-2 before:left-0 before:w-1 before:rounded-chip before:bg-red" : "text-ink hover:bg-sand-deep",
+                        )
+                      }
+                    >
+                      <it.icon className="size-[18px] shrink-0" aria-hidden />
+                      <span className="hidden flex-1 min-[1100px]:block">{it.label}</span>
+                      {!!it.badge && <CountBadge count={it.badge} className="max-[1099px]:absolute max-[1099px]:right-1 max-[1099px]:top-1" />}
+                    </NavLink>
+                  </Tooltip>
+                </li>
+              ))}
+            </ul>
           </nav>
           <div className="border-t border-stone px-3 py-3">
             <Logo variant="full" className="mx-auto hidden h-12 min-[1100px]:block" />
@@ -168,18 +136,10 @@ export function LeadShell() {
             </p>
             <div className="ml-auto flex items-center gap-2">
               <ReconnectingChip />
-              <ScenarioClockChip />
+              <StoreTimeChip />
               <div className="hidden sm:block">
                 <FreshnessIndicator />
               </div>
-              <NotificationBell linkBase="lead" />
-              <Tooltip content={pageAnchor ? `Ask about this ${pageAnchor.kind}` : "Open a situation, task or proposal to ask LumiX"}>
-                <span>
-                  <Button variant="secondary" size="md" onClick={openForPage} disabled={!pageAnchor} className="hidden sm:inline-flex">
-                    <Lightbulb className="text-orange" /> Ask LumiX
-                  </Button>
-                </span>
-              </Tooltip>
               <DM.Root>
                 <DM.Trigger asChild>
                   <button type="button" className="flex h-11 items-center gap-1 rounded-button px-1.5 hover:bg-sand-deep" aria-label="User menu">
@@ -205,10 +165,9 @@ export function LeadShell() {
           <main className="mx-auto w-full max-w-[1480px] flex-1 px-4 py-6 md:px-6 lg:px-8">
             <Outlet />
           </main>
-          <ConfidentialFooter demo={clock?.demo_mode} />
         </div>
       </div>
-      <AssistantDrawer side="right" />
+      <ChatDock />
     </div>
   );
 }

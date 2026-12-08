@@ -39,7 +39,7 @@ export function ErrorState({ error, onRetry, className }: { error: unknown; onRe
   );
 }
 
-export function ForbiddenState({ who = "a Shift Lead or Store Manager", back = "/" }: { who?: string; back?: string }) {
+export function ForbiddenState({ who = "the store manager", back = "/" }: { who?: string; back?: string }) {
   return (
     <EmptyState
       icon={Lock}

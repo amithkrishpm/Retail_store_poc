@@ -1,12 +1,22 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { Navigate, Outlet, useLocation } from "react-router-dom";
-import { api, ApiError, setMockSessionToken } from "./api/client";
-import { qk, useSession } from "./api/queries";
+import { api, clearTabAuthenticated, markTabAuthenticated, setMockSessionToken } from "./api/client";
+import { useSession } from "./api/queries";
 import type { AppRole, Session } from "./api/types";
 
 export function homeFor(role: AppRole) {
   return role === "lead" ? "/lead/dashboard" : "/associate/tasks";
 }
+
+/** Safe redirect target after login (?next= or location state). */
+export function postLoginPath(role: AppRole, next: string | null | undefined): string {
+  if (!next || !next.startsWith("/") || next.startsWith("//")) return homeFor(role);
+  if (role === "lead" && !next.startsWith("/lead")) return homeFor(role);
+  if (role === "associate" && !next.startsWith("/associate")) return homeFor(role);
+  return next;
+}
+
+export const PRESENTER_CONSOLE_PATH = "/lead/console";
 
 export async function login(email: string, password: string): Promise<Session> {
   const res = await api<{ token?: string; session?: Session } & Partial<Session>>("/auth/login", {
@@ -14,6 +24,7 @@ export async function login(email: string, password: string): Promise<Session> {
     body: { email, password },
   });
   if (res.token) setMockSessionToken(res.token);
+  markTabAuthenticated();
   return (res.session ?? res) as Session;
 }
 
@@ -24,6 +35,7 @@ export function useLogout() {
       await api<void>("/auth/logout", { method: "POST" });
     } finally {
       setMockSessionToken(null);
+      clearTabAuthenticated();
       qc.clear();
       window.location.assign("/login");
     }
@@ -38,14 +50,10 @@ export function useSessionValue(): Session {
 
 /** Route guard: unauthenticated -> /login; wrong role -> that role's home. */
 export function RequireRole({ role }: { role: AppRole }) {
-  const { data, isLoading, error } = useSession();
+  const { data, isLoading } = useSession();
   const loc = useLocation();
-  const qc = useQueryClient();
   if (isLoading) return <FullPageLoader />;
-  if (error || !data) {
-    if (error instanceof ApiError && error.status === 401) qc.removeQueries({ queryKey: qk.session });
-    return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
-  }
+  if (!data) return <Navigate to="/login" replace state={{ from: loc.pathname }} />;
   if (data.role !== role) return <Navigate to={homeFor(data.role)} replace />;
   return <Outlet />;
 }

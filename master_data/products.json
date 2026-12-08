@@ -128,6 +128,22 @@
     "created_at": "2026-10-28T06:00:00-05:00"
   },
   {
+    "product_id": "PRD-E08B",
+    "canonical_sku": "SMG-GBUDS3-PRO-GRY",
+    "parent_style": "SMG-GBUDS3",
+    "title": "Samsung Galaxy Buds3 Pro Graphite",
+    "brand": "Samsung",
+    "department": "electronics",
+    "color": "Graphite",
+    "size_label": "One Size",
+    "base_uom": "EACH",
+    "unit_cost": 150.0,
+    "unit_retail_price": 229.99,
+    "gtin": "0881939042955",
+    "is_active": true,
+    "created_at": "2026-10-28T06:00:00-05:00"
+  },
+  {
     "product_id": "PRD-M01",
     "canonical_sku": "NKE-DRI-FIT-TEE-L-NVY",
     "parent_style": "NKE-DRI-FIT-TEE",
@@ -139,7 +155,7 @@
     "base_uom": "EACH",
     "unit_cost": 18.0,
     "unit_retail_price": 35.0,
-    "gtin": "0881939042955",
+    "gtin": "0889703905715",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -155,7 +171,7 @@
     "base_uom": "EACH",
     "unit_cost": 18.0,
     "unit_retail_price": 35.0,
-    "gtin": "0889703905715",
+    "gtin": "0887635473142",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -171,7 +187,7 @@
     "base_uom": "EACH",
     "unit_cost": 35.0,
     "unit_retail_price": 69.5,
-    "gtin": "0887635473142",
+    "gtin": "0886241752544",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -187,7 +203,7 @@
     "base_uom": "EACH",
     "unit_cost": 35.0,
     "unit_retail_price": 69.5,
-    "gtin": "0886241752544",
+    "gtin": "0887825844140",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -203,7 +219,7 @@
     "base_uom": "EACH",
     "unit_cost": 170.0,
     "unit_retail_price": 330.0,
-    "gtin": "0887825844140",
+    "gtin": "0884460967357",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -219,7 +235,7 @@
     "base_uom": "EACH",
     "unit_cost": 28.0,
     "unit_retail_price": 55.0,
-    "gtin": "0884460967357",
+    "gtin": "0888293453178",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -235,7 +251,7 @@
     "base_uom": "EACH",
     "unit_cost": 34.0,
     "unit_retail_price": 65.0,
-    "gtin": "0888293453178",
+    "gtin": "0886756332150",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -251,7 +267,7 @@
     "base_uom": "EACH",
     "unit_cost": 18.0,
     "unit_retail_price": 35.0,
-    "gtin": "0886756332150",
+    "gtin": "0881667779376",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -267,7 +283,7 @@
     "base_uom": "EACH",
     "unit_cost": 100.0,
     "unit_retail_price": 190.0,
-    "gtin": "0881667779376",
+    "gtin": "0882445662585",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -283,7 +299,7 @@
     "base_uom": "EACH",
     "unit_cost": 170.0,
     "unit_retail_price": 330.0,
-    "gtin": "0882445662585",
+    "gtin": "0885693307665",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -299,7 +315,7 @@
     "base_uom": "EACH",
     "unit_cost": 50.0,
     "unit_retail_price": 98.0,
-    "gtin": "0885693307665",
+    "gtin": "0885710360983",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -315,7 +331,7 @@
     "base_uom": "EACH",
     "unit_cost": 60.0,
     "unit_retail_price": 115.0,
-    "gtin": "0885710360983",
+    "gtin": "0888934927891",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -331,7 +347,7 @@
     "base_uom": "EACH",
     "unit_cost": 60.0,
     "unit_retail_price": 115.0,
-    "gtin": "0888934927891",
+    "gtin": "0887887950851",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -347,7 +363,7 @@
     "base_uom": "EACH",
     "unit_cost": 45.0,
     "unit_retail_price": 89.99,
-    "gtin": "0887887950851",
+    "gtin": "0884466589567",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -363,7 +379,7 @@
     "base_uom": "EACH",
     "unit_cost": 52.0,
     "unit_retail_price": 100.0,
-    "gtin": "0884466589567",
+    "gtin": "0888429141456",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -379,7 +395,7 @@
     "base_uom": "EACH",
     "unit_cost": 58.0,
     "unit_retail_price": 110.0,
-    "gtin": "0888429141456",
+    "gtin": "0883303082117",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -395,7 +411,7 @@
     "base_uom": "EACH",
     "unit_cost": 22.0,
     "unit_retail_price": 49.99,
-    "gtin": "0883303082117",
+    "gtin": "0882625792787",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -411,7 +427,7 @@
     "base_uom": "EACH",
     "unit_cost": 85.0,
     "unit_retail_price": 163.0,
-    "gtin": "0882625792787",
+    "gtin": "0887665963761",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -427,7 +443,7 @@
     "base_uom": "EACH",
     "unit_cost": 90.0,
     "unit_retail_price": 171.0,
-    "gtin": "0887665963761",
+    "gtin": "0888995970241",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -443,7 +459,7 @@
     "base_uom": "EACH",
     "unit_cost": 55.0,
     "unit_retail_price": 109.99,
-    "gtin": "0888995970241",
+    "gtin": "0883479708607",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -459,7 +475,7 @@
     "base_uom": "EACH",
     "unit_cost": 22.0,
     "unit_retail_price": 45.0,
-    "gtin": "0883479708607",
+    "gtin": "0884026113008",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -475,7 +491,7 @@
     "base_uom": "EACH",
     "unit_cost": 340.0,
     "unit_retail_price": 569.99,
-    "gtin": "0884026113008",
+    "gtin": "0889786748825",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -491,7 +507,7 @@
     "base_uom": "EACH",
     "unit_cost": 55.0,
     "unit_retail_price": 109.99,
-    "gtin": "0889786748825",
+    "gtin": "0885728765136",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -507,7 +523,7 @@
     "base_uom": "EACH",
     "unit_cost": 20.0,
     "unit_retail_price": 40.0,
-    "gtin": "0885728765136",
+    "gtin": "0886488854841",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   },
@@ -523,7 +539,7 @@
     "base_uom": "EACH",
     "unit_cost": 28.0,
     "unit_retail_price": 55.0,
-    "gtin": "0886488854841",
+    "gtin": "0882566942273",
     "is_active": true,
     "created_at": "2026-10-28T06:00:00-05:00"
   }

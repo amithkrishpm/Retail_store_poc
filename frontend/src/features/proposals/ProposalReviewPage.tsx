@@ -1,17 +1,32 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, Ban, CheckCircle2, GitCompareArrows, Lightbulb, List, Lock, PencilLine, RefreshCcw, Rows3, Sparkles, TriangleAlert } from "lucide-react";
+import {
+  ArrowLeft,
+  Ban,
+  CheckCircle2,
+  ChevronDown,
+  GitCompareArrows,
+  List,
+  Lock,
+  MessageCircle,
+  PencilLine,
+  RefreshCcw,
+  Rows3,
+  ShieldCheck,
+  Sparkles,
+  TriangleAlert,
+  Undo2,
+  Users,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { EvidenceChip } from "@/components/domain/evidence";
-import { CHANGE_LABELS, DiffRow, ImpactPanel, MethodChips, MethodTracePanel } from "@/components/domain/proposal-parts";
+import { CitationCard, EvidenceChip } from "@/components/domain/evidence";
+import { CHANGE_LABELS, DiffRow, ImpactPanel, MethodTracePanel } from "@/components/domain/proposal-parts";
 import { CardSkeleton, DegradedChip, ErrorState, ForbiddenState, StaleBanner } from "@/components/domain/states";
-import { DeadlineCountdown, EvidenceGauge, SeverityBadge, SolvabilityBadge } from "@/components/domain/status";
+import { DeadlineCountdown, SeverityBadge, SolvabilityBadge } from "@/components/domain/status";
 import { ShiftTimeline } from "@/components/domain/timeline";
 import { Button } from "@/components/ui/button";
-import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
-import { Chip } from "@/components/ui/chip";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Label, RadioCards, Skeleton, Textarea, Tooltip } from "@/components/ui/misc";
+import { Label, RadioCards, Skeleton, Textarea } from "@/components/ui/misc";
 import { useAssistant, usePageAnchor } from "@/features/assistant/store";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
 import { useApprove, useDemoState, useProposal, useReject, useRequestAlternative, useStaff, useTimeline, validateModifications } from "@/lib/api/queries";
@@ -24,77 +39,286 @@ import { cn } from "@/lib/utils";
 
 const GROUP_ORDER: ChangeKind[] = ["moved_up", "reassigned", "deferred", "created", "cancelled"];
 
-function AlternativeCard({ alt, selected, onSelect }: { alt: Alternative; selected: boolean; onSelect: () => void }) {
-  const infeasible = alt.kind === "infeasible";
-  const tag = { recommended: "Recommended", baseline: "If we do nothing", feasible: "Alternative", infeasible: "Not feasible" }[alt.kind];
+const KIND_TAG: Record<Alternative["kind"], string> = { recommended: "Recommended", baseline: "If we do nothing", feasible: "Alternative", infeasible: "Not feasible" };
+
+/** One plain-language outcome figure. */
+function Stat({ label, value, note, tone = "neutral" }: { label: string; value: string; note?: string; tone?: "ok" | "warn" | "neutral" }) {
   return (
-    <button
-      type="button"
-      onClick={onSelect}
-      disabled={infeasible}
-      aria-pressed={selected}
-      className={cn(
-        "w-full rounded-card border p-4 text-left transition-[border,box-shadow,background]",
-        infeasible ? "cursor-not-allowed border-dashed border-stone bg-canvas opacity-80" : selected ? "border-red bg-white shadow-raised ring-1 ring-red" : "border-stone bg-white hover:border-stone-deep",
-      )}
-    >
-      <span
-        className={cn(
-          "inline-flex rounded-chip px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em]",
-          alt.kind === "recommended" ? "bg-gradient-red-maroon text-white" : alt.kind === "baseline" ? "bg-sand-deep text-ink" : infeasible ? "bg-stone/60 text-ink" : "bg-info-tint text-info",
-        )}
-      >
-        {tag}
-      </span>
-      <p className={cn("mt-2 text-[15px] font-semibold leading-5", infeasible ? "text-ink-muted" : "text-ink")}>{alt.name}</p>
-      <p className="mt-1 text-[13px] leading-5 text-ink-muted">{alt.summary}</p>
-      {infeasible ? (
-        <ul className="mt-2 space-y-1">
-          {alt.reason_codes.map((r) => (
-            <li key={r.code} className="flex gap-1.5 text-[13px] font-semibold text-red">
-              <Ban className="mt-0.5 size-3.5 shrink-0" /> {r.text}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          {alt.impact_chips.map((c) => (
-            <Chip key={c.label} tone={c.tone}>
-              {c.label}
-            </Chip>
-          ))}
-        </div>
-      )}
-      <div className="mt-3">
-        <MethodChips methods={alt.methods} />
-      </div>
-    </button>
+    <div className="rounded-card bg-white/10 px-4 py-3 ring-1 ring-white/15">
+      <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-white/70">{label}</p>
+      <p className="mt-0.5 text-[26px] font-bold leading-8 text-white tabular">{value}</p>
+      {note && <p className={cn("mt-0.5 text-[12.5px] font-semibold leading-4", tone === "ok" ? "text-success-soft" : tone === "warn" ? "text-amber-soft" : "text-white/75")}>{note}</p>}
+    </div>
   );
 }
 
-function SuccessPanel({ res, onTimeline }: { res: ApproveResponse; onTimeline: () => void }) {
+/** The plan being reviewed, explained for someone who has ten seconds. */
+function PlanHero({
+  alt,
+  baseline,
+  recommended,
+  people,
+  moved,
+  deferred,
+  onBack,
+  settledLabel,
+}: {
+  alt: Alternative;
+  baseline: Alternative | null;
+  recommended: boolean;
+  people: number;
+  moved: number;
+  deferred: number;
+  onBack: () => void;
+  /** Set once the proposal has been decided, e.g. "Published plan". */
+  settledLabel?: string | null;
+}) {
+  const total = alt.on_time.total;
+  const showTime = total > 0;
+  const baseMet = baseline && baseline.on_time.total > 0 ? baseline.on_time.met : null;
+  const delta = baseMet !== null ? alt.on_time.met - baseMet : null;
+  const isBaseline = alt.kind === "baseline";
+  const reason = (() => {
+    if (isBaseline) return baseMet !== null ? `Nothing changes, so ${plural(total - alt.on_time.met, "pickup")} would miss the deadline.` : "Nothing changes in the store.";
+    const bits: string[] = [];
+    if (showTime) bits.push(alt.on_time.met === total ? `Every one of the ${total} pickups is ready on time` : `${alt.on_time.met} of ${total} pickups are ready on time`);
+    if (delta !== null && delta > 0) bits.push(`${plural(delta, "more pickup")} on time than the baseline plan`);
+    const lead = bits.length ? `${bits.join(", ")}.` : "";
+    const cost = deferred > 0 ? ` Only deferrable work moves (${plural(deferred, "task")}), and original deadlines never change.` : " Original deadlines never change.";
+    return `${lead}${cost}`.trim();
+  })();
   return (
-    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} role="status" aria-live="assertive" className="flex flex-wrap items-center gap-4 rounded-card border border-success/30 bg-success-tint px-5 py-4">
-      <span className="grid size-11 place-items-center rounded-full bg-success text-white">
-        <CheckCircle2 className="size-6" />
-      </span>
-      <div className="min-w-0 flex-1">
-        <p className="text-[18px] font-semibold text-success-ink">
-          Revision {res.revision} published. {plural(res.associates_notified, "associate")} notified.
-        </p>
-        <p className="text-[14px] text-ink">
-          {res.tasks_moved} task{res.tasks_moved === 1 ? "" : "s"} changed, {res.tasks_deferred} deferred. Original deadlines stay unchanged.
-        </p>
+    <motion.section initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} aria-label="Plan summary" className="overflow-hidden rounded-card bg-gradient-maroon-deep text-white shadow-raised">
+      <div className="px-6 pb-5 pt-5">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 rounded-chip bg-white/15 px-2.5 py-1 text-[12px] font-bold uppercase tracking-[0.08em]">
+            {settledLabel ? <CheckCircle2 className="size-3.5 text-success-soft" aria-hidden /> : recommended ? <Sparkles className="size-3.5 text-orange-soft" aria-hidden /> : <GitCompareArrows className="size-3.5" aria-hidden />}
+            {settledLabel ?? (recommended ? "LumiX recommends" : KIND_TAG[alt.kind])}
+          </span>
+          {!recommended && !settledLabel && (
+            <button type="button" onClick={onBack} className="inline-flex items-center gap-1 rounded-chip px-2 py-1 text-[13px] font-semibold text-white/85 underline-offset-4 hover:underline">
+              <Undo2 className="size-3.5" aria-hidden /> Back to recommended plan
+            </button>
+          )}
+        </div>
+        <h2 className="mt-3 max-w-[40ch] text-[26px] font-semibold leading-[1.2] text-white">{alt.name}</h2>
+        <p className="mt-1.5 max-w-[62ch] text-[15px] leading-6 text-white/85">{alt.summary}</p>
+        <p className="mt-3 max-w-[62ch] border-l-2 border-orange pl-3 text-[14.5px] leading-6 text-white/90">{reason}</p>
       </div>
-      <Button variant="secondary" onClick={onTimeline}>
-        View on timeline
-      </Button>
-      <Button asChild>
-        <Link to="/lead/executed">Open Executed</Link>
-      </Button>
+      <div className={cn("grid gap-3 border-t border-white/10 bg-black/10 px-6 py-4", showTime ? "sm:grid-cols-3" : "sm:grid-cols-2")}>
+        {showTime && (
+          <Stat
+            label="Pickups on time"
+            value={`${alt.on_time.met} of ${total}`}
+            tone={alt.on_time.met === total ? "ok" : "warn"}
+            note={baseMet !== null && !isBaseline ? (delta! > 0 ? `up from ${baseMet} of ${baseline!.on_time.total} today` : delta === 0 ? "same as the baseline plan" : `down from ${baseMet} today`) : alt.on_time.met === total ? "all on time" : "some at risk"}
+          />
+        )}
+        <Stat label="People involved" value={String(people)} note={people === 0 ? "no one affected" : people === 1 ? "one teammate affected" : "teammates affected"} />
+        <Stat label="Tasks changing" value={String(moved + deferred)} note={deferred ? `${moved} moved · ${deferred} deferred` : moved ? "none deferred" : "no changes"} />
+      </div>
+    </motion.section>
+  );
+}
+
+/** Side-by-side choice cards: the numbers first, the name second. */
+function OptionPicker({ alts, selected, onSelect }: { alts: Alternative[]; selected: string | null; onSelect: (id: string) => void }) {
+  return (
+    <section aria-label="Choose a plan">
+      <div className="mb-2.5 flex items-baseline justify-between">
+        <h2 className="text-[18px] font-semibold text-maroon">Choose a plan</h2>
+        <span className="text-[13px] text-ink-muted">{plural(alts.length, "option")}</span>
+      </div>
+      <div role="radiogroup" aria-label="Plan options" className="grid gap-3 md:grid-cols-3">
+        {alts.map((a) => {
+          const infeasible = a.kind === "infeasible";
+          const isSel = a.alternative_id === selected;
+          const full = a.on_time.total > 0 && a.on_time.met === a.on_time.total;
+          return (
+            <button
+              key={a.alternative_id}
+              type="button"
+              role="radio"
+              aria-checked={isSel}
+              disabled={infeasible}
+              onClick={() => onSelect(a.alternative_id)}
+              className={cn(
+                "group relative flex flex-col rounded-card border p-4 text-left transition-[border,box-shadow,background]",
+                infeasible ? "cursor-not-allowed border-dashed border-stone bg-canvas opacity-80" : isSel ? "border-red bg-white shadow-raised ring-1 ring-red" : "border-stone bg-white hover:border-stone-deep hover:shadow-card",
+              )}
+            >
+              <span className="flex items-center justify-between gap-2">
+                <span
+                  className={cn(
+                    "inline-flex rounded-chip px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.05em]",
+                    a.kind === "recommended" ? "bg-gradient-red-maroon text-white" : a.kind === "baseline" ? "bg-sand-deep text-ink" : infeasible ? "bg-stone/60 text-ink" : "bg-info-tint text-info",
+                  )}
+                >
+                  {KIND_TAG[a.kind]}
+                </span>
+                <span className={cn("grid size-5 place-items-center rounded-full border-2", isSel ? "border-red bg-red text-white" : "border-stone-deep bg-white")} aria-hidden>
+                  {isSel && <CheckCircle2 className="size-3.5" />}
+                </span>
+              </span>
+              <span className={cn("mt-2.5 text-[15px] font-semibold leading-5", infeasible ? "text-ink-muted" : "text-ink")}>{a.name}</span>
+              {infeasible ? (
+                <ul className="mt-2 space-y-1">
+                  {a.reason_codes.map((r) => (
+                    <li key={r.code} className="flex gap-1.5 text-[13px] font-semibold text-red">
+                      <Ban className="mt-0.5 size-3.5 shrink-0" /> {r.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <>
+                  <span className="mt-1 line-clamp-2 text-[13px] leading-5 text-ink-muted">{a.summary}</span>
+                  {a.on_time.total > 0 && (
+                    <span className={cn("mt-3 inline-flex w-fit items-center gap-1.5 rounded-chip px-2.5 py-1 text-[13px] font-bold tabular", full ? "bg-success-tint text-success-ink" : "bg-red-tint text-red")}>
+                      {a.on_time.met} of {a.on_time.total} on time
+                    </span>
+                  )}
+                </>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+function SuccessPanel({ res, decidedBy, decidedAt, onTimeline }: { res: ApproveResponse; decidedBy?: string | null; decidedAt?: string | null; onTimeline: () => void }) {
+  return (
+    <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} role="status" aria-live="assertive" className="rounded-card border border-success/30 bg-success-tint px-5 py-4">
+      <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-success-ink">Published</p>
+      <div className="mt-2 flex flex-wrap items-center gap-4">
+        <span className="grid size-11 place-items-center rounded-full bg-success text-white">
+          <CheckCircle2 className="size-6" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="text-[18px] font-semibold text-success-ink">
+            Approved{decidedBy ? ` by ${decidedBy}` : ""}
+            {decidedAt ? ` at ${fmtTime(decidedAt)}` : ""} · {plural(res.associates_notified, "associate")} notified
+          </p>
+          <p className="text-[14px] text-ink">
+            {res.tasks_moved} task{res.tasks_moved === 1 ? "" : "s"} changed, {res.tasks_deferred} deferred.
+          </p>
+        </div>
+        <Button variant="secondary" onClick={onTimeline}>
+          Back to overview
+        </Button>
+        <Button asChild>
+          <Link to="/lead/situations">Situations</Link>
+        </Button>
+      </div>
     </motion.div>
   );
 }
+
+/** Rules, SOP guidance, data sources and method: everything that supports the plan, after the plan. */
+function WhyItsSafe({ p, degraded, settled }: { p: ProposalView; degraded: boolean; settled?: boolean }) {
+  const [open, setOpen] = useState<string | null>(null);
+  const rules = p.rules_checked ?? [];
+  const failing = rules.filter((r) => !r.passed).length;
+  const sections: { id: string; title: string; hint: string; body: React.ReactNode }[] = [];
+  if (rules.length)
+    sections.push({
+      id: "rules",
+      title: "Store rules",
+      hint: failing ? `${failing} need attention` : `${rules.length} of ${rules.length} pass`,
+      body: (
+        <ul className="grid gap-2 md:grid-cols-2">
+          {rules.map((r) => (
+            <li key={r.rule_id} className="flex gap-2.5 rounded-button border border-stone bg-white p-3">
+              {r.passed ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" aria-label="Passes" /> : <TriangleAlert className="mt-0.5 size-4 shrink-0 text-red" aria-label="Needs attention" />}
+              <div className="min-w-0">
+                <p className="flex flex-wrap items-center gap-x-2 text-[14px] font-semibold text-ink">
+                  {r.rule_name}
+                  {r.hard && (
+                    <span className="inline-flex items-center gap-1 text-[11.5px] font-bold uppercase tracking-[0.05em] text-maroon">
+                      <Lock className="size-3" aria-hidden /> Must hold
+                    </span>
+                  )}
+                </p>
+                <p className="mt-0.5 text-[13px] leading-5 text-ink-muted">{r.summary}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      ),
+    });
+  if (p.trace.sop_citations.length)
+    sections.push({
+      id: "sop",
+      title: "Procedures cited",
+      hint: plural(p.trace.sop_citations.length, "SOP section"),
+      body: (
+        <div className="grid gap-2 md:grid-cols-2">
+          {p.trace.sop_citations.map((c) => (
+            <CitationCard key={c.section_id} citation={c} />
+          ))}
+        </div>
+      ),
+    });
+  sections.push({
+    id: "data",
+    title: "Data used",
+    hint: `${p.solvability.checks_passed} of ${p.solvability.checks_total} sources checked`,
+    body: (
+      <div className="flex flex-wrap items-center gap-1.5">
+        {p.evidence_refs.map((e) => (
+          <EvidenceChip key={e.ref_id} evidence={e} />
+        ))}
+        {degraded && <DegradedChip />}
+      </div>
+    ),
+  });
+  sections.push({
+    id: "tech",
+    title: "How it was worked out",
+    hint: "Technical detail",
+    body: (
+      <div className="space-y-3">
+        <MethodTracePanel trace={p.trace} showRules={!rules.length} showSop={false} />
+        <p className="text-[12.5px] text-ink-muted tabular">
+          Snapshot v{p.snapshot_version} · Plan revision {p.plan_revision} · Proposal revision {p.proposal_revision}
+        </p>
+      </div>
+    ),
+  });
+  return (
+    <section aria-label="Why this is safe" className="rounded-card border border-stone bg-sand">
+      <div className="flex flex-wrap items-center gap-3 px-5 py-4">
+        <span className={cn("grid size-9 place-items-center rounded-full", failing ? "bg-red-tint text-red" : "bg-success-tint text-success-ink")}>
+          <ShieldCheck className="size-5" aria-hidden />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-[16px] font-semibold text-ink">{failing ? "Some checks need attention" : settled ? "Checks behind this plan" : "Why this is safe to approve"}</h2>
+          <p className="text-[13px] text-ink-muted">
+            {rules.length ? `${rules.length - failing} of ${rules.length} store rules pass` : "Checks behind this plan"} · {p.solvability.checks_passed} of {p.solvability.checks_total} data sources complete
+          </p>
+        </div>
+      </div>
+      <div className="divide-y divide-stone/70 border-t border-stone/70">
+        {sections.map((s) => {
+          const isOpen = open === s.id;
+          return (
+            <div key={s.id}>
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)} className="flex min-h-12 w-full items-center gap-3 px-5 py-2 text-left hover:bg-sand-deep/50">
+                <span className="text-[14.5px] font-semibold text-ink">{s.title}</span>
+                <span className="text-[13px] text-ink-muted">{s.hint}</span>
+                <ChevronDown className={cn("ml-auto size-4 text-ink-muted transition-transform", isOpen && "rotate-180")} aria-hidden />
+              </button>
+              {isOpen && <div className="px-5 pb-4">{s.body}</div>}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
+const ASK_PROMPTS = ["Why this plan?", "What happens if I do nothing?", "Who is affected by this plan?"];
 
 export function ProposalReviewPage() {
   const { id = "" } = useParams();
@@ -105,6 +329,7 @@ export function ProposalReviewPage() {
   const staff = useStaff();
   const { nowMs } = useLogicalNow();
   const openWith = useAssistant((s) => s.openWith);
+  const openDock = useAssistant((s) => s.openDock);
   const [selected, setSelected] = useState<string | null>(null);
   const [view, setView] = useState<"list" | "timeline">("list");
   const [editing, setEditing] = useState(false);
@@ -121,11 +346,11 @@ export function ProposalReviewPage() {
   const [actionError, setActionError] = useState<string | null>(null);
   const approveKey = useRef<string>(newIdempotencyKey());
   const approve = useApprove(id);
-  usePageAnchor(q.data ? { kind: "proposal", id: q.data.proposal_id, title: q.data.title } : null);
+  usePageAnchor(q.data ? { kind: "proposal", id: q.data.proposal_id, title: q.data.title, scope: q.data.situation_type === "task_blocker" ? "blocker" : undefined } : null);
 
   const p = q.data;
   useEffect(() => {
-    if (p && !selected) setSelected(p.recommended_alternative_id);
+    if (p && !selected) setSelected(p.approved_alternative_id ?? p.recommended_alternative_id);
   }, [p, selected]);
   useEffect(() => {
     setSelected(null);
@@ -133,6 +358,7 @@ export function ProposalReviewPage() {
     setMods({});
     setIssues([]);
     setDone(null);
+    setActionError(null);
     approveKey.current = newIdempotencyKey();
   }, [id]);
 
@@ -158,11 +384,10 @@ export function ProposalReviewPage() {
   if (q.isLoading)
     return (
       <div className="space-y-4">
-        <Skeleton className="h-24 w-full rounded-card" />
-        <div className="grid gap-5 lg:grid-cols-12">
-          <CardSkeleton className="lg:col-span-3" lines={6} />
-          <CardSkeleton className="lg:col-span-6" lines={10} />
-          <CardSkeleton className="lg:col-span-3" lines={8} />
+        <Skeleton className="h-16 w-full rounded-card" />
+        <div className="grid gap-5 xl:grid-cols-12">
+          <CardSkeleton className="xl:col-span-8" lines={10} />
+          <CardSkeleton className="xl:col-span-4" lines={6} />
         </div>
       </div>
     );
@@ -170,30 +395,47 @@ export function ProposalReviewPage() {
   if (q.error || !p || !alt) return <ErrorState error={q.error} onRetry={() => void q.refetch()} />;
 
   const decided = p.status !== "proposed";
+  const settled = decided || !!done;
+  const settledLabel = !settled ? null : p.status === "rejected" ? "Rejected plan" : p.status === "superseded" || p.status === "stale" ? "Replaced plan" : "Published plan";
   const actionable = alt.kind === "recommended" || alt.kind === "feasible";
   const hard = issues.filter((i) => i.severity === "hard");
   const soft = issues.filter((i) => i.severity === "soft");
   const staleFeeds = p.stale_feeds;
   const managerOnly = p.requires_store_manager && !session.can_approve_manager_only;
   const approveBlocked = decided || !actionable || staleFeeds.length > 0 || managerOnly || hard.length > 0 || (soft.length > 0 && (!acceptRisk || !riskReason.trim())) || validating;
-  const approveTooltip = staleFeeds.length
-    ? `Needs fresh ${staleFeeds.join(", ")} data`
-    : managerOnly
-      ? "Requires Store Manager"
-      : !actionable
-        ? "Choose a feasible plan"
-        : hard.length
-          ? "Your changes break a hard rule"
-          : soft.length && (!acceptRisk || !riskReason.trim())
-            ? "Accept the at-risk outcome with a reason"
-            : decided
-              ? "This proposal has already been decided"
-              : undefined;
+  const blockedWhy = decided
+    ? "This proposal has already been decided."
+    : staleFeeds.length
+      ? `Needs fresh ${staleFeeds.join(", ")} data before it can be approved.`
+      : managerOnly
+        ? "This plan needs the Store Manager's approval."
+        : !actionable
+          ? alt.kind === "baseline"
+            ? "“If we do nothing” is for comparison. Choose a plan to approve."
+            : "Choose a feasible plan to approve."
+          : hard.length
+            ? "Your changes break a rule that must always hold."
+            : soft.length && (!acceptRisk || !riskReason.trim())
+              ? "Accept the at-risk outcome and give a reason to continue."
+              : null;
   const groups = GROUP_ORDER.map((k) => ({ k, rows: alt.diffs.filter((d) => d.change === k) })).filter((g) => g.rows.length);
   const onShift = (staff.data ?? []).filter((s) => s.on_shift_now).map((s) => ({ employee_id: s.employee_id, display_name: s.display_name }));
   const changeCount = alt.diffs.length;
   const deferred = alt.diffs.filter((d) => d.change === "deferred").length;
-  const people = new Set(alt.diffs.flatMap((d) => [d.person_after?.employee_id, mods[d.task_id]]).filter(Boolean)).size;
+  const moved = changeCount - deferred;
+  const nameOf = (empId: string | undefined | null, fallback?: string | null) => (empId ? (onShift.find((x) => x.employee_id === empId)?.display_name ?? fallback ?? empId) : (fallback ?? null));
+  const peopleNames = [...new Set(alt.diffs.map((d) => (mods[d.task_id] ? nameOf(mods[d.task_id]) : d.person_after?.display_name)).filter((n): n is string => !!n))];
+  const people = peopleNames.length;
+  const baseline = p.alternatives.find((a) => a.kind === "baseline") ?? null;
+  const recommendedAlt = p.alternatives.find((a) => a.alternative_id === p.recommended_alternative_id) ?? null;
+  const isRecommended = alt.alternative_id === p.recommended_alternative_id;
+
+  const selectAlt = (altId: string) => {
+    setSelected(altId);
+    setMods({});
+    setEditing(false);
+    setActionError(null);
+  };
 
   const doApprove = async () => {
     setActionError(null);
@@ -225,33 +467,27 @@ export function ProposalReviewPage() {
   };
 
   return (
-    <div className="space-y-5 pb-28">
-      <div className="sticky top-16 z-20 -mx-4 border-b border-stone bg-canvas/95 px-4 py-3 backdrop-blur md:-mx-6 md:px-6 lg:-mx-8 lg:px-8">
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-          <div className="min-w-0 flex-1">
-            <Link to={`/lead/situations/${p.situation_id}`} className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-semibold text-maroon hover:underline">
-              <ArrowLeft className="size-4" /> {p.situation_title}
-            </Link>
-            <h1 className="text-[26px] font-light leading-8 text-ink">Proposal review</h1>
-            <p className="text-[13px] font-semibold text-ink-muted tabular">
-              Snapshot v{p.snapshot_version} · Plan revision {p.plan_revision} · Proposal revision {p.proposal_revision}
-            </p>
-          </div>
-          {p.original_deadline_at && <DeadlineCountdown originalAt={p.original_deadline_at} size="lg" />}
-          <EvidenceGauge passed={p.solvability.checks_passed} total={p.solvability.checks_total} />
-          <div className="flex flex-col items-start gap-1.5">
-            <SolvabilityBadge solvability={p.solvability} />
-            <SeverityBadge severity={p.severity} />
-          </div>
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-end gap-x-6 gap-y-3">
+        <div className="min-w-0 flex-1">
+          <Link to={`/lead/situations/${p.situation_id}`} className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-semibold text-maroon hover:underline">
+            <ArrowLeft className="size-4" /> {p.situation_title}
+          </Link>
+          <h1 className="text-[28px] font-light leading-9 text-ink">Review the plan</h1>
         </div>
-      </div>
+        <div className="flex flex-wrap items-center gap-3">
+          <SeverityBadge severity={p.severity} />
+          <SolvabilityBadge solvability={p.solvability} />
+          {p.original_deadline_at && <DeadlineCountdown originalAt={p.original_deadline_at} size="lg" />}
+        </div>
+      </header>
 
       <StaleBanner feeds={staleFeeds} />
       {decided && !done && (
-        <div className="flex items-center gap-3 rounded-button border border-stone bg-sand px-4 py-3 text-[15px]">
+        <div className="flex flex-wrap items-center gap-3 rounded-button border border-stone bg-sand px-4 py-3 text-[15px]">
           <Lock className="size-5 text-maroon" />
           <span className="text-ink">
-            This proposal has already been decided ({p.status.replace(/_/g, " ")}
+            This proposal has already been decided ({p.status === "executed" ? "approved and published" : p.status.replace(/_/g, " ")}
             {p.decided_by ? ` by ${p.decided_by} at ${fmtTime(p.decided_at)}` : ""}).
           </span>
           {p.superseded_by_id && (
@@ -261,47 +497,104 @@ export function ProposalReviewPage() {
           )}
         </div>
       )}
-      {done && <SuccessPanel res={done} onTimeline={() => nav("/lead/dashboard")} />}
+      {done && <SuccessPanel res={done} decidedBy={session.display_name} decidedAt={p.decided_at ?? new Date(nowMs ?? Date.now()).toISOString()} onTimeline={() => nav("/lead/dashboard")} />}
 
       <div className="grid gap-5 xl:grid-cols-12">
-        <section className="space-y-3 xl:col-span-3" aria-label="Alternatives">
-          <h2 className="text-[20px] font-semibold text-maroon">Alternatives</h2>
-          {p.alternatives.map((a) => (
-            <AlternativeCard
-              key={a.alternative_id}
-              alt={a}
-              selected={a.alternative_id === selected}
-              onSelect={() => {
-                setSelected(a.alternative_id);
-                setMods({});
-                setEditing(false);
-              }}
-            />
-          ))}
-        </section>
+        <div className={cn("space-y-5", settled ? "xl:col-span-12" : "xl:col-span-8 xl:col-start-1")}>
+          <PlanHero
+            alt={alt}
+            baseline={baseline}
+            recommended={isRecommended}
+            people={people}
+            moved={moved}
+            deferred={deferred}
+            settledLabel={settledLabel}
+            onBack={() => recommendedAlt && selectAlt(recommendedAlt.alternative_id)}
+          />
+          {!settled && <OptionPicker alts={p.alternatives} selected={alt.alternative_id} onSelect={selectAlt} />}
+        </div>
 
-        <section className="xl:col-span-6" aria-label="What changes">
-          <Card>
-            <CardHeader className="flex-wrap">
-              <div>
-                <CardTitle className="text-[20px]">What changes</CardTitle>
-                <p className="text-[13px] text-ink-muted">{alt.kind === "baseline" ? "Nothing changes in this option." : `${changeCount} task change${changeCount === 1 ? "" : "s"} · original deadlines locked`}</p>
+        <aside aria-label="Your decision" className={cn("xl:sticky xl:top-20 xl:col-span-4 xl:col-start-9 xl:row-span-3 xl:row-start-1 xl:self-start", settled && "hidden")}>
+          {!settled && (
+            <div className="overflow-hidden rounded-card border border-stone bg-white shadow-card">
+              <div className="border-b border-stone bg-sand px-5 py-3.5">
+                <p className="text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">Your decision</p>
+                <p className="mt-0.5 text-[15px] font-semibold leading-5 text-ink">{alt.name}</p>
+                <p className="mt-0.5 text-[13px] text-ink-muted">
+                  {isRecommended ? "Recommended plan" : KIND_TAG[alt.kind]}
+                  {alt.on_time.total > 0 && ` · ${alt.on_time.met} of ${alt.on_time.total} on time`}
+                </p>
               </div>
-              <div className="flex items-center gap-2">
-                <div className="inline-flex rounded-button border border-stone bg-white p-0.5" role="group" aria-label="View">
-                  <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={cn("inline-flex h-9 items-center gap-1 rounded-[10px] px-3 text-[13px] font-semibold", view === "list" ? "bg-maroon text-white" : "text-ink")}>
-                    <List className="size-4" /> List
-                  </button>
-                  <button type="button" aria-pressed={view === "timeline"} onClick={() => setView("timeline")} className={cn("inline-flex h-9 items-center gap-1 rounded-[10px] px-3 text-[13px] font-semibold", view === "timeline" ? "bg-maroon text-white" : "text-ink")}>
-                    <Rows3 className="size-4" /> Timeline
-                  </button>
-                </div>
-                <Button variant="secondary" size="sm" onClick={() => openWith({ kind: "proposal", id: p.proposal_id, title: p.title }, true)}>
-                  <Lightbulb className="text-orange" /> Why this plan?
+              <div className="space-y-3 px-5 py-4">
+                <Button variant="hero" size="xl" className="w-full" onClick={() => setConfirmOpen(true)} disabled={approveBlocked} loading={approve.isPending}>
+                  <Sparkles /> {modList.length ? "Approve modified plan" : "Approve and publish"}
                 </Button>
+                {blockedWhy && !decided && (
+                  <p role="status" className="flex items-start gap-2 rounded-button bg-amber-tint px-3 py-2 text-[13px] font-semibold leading-5 text-amber">
+                    <TriangleAlert className="mt-0.5 size-4 shrink-0" aria-hidden /> {blockedWhy}
+                  </p>
+                )}
+                {!blockedWhy && (
+                  <p className="flex items-start gap-2 text-[13px] leading-5 text-ink-muted">
+                    <Users className="mt-0.5 size-4 shrink-0 text-maroon" aria-hidden />
+                    <span>
+                      {peopleNames.length ? `${peopleNames.slice(0, 3).join(", ")}${peopleNames.length > 3 ? ` and ${peopleNames.length - 3} more` : ""} will be notified.` : "Nobody needs to be notified."} Original deadlines never change.
+                    </span>
+                  </p>
+                )}
+                {actionError && (
+                  <p role="alert" className="rounded-button bg-red-tint px-3 py-2 text-[13px] font-semibold text-red">
+                    {actionError}
+                  </p>
+                )}
+                <div className="grid grid-cols-2 gap-2">
+                  <Button variant="secondary" onClick={() => setEditing((e) => !e)} disabled={decided || !actionable} aria-pressed={editing}>
+                    <PencilLine /> {editing ? "Stop editing" : "Modify plan"}
+                  </Button>
+                  <Button variant="secondary" onClick={() => setAltOpen(true)} disabled={decided}>
+                    <RefreshCcw /> Other options
+                  </Button>
+                </div>
+                <div className="flex items-center justify-between border-t border-stone pt-3">
+                  <Button variant="tertiary" onClick={() => openWith({ kind: "proposal", id: p.proposal_id, title: p.title, scope: p.situation_type === "task_blocker" ? "blocker" : undefined }, true)}>
+                    <MessageCircle className="size-4" /> Ask LumiX about this plan
+                  </Button>
+                  <Button variant="destructive" size="sm" onClick={() => setRejectOpen(true)} disabled={decided}>
+                    Reject
+                  </Button>
+                </div>
               </div>
-            </CardHeader>
-            <CardBody className="space-y-5">
+              <div className="border-t border-stone bg-canvas px-5 py-3">
+                <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">Quick questions</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {ASK_PROMPTS.map((t) => (
+                    <button key={t} type="button" onClick={() => openDock({ question: t })} className="rounded-chip border border-stone bg-white px-2.5 py-1 text-[12.5px] font-semibold text-ink hover:border-maroon hover:text-maroon">
+                      {t}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+        </aside>
+
+        <div className={cn("space-y-5", settled ? "xl:col-span-12" : "xl:col-span-8 xl:col-start-1")}>
+          <section aria-label="What changes" className="rounded-card border border-stone bg-white shadow-card">
+            <div className="flex flex-wrap items-center gap-3 border-b border-stone px-5 py-4">
+              <div className="min-w-0 flex-1">
+                <h2 className="text-[18px] font-semibold text-maroon">What will change</h2>
+                <p className="text-[13px] text-ink-muted">{alt.kind === "baseline" ? "Nothing changes in this option." : changeCount === 0 ? "No task changes in this option." : `${plural(changeCount, "task change")} · original deadlines locked`}</p>
+              </div>
+              <div className="inline-flex rounded-button border border-stone bg-white p-0.5" role="group" aria-label="View">
+                <button type="button" aria-pressed={view === "list"} onClick={() => setView("list")} className={cn("inline-flex h-9 items-center gap-1 rounded-[10px] px-3 text-[13px] font-semibold", view === "list" ? "bg-maroon text-white" : "text-ink")}>
+                  <List className="size-4" /> List
+                </button>
+                <button type="button" aria-pressed={view === "timeline"} onClick={() => setView("timeline")} className={cn("inline-flex h-9 items-center gap-1 rounded-[10px] px-3 text-[13px] font-semibold", view === "timeline" ? "bg-maroon text-white" : "text-ink")}>
+                  <Rows3 className="size-4" /> Timeline
+                </button>
+              </div>
+            </div>
+            <div className="space-y-5 p-5">
               {editing && (
                 <div className="flex items-start gap-2 rounded-button border border-info/30 bg-info-tint px-3.5 py-2.5 text-[14px] text-info">
                   <PencilLine className="mt-0.5 size-4 shrink-0" />
@@ -310,7 +603,7 @@ export function ProposalReviewPage() {
               )}
               {view === "list" ? (
                 alt.diffs.length === 0 ? (
-                  <div className="rounded-button border border-dashed border-stone bg-white p-6 text-center">
+                  <div className="rounded-button border border-dashed border-stone bg-canvas p-6 text-center">
                     <p className="text-[15px] font-semibold text-ink">{alt.kind === "baseline" ? "The plan stays as it is." : "No task changes."}</p>
                     <p className="mt-1 text-[14px] text-ink-muted">{alt.impact.find((r) => r.key === "do_nothing")?.after ?? alt.summary}</p>
                   </div>
@@ -345,6 +638,13 @@ export function ProposalReviewPage() {
                 <Skeleton className="h-72 w-full" />
               )}
 
+              {alt.impact.length > 0 && (
+                <div>
+                  <p className="mb-1 text-[12px] font-bold uppercase tracking-[0.06em] text-ink-muted">Impact</p>
+                  <ImpactPanel rows={alt.impact} />
+                </div>
+              )}
+
               {(p.assumptions.length > 0 || p.gaps.length > 0) && (
                 <div className="rounded-button border border-amber/30 bg-amber-tint p-4">
                   <p className="flex items-center gap-2 text-[14px] font-bold text-amber">
@@ -376,75 +676,19 @@ export function ProposalReviewPage() {
                   </div>
                 </div>
               )}
-            </CardBody>
-          </Card>
-        </section>
-
-        <section className="space-y-5 xl:col-span-3" aria-label="Impact and method">
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-[20px]">Impact</CardTitle>
-            </CardHeader>
-            <CardBody className="pt-1">{alt.impact.length ? <ImpactPanel rows={alt.impact} /> : <p className="text-[14px] text-ink-muted">Not computed for an infeasible option.</p>}</CardBody>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle className="text-[20px]">How this was decided</CardTitle>
-            </CardHeader>
-            <CardBody>
-              <MethodTracePanel trace={p.trace} />
-            </CardBody>
-          </Card>
-          <Card>
-            <CardHeader>
-              <CardTitle>Evidence</CardTitle>
-              {demo.data?.lumix_degraded && <DegradedChip />}
-            </CardHeader>
-            <CardBody className="flex flex-wrap gap-1.5">
-              {p.evidence_refs.map((e) => (
-                <EvidenceChip key={e.ref_id} evidence={e} />
-              ))}
-            </CardBody>
-          </Card>
-        </section>
-      </div>
-
-      {!done && (
-        <div className="fixed bottom-0 left-[var(--rail-w)] right-0 z-30 border-t border-stone bg-white/95 backdrop-blur">
-          <div className="mx-auto flex min-h-[72px] max-w-[1480px] flex-wrap items-center gap-2 px-4 py-3 md:px-6 lg:px-8">
-            {actionError && (
-              <p role="alert" className="mr-auto text-[14px] font-semibold text-red">
-                {actionError}
-              </p>
-            )}
-            <div className="ml-auto flex flex-wrap items-center gap-2">
-              <Button variant="destructive" onClick={() => setRejectOpen(true)} disabled={decided}>
-                Reject…
-              </Button>
-              <Button variant="secondary" onClick={() => setAltOpen(true)} disabled={decided}>
-                <RefreshCcw /> Request another solution…
-              </Button>
-              <Button variant="secondary" onClick={() => setEditing((e) => !e)} disabled={decided || !actionable} aria-pressed={editing}>
-                <PencilLine /> {editing ? "Stop modifying" : "Modify plan"}
-              </Button>
-              <Tooltip content={approveTooltip}>
-                <span>
-                  <Button variant="hero" size="lg" onClick={() => setConfirmOpen(true)} disabled={approveBlocked} loading={approve.isPending}>
-                    <Sparkles /> {modList.length ? "Approve modified plan" : "Approve and publish"}
-                  </Button>
-                </span>
-              </Tooltip>
             </div>
-          </div>
+          </section>
+
+          <WhyItsSafe p={p} degraded={!!demo.data?.lumix_degraded} settled={settled} />
         </div>
-      )}
+      </div>
 
       <Dialog open={confirmOpen} onOpenChange={(o) => !approve.isPending && setConfirmOpen(o)}>
         <DialogContent size="md" hideClose={approve.isPending}>
           <DialogHeader>
-            <DialogTitle>Publish revision {p.plan_revision + 1}?</DialogTitle>
+            <DialogTitle>Publish this plan?</DialogTitle>
             <DialogDescription>
-              {plural(people, "associate")} will see updated tasks. {changeCount - deferred} task{changeCount - deferred === 1 ? "" : "s"} move, {deferred} {deferred === 1 ? "is" : "are"} deferred. Original deadlines stay unchanged.
+              {plural(people, "associate")} will see updated tasks. {moved} task{moved === 1 ? "" : "s"} move, {deferred} {deferred === 1 ? "is" : "are"} deferred. Original deadlines stay unchanged.
             </DialogDescription>
           </DialogHeader>
           <DialogBody>
@@ -456,11 +700,12 @@ export function ProposalReviewPage() {
                   <span>
                     <span className="font-semibold text-ink">{d.task_title}</span>
                     <span className="block text-ink-muted tabular">
-                      {CHANGE_LABELS[d.change]} · {(mods[d.task_id] ? onShift.find((x) => x.employee_id === mods[d.task_id])?.display_name : d.person_after?.display_name) ?? "—"} · {fmtTime(d.start_after)}–{fmtTime(d.end_after)} · due {fmtTime(d.original_due_at)}
+                      {CHANGE_LABELS[d.change]} · {(mods[d.task_id] ? nameOf(mods[d.task_id]) : d.person_after?.display_name) ?? "—"} · {fmtTime(d.start_after)}–{fmtTime(d.end_after)} · due {fmtTime(d.original_due_at)}
                     </span>
                   </span>
                 </li>
               ))}
+              {alt.diffs.length === 0 && <li className="rounded-button bg-sand px-3 py-2 text-[14px] text-ink-muted">{alt.summary}</li>}
             </ul>
           </DialogBody>
           <DialogFooter>
@@ -606,7 +851,7 @@ export function AlternativeDialog({ proposal, open, onOpenChange, preset }: { pr
           </div>
           <div>
             <Label htmlFor="alt-note">Note (optional)</Label>
-            <Textarea id="alt-note" value={note} onChange={(e) => setNote(e.target.value)} />
+            <Textarea id="alt-note" value={note} onChange={(e) => setNote(e.target.value)} placeholder={proposal.alternative_note_hint ?? undefined} />
           </div>
           {err && (
             <p role="alert" className="text-[13px] font-semibold text-red">

@@ -1,18 +1,17 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useQueryClient } from "@tanstack/react-query";
 import { motion } from "framer-motion";
-import { ChevronDown, Eye, EyeOff, Gavel, Lightbulb, UserCheck } from "lucide-react";
+import { Eye, EyeOff, Gavel, Lightbulb, UserCheck } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Navigate, useNavigate } from "react-router-dom";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { z } from "zod";
 import { Logo } from "@/components/domain/brand";
 import { Button } from "@/components/ui/button";
 import { Input, Label } from "@/components/ui/misc";
-import { ApiError } from "@/lib/api/client";
+import { ApiError, api } from "@/lib/api/client";
 import { qk, useAuthConfig, useSession } from "@/lib/api/queries";
-import { homeFor, login } from "@/lib/auth";
-import { cn } from "@/lib/utils";
+import { login, postLoginPath } from "@/lib/auth";
 
 const schema = z.object({
   email: z.string().min(1, "Enter your work email.").email("Enter a valid email address."),
@@ -22,13 +21,16 @@ type Form = z.infer<typeof schema>;
 
 export function LoginPage() {
   const nav = useNavigate();
+  const loc = useLocation();
   const qc = useQueryClient();
   const session = useSession();
   const config = useAuthConfig();
   const [show, setShow] = useState(false);
   const [formError, setFormError] = useState<{ text: string; rid?: string } | null>(null);
   const [lockedFor, setLockedFor] = useState(0);
-  const [demoOpen, setDemoOpen] = useState(false);
+  const [search] = useSearchParams();
+  const quickFill = search.get("quick") === "1";
+  const loginNext = search.get("next") ?? (loc.state as { from?: string } | null)?.from ?? null;
   const emailRef = useRef<HTMLInputElement | null>(null);
   const {
     register,
@@ -43,14 +45,15 @@ export function LoginPage() {
     return () => clearInterval(id);
   }, [lockedFor]);
 
-  if (session.data) return <Navigate to={homeFor(session.data.role)} replace />;
+  if (session.data) return <Navigate to={postLoginPath(session.data.role, loginNext)} replace />;
 
   const onSubmit = async (v: Form) => {
     setFormError(null);
     try {
       const s = await login(v.email, v.password);
       qc.setQueryData(qk.session, s);
-      nav(homeFor(s.role), { replace: true });
+      void api("/assistant/warmup").catch(() => undefined);
+      nav(postLoginPath(s.role, loginNext), { replace: true });
     } catch (e) {
       if (e instanceof ApiError && e.code === "INVALID_CREDENTIALS") {
         setFormError({ text: "Email or password is incorrect." });
@@ -85,7 +88,7 @@ export function LoginPage() {
               {[
                 { icon: Gavel, t: "Rules decide", d: "Policies and the optimiser build the plan" },
                 { icon: Lightbulb, t: "LumiX explains", d: "Every answer cites an approved SOP" },
-                { icon: UserCheck, t: "You approve", d: "Nothing changes without a lead" },
+                { icon: UserCheck, t: "You approve", d: "Nothing changes without the store manager" },
               ].map((x, i) => (
                 <motion.li
                   key={x.t}
@@ -103,7 +106,6 @@ export function LoginPage() {
           </div>
           <div className="hidden lg:block">
             <div className="divider-dotted-inverse" aria-hidden />
-            <p className="mt-3 text-center text-[13px] font-semibold uppercase tracking-[0.08em] text-white/80">Confidential</p>
           </div>
         </div>
       </section>
@@ -184,42 +186,26 @@ export function LoginPage() {
             </Button>
           </motion.form>
 
-          {config.data?.demo_mode && (
-            <div className="mt-4 rounded-card border border-stone bg-sand">
-              <button
-                type="button"
-                onClick={() => setDemoOpen((v) => !v)}
-                aria-expanded={demoOpen}
-                className="flex min-h-12 w-full items-center justify-between px-5 text-[14px] font-semibold text-maroon"
-              >
-                Demo accounts
-                <ChevronDown className={cn("size-4 transition-transform", demoOpen && "rotate-180")} />
-              </button>
-              {demoOpen && (
-                <ul className="space-y-1.5 px-3 pb-3">
-                  {config.data.demo_accounts.map((a) => (
-                    <li key={a.email}>
-                      <button
-                        type="button"
-                        onClick={() => {
-                          setValue("email", a.email, { shouldValidate: true });
-                          setValue("password", config.data?.demo_password ?? "", { shouldValidate: true });
-                        }}
-                        className="flex min-h-12 w-full items-center justify-between gap-3 rounded-button bg-white px-3 text-left hover:bg-canvas"
-                      >
-                        <span>
-                          <span className="block text-[14px] font-semibold text-ink">{a.display_name}</span>
-                          <span className="block text-[12px] text-ink-muted">{a.email}</span>
-                        </span>
-                        <span className="rounded-chip bg-sand-deep px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em] text-maroon">{a.role_label}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-          <p className="mt-6 text-center text-[12px] text-ink-muted">Synthetic demo data. No real customer information.</p>
+          {quickFill && config.data?.demo_accounts?.length ? (
+            <ul className="mt-4 space-y-2 rounded-card border border-stone bg-sand p-3">
+              <p className="px-2 text-[12px] font-semibold uppercase tracking-wide text-ink-muted">Quick sign-in</p>
+              {config.data.demo_accounts.map((a) => (
+                <li key={a.email}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setValue("email", a.email, { shouldValidate: true });
+                      setValue("password", config.data?.demo_password ?? "", { shouldValidate: true });
+                    }}
+                    className="flex min-h-11 w-full items-center justify-between gap-3 rounded-button bg-white px-3 text-left hover:bg-canvas"
+                  >
+                    <span className="text-[14px] font-semibold text-ink">{a.display_name}</span>
+                    <span className="text-[12px] font-bold text-maroon">{a.role_label}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
         </div>
       </section>
     </div>

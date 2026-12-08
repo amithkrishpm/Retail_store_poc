@@ -8,29 +8,24 @@ import { cn } from "@/lib/utils";
 import { CountBadge } from "../ui/chip";
 import { Popover, PopoverContent, PopoverTrigger } from "../ui/misc";
 
-const MODE_LABEL: Record<string, string> = { running: "Live", paused: "Paused", replay: "Replay" };
-
-export function ScenarioClockChip({ compact }: { compact?: boolean }) {
-  const { nowMs, mode } = useLogicalNow();
-  const time = nowMs !== null ? fmtTime(new Date(nowMs).toISOString()) : "--:--";
+export function StoreTimeChip({ compact }: { compact?: boolean }) {
+  const { nowMs } = useLogicalNow();
+  const time = nowMs !== null ? fmtTime(new Date(nowMs).toISOString()) : "—";
   return (
     <div
-      className={cn("inline-flex h-10 items-center gap-2 rounded-chip border border-stone bg-white pl-3 pr-1.5", compact && "h-9 pl-2.5")}
-      aria-label={`Scenario clock ${time} Eastern`}
-      title="Scenario clock (logical time from the server)"
+      className={cn("inline-flex h-10 items-center gap-2 rounded-chip border border-stone bg-white px-3", compact && "h-9 px-2.5")}
+      aria-label={`Store time ${time} Eastern`}
+      title="Store time"
     >
       <Clock3 className="size-4 text-maroon" aria-hidden />
-      {!compact && <span className="text-[13px] font-semibold text-ink-muted">Scenario</span>}
+      {!compact && <span className="text-[13px] font-semibold text-ink-muted">Store time</span>}
       <span className="text-[15px] font-bold text-ink tabular">{time}</span>
-      <span className="text-[12px] font-semibold text-ink-muted">ET</span>
-      {mode && !compact && (
-        <span className={cn("rounded-chip px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.04em]", mode === "running" ? "bg-success-tint text-success-ink" : "bg-sand-deep text-ink-muted")}>
-          {MODE_LABEL[mode] ?? mode}
-        </span>
-      )}
     </div>
   );
 }
+
+/** @deprecated use StoreTimeChip */
+export const ScenarioClockChip = StoreTimeChip;
 
 export function FreshnessIndicator() {
   const { data } = useFreshness();
@@ -66,7 +61,7 @@ export function FreshnessIndicator() {
             </li>
           ))}
         </ul>
-        <p className="mt-3 text-[12px] text-ink-muted">Synthetic feeds: Order system, Receiving system, Task board, Roster, Inventory.</p>
+        <p className="mt-3 text-[12px] text-ink-muted">Order system, Receiving, Task board, Roster, Inventory.</p>
       </PopoverContent>
     </Popover>
   );

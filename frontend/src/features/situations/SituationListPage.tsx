@@ -1,6 +1,6 @@
 import { Search } from "lucide-react";
 import { useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { CardSkeleton, EmptyState, ErrorState, PageHeader } from "@/components/domain/states";
 import { DeadlineCountdown, SeverityBadge, SeverityBar, StatusChip } from "@/components/domain/status";
 import { Input } from "@/components/ui/misc";
@@ -10,10 +10,15 @@ import { fmtTime } from "@/lib/format";
 import { SEVERITY_META, STATUS_GROUPS, STATUS_META } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
+/** Situations that are finished: their deadline countdown and severity colour no longer matter. */
+const CLOSED = new Set(["resolved", "dismissed", "rejected", "superseded", "failed"]);
+
 export function SituationListPage() {
   const { data, isLoading, error, refetch } = useSituations();
   const nav = useNavigate();
-  const [group, setGroup] = useState<string | null>(null);
+  const [searchParams] = useSearchParams();
+  const initialGroup = searchParams.get("group");
+  const [group, setGroup] = useState<string | null>(initialGroup);
   const [sev, setSev] = useState<Severity | null>(null);
   const [type, setType] = useState<string | null>(null);
   const [q, setQ] = useState("");
@@ -106,7 +111,15 @@ export function SituationListPage() {
                   <td className="px-3">
                     <StatusChip status={s.status} />
                   </td>
-                  <td className="px-3">{s.original_deadline_at ? <DeadlineCountdown originalAt={s.original_deadline_at} size="sm" label="Due" /> : "—"}</td>
+                  <td className="px-3">
+                    {CLOSED.has(s.status) ? (
+                      <span className="text-[14px] text-ink-muted">Done</span>
+                    ) : s.original_deadline_at ? (
+                      <DeadlineCountdown originalAt={s.original_deadline_at} size="sm" label="Due" />
+                    ) : (
+                      "—"
+                    )}
+                  </td>
                   <td className="hidden px-3 text-[14px] tabular md:table-cell">{s.affected_count}</td>
                   <td className="hidden px-3 pr-5 text-[14px] text-ink-muted tabular lg:table-cell">{fmtTime(s.updated_at)}</td>
                 </tr>

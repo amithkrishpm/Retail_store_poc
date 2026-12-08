@@ -10,12 +10,19 @@ import snapshotJson from "./data/snapshot.json";
 export type Snapshot = typeof snapshotJson;
 export type SnapTask = Snapshot["tasks"][number] & {
   has_blocker?: boolean;
+  remaining_duration_minutes?: number;
+  percent_complete?: number;
   blocker_reason?: string | null;
   acknowledged_by?: string[];
   change_note?: { revision: number; what: string; why: string } | null;
 };
-export type Scenario = (typeof scenariosJson)["scenarios"][number];
-export const SCENARIOS = scenariosJson;
+type RawScenario = (typeof scenariosJson)["scenarios"][number];
+export type Scenario = Extract<RawScenario, { trigger: { shipment_id: string } }>;
+// The offline preview only knows the late-truck story; extra stories (e.g. a call-out) run on the live backend.
+export const SCENARIOS = {
+  ...scenariosJson,
+  scenarios: scenariosJson.scenarios.filter((x): x is Scenario => "shipment_id" in x.trigger),
+};
 
 export interface StoredSituation {
   situation_id: string;
@@ -63,6 +70,7 @@ export interface StoredProposal {
     recommended: string;
     solvability: import("@/lib/api/types").Solvability;
     original_deadline_at: string | null;
+    assumptions?: string[];
   };
 }
 
@@ -73,7 +81,7 @@ export interface StoredBlocker {
   reason_code: string;
   note: string;
   reported_at: string;
-  status: "open" | "acknowledged" | "resolved";
+  status: "open" | "acknowledged" | "in_progress" | "escalated" | "resolved";
   situation_id: string | null;
 }
 

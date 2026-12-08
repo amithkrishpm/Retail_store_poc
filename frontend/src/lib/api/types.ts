@@ -116,6 +116,14 @@ export interface SolvabilityCheck {
   reason: string;
 }
 
+export interface RuleCheckedRow {
+  rule_id: string;
+  rule_name: string;
+  passed: boolean;
+  hard: boolean;
+  summary: string;
+}
+
 export interface Solvability {
   passed: boolean;
   checks_passed: number;
@@ -270,6 +278,7 @@ export interface ProposalView {
   proposal_id: string;
   situation_id: string;
   situation_title: string;
+  situation_type?: string;
   severity: Severity;
   status: ProposalStatus;
   proposal_revision: number;
@@ -278,16 +287,20 @@ export interface ProposalView {
   created_at: ISODateTime;
   title: string;
   recommended_alternative_id: string;
+  /** Set once a plan was approved: the option that was actually published (with any manual changes). */
+  approved_alternative_id?: string | null;
   alternatives: Alternative[];
   trace: MethodTrace;
   assumptions: string[];
   gaps: string[];
   evidence_refs: EvidenceRef[];
   solvability: Solvability;
+  rules_checked?: RuleCheckedRow[];
   original_deadline_at: ISODateTime | null;
   requires_store_manager: boolean;
   stale_feeds: string[];
   constraint_options: { code: string; label: string }[];
+  alternative_note_hint?: string | null;
   reject_reasons: { code: string; label: string }[];
   supersedes_id: string | null;
   superseded_by_id: string | null;
@@ -373,19 +386,40 @@ export interface BlockerView {
   note: string;
   reported_at: ISODateTime;
   original_due_at: ISODateTime;
-  status: "open" | "acknowledged" | "resolved";
+  status: "open" | "acknowledged" | "in_progress" | "escalated" | "resolved";
   situation_id: string | null;
+  proposal_id?: string;
 }
 
 export type AnswerStatus = "answered" | "no_guidance" | "needs_clarification" | "degraded" | "refused";
 
 export interface AnswerBlock {
-  kind: "paragraph" | "steps";
+  kind: "paragraph" | "steps" | "heading" | "bullets" | "callout";
   text?: string;
   items?: string[];
+  tone?: "neutral" | "warn";
+}
+
+export interface BriefingTile {
+  key: "pickups" | "inbound" | "team" | "sales" | string;
+  label: string;
+  value: string;
+  detail: string;
+  tone: Tone;
+}
+
+/** Structured morning briefing (headline + at-a-glance tiles). */
+export interface BriefingCard {
+  headline: string;
+  tone: Tone;
+  as_of: string;
+  tiles: BriefingTile[];
+  fresh: { ok: boolean; stale: string[] };
+  open_situation_id: string | null;
 }
 
 export interface AssistantAnswer {
+  briefing?: BriefingCard;
   status: AnswerStatus;
   blocks: AnswerBlock[];
   citations: Citation[];
@@ -401,6 +435,7 @@ export interface SopSectionView extends Citation {
 }
 
 export interface SopDocumentView {
+  sop_id: string;
   version_id: string;
   sop_title: string;
   version_label: string;
@@ -477,6 +512,7 @@ export interface StaffView {
   skills: { code: string; name: string; proficiency: number; cert_expires: string | null }[];
   current_task: string | null;
   on_shift_now: boolean;
+  called_out: boolean;
 }
 
 export interface ShipmentView {
@@ -500,6 +536,14 @@ export interface PickupView {
   exposure: number;
   task_id: string | null;
   at_risk: boolean;
+  sku?: string | null;
+  product_line?: string | null;
+  variant_line?: string | null;
+  substitute_sku?: string | null;
+  substitute_product_line?: string | null;
+  assignee_name?: string | null;
+  task_description?: string | null;
+  risk_reason?: string | null;
 }
 
 export interface InventoryView {
@@ -562,6 +606,8 @@ export interface ScenarioView {
   description: string;
   calm_at: ISODateTime;
   event_at: ISODateTime;
+  /** Extra stories start only when injected (for example "staff_callout"); the main story has no kind. */
+  kind?: string | null;
 }
 
 export interface PresenterStep {

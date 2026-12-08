@@ -1,5 +1,6 @@
-import { BarChart3, BookMarked, Compass, FileText, Lock } from "lucide-react";
+import { BarChart3, BookMarked, Compass, FileText, Lock, Sparkles } from "lucide-react";
 import { useState } from "react";
+import { AnswerView } from "@/features/assistant/AnswerView";
 import { Link } from "react-router-dom";
 import { Logo } from "@/components/domain/brand";
 import { SopSectionDialog } from "@/components/domain/evidence";
@@ -7,7 +8,7 @@ import { CardSkeleton, EmptyState, ErrorState, PageHeader } from "@/components/d
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
 import { Chip } from "@/components/ui/chip";
-import { useSopDocuments } from "@/lib/api/queries";
+import { useLumixChat, useSopDocuments } from "@/lib/api/queries";
 import type { Citation } from "@/lib/api/types";
 
 export function PlaybooksPage() {
@@ -16,12 +17,12 @@ export function PlaybooksPage() {
   return (
     <div className="space-y-5">
       <PageHeader
-        crumbs={["Tools", "Playbooks"]}
-        title="Playbooks"
-        subtitle="Approved procedures the engine and LumiX are allowed to cite."
+        crumbs={["Reference", "SOP library"]}
+        title="SOP library"
+        subtitle="Approved procedures LumiX and associates may cite. PDFs match the markdown source in the repo."
         actions={
           <Chip tone="dashed" icon={Lock}>
-            Editing arrives in a later phase
+            Read-only in this demo
           </Chip>
         }
       />
@@ -47,7 +48,17 @@ export function PlaybooksPage() {
                     {d.process_area.replace(/_/g, " ")} · version {d.version_label}
                   </p>
                 </div>
-                <Chip tone="ok">Approved</Chip>
+                <div className="flex flex-col items-end gap-2">
+                  <Chip tone="ok">Approved</Chip>
+                  <a
+                    href={`/api/v1/sops/${d.sop_id}/pdf`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[13px] font-semibold text-maroon hover:underline"
+                  >
+                    Open PDF
+                  </a>
+                </div>
               </CardHeader>
               <CardBody className="pt-0">
                 <ul className="divide-y divide-stone/60 rounded-button border border-stone bg-white">
@@ -77,21 +88,35 @@ export function PlaybooksPage() {
 }
 
 export function InsightsPage() {
+  const chat = useLumixChat();
+  const askPattern = () => {
+    chat.mutate({ message: "What keeps going wrong on Fridays? Which vendors are usually late?" });
+  };
   return (
     <div className="space-y-5">
-      <PageHeader crumbs={["Tools", "Insights"]} title="Insights" subtitle="Patterns across situations over weeks: what keeps going wrong, and what fixed it." />
-      <Card className="overflow-hidden">
-        <div className="bg-gradient-brand px-6 py-8 text-white">
-          <BarChart3 className="size-9" aria-hidden />
-          <p className="mt-3 text-[28px] font-light">Insights arrive in Phase 4</p>
-          <p className="mt-1 max-w-xl text-[15px] text-white/90">They need several weeks of real decisions to be meaningful. Showing charts from one synthetic afternoon would mislead.</p>
-        </div>
-        <CardBody className="flex flex-wrap items-center gap-3">
-          <Chip tone="dashed">Synthetic demo</Chip>
-          <p className="text-[14px] text-ink-muted">Until then, every decision is in the audit trail.</p>
-          <Button variant="secondary" asChild className="ml-auto">
-            <Link to="/lead/audit">Open audit trail</Link>
+      <PageHeader crumbs={["Tools", "Insights"]} title="Insights" subtitle="Patterns from seeded store history — ask LumiX to explain them." />
+      <Card>
+        <CardHeader>
+          <CardTitle className="flex items-center gap-2">
+            <BarChart3 className="size-4 text-maroon" aria-hidden /> Recurring patterns
+          </CardTitle>
+        </CardHeader>
+        <CardBody className="space-y-4">
+          <ul className="list-inside list-disc space-y-2 text-[14px] text-ink">
+            <li>Late <strong>Regional Electronics Logistics</strong> trucks correlate with lower BOPIS on-time scores.</li>
+            <li>Fitting-room call-outs appear in multiple past situations.</li>
+            <li>Nov 19 conversion is unknown (door counter outage) — LumiX will say so honestly.</li>
+          </ul>
+          <Button variant="secondary" onClick={askPattern} disabled={chat.isPending}>
+            <Sparkles className="text-orange" /> Ask LumiX to explain patterns
           </Button>
+          {chat.data && <AnswerView answer={chat.data} />}
+          <div className="flex flex-wrap items-center gap-3 border-t border-stone pt-4">
+            <Chip tone="dashed">seed_demo history</Chip>
+            <Button variant="secondary" asChild className="ml-auto">
+              <Link to="/lead/audit">Audit trail</Link>
+            </Button>
+          </div>
         </CardBody>
       </Card>
     </div>
@@ -105,10 +130,17 @@ export function NotFoundPage() {
         <Logo variant="mark" className="mx-auto h-12" />
         <Compass className="mx-auto mt-6 size-10 text-maroon" aria-hidden />
         <h1 className="mt-3 text-[28px] font-light text-ink">This page does not exist</h1>
-        <p className="mt-1 text-[15px] text-ink-muted">The link may be old, or the page moved.</p>
-        <Button asChild className="mt-6">
-          <Link to="/">Go to your home screen</Link>
-        </Button>
+        <p className="mt-1 text-[15px] text-ink-muted">
+          The link may be old, or the page moved. Looking for <strong>presenter controls</strong>? Use the link below (sign in as the store lead first).
+        </p>
+        <div className="mt-6 flex flex-wrap justify-center gap-2">
+          <Button asChild variant="secondary">
+            <Link to="/login?quick=1&next=/lead/console">Presenter console</Link>
+          </Button>
+          <Button asChild>
+            <Link to="/">Go to your home screen</Link>
+          </Button>
+        </div>
       </div>
     </div>
   );

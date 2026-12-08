@@ -9,7 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/misc";
 import { Sheet } from "@/components/ui/sheet";
 import { useAssistant } from "@/features/assistant/store";
 import { useAudit, useInventory, usePickups, useRuleExecutions, useRules, useShipments, useStaff, useTasks } from "@/lib/api/queries";
-import type { StaffView, TaskView } from "@/lib/api/types";
+import type { PickupView, StaffView, TaskView } from "@/lib/api/types";
 import { useLogicalNow } from "@/lib/clock";
 import { fmtDateTime, fmtMoney, fmtTime } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -27,7 +27,7 @@ const TASK_STATUS: Record<TaskView["status"], { label: string; tone: "risk" | "w
 export function TasksPage() {
   const q = useTasks();
   const [sel, setSel] = useState<TaskView | null>(null);
-  const openWith = useAssistant((s) => s.openWith);
+  const openDock = useAssistant((s) => s.openDock);
   return (
     <div className="space-y-5">
       <PageHeader crumbs={["Store", "Tasks"]} title="Tasks" subtitle="Every task on today's plan, with its original deadline." />
@@ -97,7 +97,7 @@ export function TasksPage() {
               onClick={() => {
                 const t = sel;
                 setSel(null);
-                openWith({ kind: "task", id: t.task_id, title: t.title }, false);
+                openDock({ question: `What should I know about task ${t.title}?` });
               }}
             >
               <Lightbulb className="text-orange" /> Ask LumiX about this task
@@ -171,7 +171,18 @@ export function StaffPage() {
               </span>
             ),
           },
-          { key: "now", header: "Now", cell: (s) => (s.on_shift_now ? <Chip tone="ok">On shift</Chip> : <Chip tone="neutral">Off shift</Chip>) },
+          {
+            key: "now",
+            header: "Now",
+            cell: (s) =>
+              s.called_out ? (
+                <Chip tone="warn">Called out</Chip>
+              ) : s.on_shift_now ? (
+                <Chip tone="ok">On shift</Chip>
+              ) : (
+                <Chip tone="neutral">Off shift</Chip>
+              ),
+          },
           {
             key: "skills",
             header: "Skills",
@@ -191,7 +202,7 @@ export function StaffPage() {
             ),
           },
           { key: "booked", header: "Time booked", sort: (s) => s.booked_minutes / Math.max(1, s.available_minutes), cell: (s) => <AvailabilityBar s={s} /> },
-          { key: "task", header: "Current task", hideBelow: "md", cell: (s) => s.current_task ?? <span className="text-ink-muted">—</span> },
+          { key: "task", header: "Current / next task", hideBelow: "md", cell: (s) => s.current_task ?? <span className="text-ink-muted">—</span> },
         ]}
       />
     </div>
@@ -240,9 +251,15 @@ export function InboundPage() {
 }
 
 // ---------------------------------------------------------------- Inventory + pickups
+function pickupRiskSort(a: PickupView, b: PickupView) {
+  if (a.at_risk !== b.at_risk) return a.at_risk ? -1 : 1;
+  return 0;
+}
+
 export function InventoryPage() {
   const inv = useInventory();
   const pu = usePickups();
+  const [selPickup, setSelPickup] = useState<PickupView | null>(null);
   const exposure = (pu.data ?? []).filter((p) => p.at_risk).reduce((a, p) => a + p.exposure, 0);
   return (
     <div className="space-y-5">
@@ -267,10 +284,22 @@ export function InventoryPage() {
             error={pu.error}
             onRetry={() => void pu.refetch()}
             rowKey={(p) => p.order_id}
-            search={(p) => `${p.order_name} ${p.status}`}
+            tieBreakSort={pickupRiskSort}
+            onRowClick={setSelPickup}
+            search={(p) => `${p.order_name} ${p.status} ${p.product_line ?? ""}`}
             empty={{ title: "No pickup orders", hint: "Orders from the order system appear here." }}
             columns={[
-              { key: "order", header: "Order", sort: (p) => p.order_name, cell: (p) => <span className="font-semibold tabular">{p.order_name}</span> },
+              {
+                key: "order",
+                header: "Order",
+                sort: (p) => p.order_name,
+                cell: (p) => (
+                  <span className={cn("font-semibold tabular", p.at_risk && "text-maroon")}>
+                    {p.order_name}
+                    {p.product_line && <span className="mt-0.5 block text-[12px] font-normal text-ink-muted">{p.product_line}</span>}
+                  </span>
+                ),
+              },
               {
                 key: "promise",
                 header: "Promise time",
@@ -299,6 +328,47 @@ export function InventoryPage() {
               },
             ]}
           />
+          <Sheet
+            open={!!selPickup}
+            onOpenChange={(o) => !o && setSelPickup(null)}
+            title={selPickup?.order_name ?? "Pickup order"}
+            description={selPickup?.product_line ?? (selPickup?.at_risk ? "At risk" : "On track")}
+          >
+            {selPickup && (
+              <div className="space-y-4 p-5">
+                {selPickup.at_risk ? (
+                  <div className="rounded-button border border-maroon/25 bg-maroon/5 px-3.5 py-3 text-[14px]">
+                    <p className="font-bold text-maroon">At risk — may miss promise time</p>
+                    <p className="mt-1 text-ink">{selPickup.risk_reason ?? "No free picker is available before the customer promise time."}</p>
+                  </div>
+                ) : (
+                  <Chip tone="ok" icon={CheckCircle2}>
+                    On track for promise time
+                  </Chip>
+                )}
+                <div className="grid grid-cols-2 gap-3 text-[14px]">
+                  <div className="col-span-2">
+                    <Fact label="Product" value={selPickup.product_line ?? "—"} />
+                    {selPickup.variant_line && <p className="mt-1 text-[13px] text-ink-muted">{selPickup.variant_line}</p>}
+                  </div>
+                  {selPickup.substitute_product_line && (
+                    <div className="col-span-2 rounded-button border border-ink/10 bg-paper-2 px-3 py-2.5">
+                      <p className="text-[12px] font-semibold uppercase tracking-wide text-ink-muted">If item not found</p>
+                      <p className="mt-1 text-[14px] text-ink">Offer substitute: {selPickup.substitute_product_line}</p>
+                      {selPickup.substitute_sku && <p className="mt-0.5 text-[13px] text-ink-muted">SKU {selPickup.substitute_sku}</p>}
+                    </div>
+                  )}
+                  <Fact label="Promise time" value={fmtTime(selPickup.promise_at)} />
+                  <Fact label="Exposure" value={fmtMoney(selPickup.exposure)} />
+                  <Fact label="Order status" value={selPickup.status} />
+                  <Fact label="Assigned picker" value={selPickup.assignee_name ?? "—"} />
+                </div>
+                {selPickup.task_description && (
+                  <p className="text-[14px] leading-relaxed text-ink-muted">{selPickup.task_description}</p>
+                )}
+              </div>
+            )}
+          </Sheet>
         </TabsContent>
         <TabsContent value="inventory" className="pt-5">
           <DataTable

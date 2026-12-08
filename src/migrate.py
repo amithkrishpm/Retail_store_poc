@@ -39,18 +39,32 @@ def file_checksum(path: Path) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def _ensure_ledger(conn: Connection) -> None:
+def _ledger_table_exists(conn: Connection) -> bool:
     with conn.cursor() as cur:
         cur.execute(
-            """
-            CREATE TABLE IF NOT EXISTS schema_migrations (
-                migration_name  TEXT PRIMARY KEY,
-                applied_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
-            )
-            """
+            "SELECT 1 FROM information_schema.tables "
+            "WHERE table_schema = 'public' AND table_name = 'schema_migrations' LIMIT 1"
         )
-        cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS checksum_sha256 TEXT")
-        cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS applied_by TEXT")
+        return cur.fetchone() is not None
+
+
+def _ensure_ledger(conn: Connection) -> None:
+    """Create or upgrade the migration ledger. Requires DDL on ``public`` (postgres / owner)."""
+    with conn.cursor() as cur:
+        if _ledger_table_exists(conn):
+            cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS checksum_sha256 TEXT")
+            cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS applied_by TEXT")
+        else:
+            cur.execute(
+                """
+                CREATE TABLE schema_migrations (
+                    migration_name  TEXT PRIMARY KEY,
+                    applied_at      TIMESTAMPTZ NOT NULL DEFAULT NOW()
+                )
+                """
+            )
+            cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS checksum_sha256 TEXT")
+            cur.execute("ALTER TABLE schema_migrations ADD COLUMN IF NOT EXISTS applied_by TEXT")
     conn.commit()
 
 

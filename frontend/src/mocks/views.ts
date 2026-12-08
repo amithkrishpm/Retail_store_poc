@@ -42,7 +42,7 @@ import {
 
 const ROLE_LABELS: Record<string, string> = {
   store_manager: "Store Manager",
-  shift_lead: "Shift Lead",
+  shift_lead: "Store Manager",
   associate: "Associate",
   specialist: "Specialist",
   seasonal: "Seasonal Associate",
@@ -206,6 +206,7 @@ export function proposalView(s: MockState, proposalId: string): ProposalView | n
   const sit = s.situations.find((x) => x.situation_id === p.situation_id)!;
   let frozen = p.frozen;
   if (!frozen) {
+    if (sit.type === "task_blocker") return null;
     const a = situationAnalysis(s, sit.situation_id);
     if (!a) return null;
     const built = buildAlternatives(s, a, p.constraints);
@@ -258,7 +259,12 @@ export function proposalView(s: MockState, proposalId: string): ProposalView | n
     original_deadline_at: frozen.original_deadline_at,
     requires_store_manager: false,
     stale_feeds: stale,
-    constraint_options: SCENARIOS.constraint_options,
+    situation_type: sit.type,
+    constraint_options:
+      (SCENARIOS.constraint_options_by_situation as Record<string, { code: string; label: string }[]> | undefined)?.[
+        sit.type
+      ] ?? SCENARIOS.constraint_options,
+    alternative_note_hint: SCENARIOS.alternative_note_hints?.[sit.type] ?? null,
     reject_reasons: SCENARIOS.reject_reasons,
     supersedes_id: p.supersedes_id,
     superseded_by_id: p.superseded_by_id,
@@ -324,8 +330,11 @@ export function blockerView(s: MockState, b: MockState["blockers"][number]): Blo
     note: b.note,
     reported_at: b.reported_at,
     original_due_at: t?.original_due_at ?? b.reported_at,
-    status: b.status,
+    status: b.status as BlockerView["status"],
     situation_id: b.situation_id,
+    proposal_id: b.situation_id
+      ? s.proposals.find((p) => p.situation_id === b.situation_id && p.status !== "superseded")?.proposal_id
+      : undefined,
   };
 }
 
@@ -346,7 +355,7 @@ export function dashboardSummary(s: MockState): DashboardSummary {
     open_by_severity: by,
     commitments: { at_risk: atRisk, total: pickups.length },
     coverage: { now: onShift.length - onBreak.length, required: onShift.length },
-    open_blockers: s.blockers.filter((b) => b.status !== "resolved").length,
+    open_blockers: s.blockers.filter((b) => b.status === "open" || b.status === "acknowledged").length,
     pending_decisions: s.proposals.filter((p) => p.status === "proposed").length,
     needs_info: s.situations.filter((x) => x.status === "needs_info").length,
     latest_publication: last ? { revision: last.revision, associates_notified: last.associates_notified, published_at: last.published_at } : null,
@@ -396,7 +405,16 @@ export function timelineView(s: MockState, proposalId: string | null, view: "cur
       const start = proj?.start ?? t.planned_start_at;
       const end = proj?.end ?? t.planned_end_at;
       if (ms(end) < windowStart || ms(start) > windowEnd) continue;
-      bars.push({ task_id: t.task_id, label: t.title, start, end, tone: proj ? "warn" : toneFor(s, t, atRisk), ghost: false, changed: !!proj });
+      const publishedChange = Boolean(t.change_note);
+      bars.push({
+        task_id: t.task_id,
+        label: t.title,
+        start,
+        end,
+        tone: proj || publishedChange ? "warn" : toneFor(s, t, atRisk),
+        ghost: false,
+        changed: Boolean(proj) || publishedChange,
+      });
     }
     const dockProtected =
       a && a.crew.includes(r.employee_id) ? [{ start: a.dock.planned_start_at!, end: a.dock.planned_end_at!, label: "Protected unloading crew" }] : [];
@@ -431,7 +449,11 @@ export function staffView(s: MockState): StaffView[] {
   return s.snapshot.roster.map((r) => {
     const e = employee(s, r.employee_id)!;
     const mine = s.tasks.filter((t) => taskAssignees(s, t).includes(r.employee_id) && t.status !== "completed");
-    const current = mine.find((t) => ms(t.planned_start_at) <= now && now < ms(t.planned_end_at));
+    const inProg = mine.find((t) => t.status === "in_progress");
+    const inWindow = mine.find((t) => ms(t.planned_start_at) <= now && now < ms(t.planned_end_at));
+    const upcoming = mine.filter((t) => ms(t.planned_start_at) > now).sort((a, b) => ms(a.planned_start_at) - ms(b.planned_start_at));
+    const primary = inProg ?? inWindow ?? upcoming[0];
+    const taskTitle = primary ? (inProg || inWindow ? primary.title : `Next: ${primary.title}`) : null;
     return {
       employee_id: r.employee_id,
       display_name: e.display_name,
@@ -446,8 +468,9 @@ export function staffView(s: MockState): StaffView[] {
       skills: s.snapshot.skills
         .filter((k) => k.employee_id === r.employee_id)
         .map((k) => ({ code: k.skill_code, name: k.skill_name, proficiency: k.proficiency, cert_expires: k.cert_expires })),
-      current_task: current?.title ?? null,
+      current_task: taskTitle,
       on_shift_now: onShiftAt(s, r.employee_id, now),
+      called_out: r.status === "called_out",
     };
   });
 }

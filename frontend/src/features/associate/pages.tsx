@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { ArrowLeft, BellRing, Camera, Check, CheckCircle2, ChevronRight, CircleAlert, ClipboardList, Hand, Lightbulb, Lock, MapPin, MessageCircleQuestion, RefreshCcw, Send, Users } from "lucide-react";
+import { ArrowLeft, BellRing, Camera, Check, CheckCircle2, ChevronRight, CircleAlert, ClipboardList, Hand, Hourglass, Lightbulb, Lock, MapPin, MessageCircleQuestion, RefreshCcw, Send, Users } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { CardSkeleton, EmptyState, ErrorState, ForbiddenState } from "@/components/domain/states";
@@ -313,6 +313,16 @@ export function TaskDetailPage() {
         )}
       </section>
 
+      {t.has_blocker && !done && (
+        <section role="status" className="flex items-start gap-3 rounded-card border border-maroon/20 bg-sand px-4 py-3.5">
+          <Hourglass className="mt-0.5 size-5 shrink-0 text-maroon" aria-hidden />
+          <div>
+            <p className="text-[16px] font-semibold text-ink">Blocker sent. Your lead is working on a new plan.</p>
+            <p className="mt-0.5 text-[14px] text-ink-muted">You will get an alert when it is ready. If you find the item, tap Mark done.</p>
+          </div>
+        </section>
+      )}
+
       {t.description && <p className="px-1 text-[16px] leading-7 text-ink">{t.description}</p>}
 
       {t.steps.length > 0 && (
@@ -359,13 +369,13 @@ export function TaskDetailPage() {
           <Button size="xl" variant="secondary" onClick={() => setHelpOpen(true)} aria-label="Get help" className="h-auto min-h-14 flex-col gap-0.5 px-1 py-1.5 text-[13px]">
             <Lightbulb className="text-orange" /> Help
           </Button>
-          <Button size="xl" variant="secondary" onClick={() => setBlockOpen(true)} disabled={done} aria-label="Report blocker" className="h-auto min-h-14 flex-col gap-0.5 px-1 py-1.5 text-[13px]">
-            <Hand className="text-red" /> Blocked
+          <Button size="xl" variant="secondary" onClick={() => setBlockOpen(true)} disabled={done || t.has_blocker} aria-label="Report blocker" className="h-auto min-h-14 flex-col gap-0.5 px-1 py-1.5 text-[13px]">
+            <Hand className="text-red" /> {t.has_blocker ? "Reported" : "Blocked"}
           </Button>
         </div>
       </div>
 
-      <Sheet open={helpOpen} onOpenChange={setHelpOpen} side="bottom" title="Get help" description={`LumiX · answers from approved procedures · ${t.title}`}>
+      <Sheet open={helpOpen} onOpenChange={setHelpOpen} side="bottom" title="Get help" description={`LumiX · your live plan and approved procedures · ${t.title}`}>
         <div className="p-5 pb-8">
           <TaskHelpPanel taskId={t.task_id} large />
         </div>

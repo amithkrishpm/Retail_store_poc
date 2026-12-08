@@ -1,25 +1,27 @@
 export const STORE_TZ = "America/New_York";
 
 const timeFmt = new Intl.DateTimeFormat("en-US", {
-  hour: "2-digit",
+  hour: "numeric",
   minute: "2-digit",
-  hourCycle: "h23",
+  hourCycle: "h12",
   timeZone: STORE_TZ,
 });
 
 const dateTimeFmt = new Intl.DateTimeFormat("en-US", {
   month: "short",
   day: "numeric",
-  hour: "2-digit",
+  hour: "numeric",
   minute: "2-digit",
-  hourCycle: "h23",
+  hourCycle: "h12",
   timeZone: STORE_TZ,
 });
 
 /** 24-hour store-local time, e.g. "13:55". */
 export function fmtTime(iso: string | null | undefined): string {
   if (!iso) return "—";
-  return timeFmt.format(new Date(iso));
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "—";
+  return timeFmt.format(d);
 }
 
 export function fmtDateTime(iso: string | null | undefined): string {

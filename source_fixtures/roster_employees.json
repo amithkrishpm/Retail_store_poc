@@ -33,35 +33,6 @@
     ]
   },
   {
-    "id": "EMP-04-002",
-    "first": "James",
-    "last": "Rodriguez",
-    "role": "shift_lead",
-    "max_h": 40,
-    "skills": [
-      [
-        "CASHIER",
-        4
-      ],
-      [
-        "RECEIVING",
-        4
-      ],
-      [
-        "PICKUP",
-        4
-      ],
-      [
-        "RETURNS",
-        4
-      ],
-      [
-        "CUSTOMER_SERVICE",
-        4
-      ]
-    ]
-  },
-  {
     "id": "EMP-04-003",
     "first": "Priya",
     "last": "Sharma",

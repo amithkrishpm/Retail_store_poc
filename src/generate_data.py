@@ -40,7 +40,6 @@ ZONES = [
 
 EMPLOYEES = [
     {"id": "EMP-04-001", "first": "Sarah", "last": "Mitchell", "role": "store_manager", "max_h": 40, "skills": [("CASHIER", 5), ("RECEIVING", 5), ("PICKUP", 5), ("RETURNS", 5), ("CUSTOMER_SERVICE", 5), ("LOSS_PREVENTION", 5)]},
-    {"id": "EMP-04-002", "first": "James", "last": "Rodriguez", "role": "shift_lead", "max_h": 40, "skills": [("CASHIER", 4), ("RECEIVING", 4), ("PICKUP", 4), ("RETURNS", 4), ("CUSTOMER_SERVICE", 4)]},
     {"id": "EMP-04-003", "first": "Priya", "last": "Sharma", "role": "shift_lead", "max_h": 40, "skills": [("CASHIER", 4), ("VISUAL_MERCH", 4), ("CUSTOMER_SERVICE", 4), ("LOSS_PREVENTION", 4)]},
     {"id": "EMP-04-004", "first": "Marcus", "last": "Johnson", "role": "associate", "max_h": 40, "skills": [("RECEIVING", 5), ("FORKLIFT", 5), ("ELECTRONICS", 3)]},
     {"id": "EMP-04-005", "first": "Emily", "last": "Chen", "role": "associate", "max_h": 32, "skills": [("CASHIER", 4), ("PICKUP", 4), ("FITTING_ROOM", 4), ("CUSTOMER_SERVICE", 4)]},
@@ -65,6 +64,7 @@ PRODUCTS_RAW = [
     ("PRD-E06", "APL-WTCH-SE-44-MID", "Apple Watch SE 44mm Midnight", "Apple", "electronics", "Midnight", "44mm", 180.00, 249.99),
     ("PRD-E07", "APL-AIRPOD-PRO2", "Apple AirPods Pro 2nd Gen USB-C", "Apple", "electronics", "White", "One Size", 175.00, 249.99),
     ("PRD-E08", "SMG-GBUDS3-PRO-SLV", "Samsung Galaxy Buds3 Pro Silver", "Samsung", "electronics", "Silver", "One Size", 150.00, 229.99),
+    ("PRD-E08B", "SMG-GBUDS3-PRO-GRY", "Samsung Galaxy Buds3 Pro Graphite", "Samsung", "electronics", "Graphite", "One Size", 150.00, 229.99),
     # Apparel Men
     ("PRD-M01", "NKE-DRI-FIT-TEE-L-NVY", "Nike Dri-FIT Legend Tee L Navy", "Nike", "apparel_men", "Navy", "L", 18.00, 35.00),
     ("PRD-M02", "NKE-DRI-FIT-TEE-M-BLK", "Nike Dri-FIT Legend Tee M Black", "Nike", "apparel_men", "Black", "M", 18.00, 35.00),
@@ -263,7 +263,6 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
 
     assignments = [
         # Opening
-        {"id": "SA-001", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-002", "role": "shift_lead", "zone_id": "Z-CHECKOUT", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(10, 0), "break_end": make_dt(10, 30), "status": "active"},
         {"id": "SA-002", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-004", "role": "receiving", "zone_id": "Z-DOCK-1", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(12, 0), "break_end": make_dt(12, 30), "status": "active"},
         {"id": "SA-003", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-005", "role": "pickup", "zone_id": "Z-FLOOR-A", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(11, 0), "break_end": make_dt(11, 30), "status": "active"},
         {"id": "SA-004", "shift_id": "SHIFT-OPEN", "emp_id": "EMP-04-008", "role": "receiving", "zone_id": "Z-DOCK-2", "start": make_dt(6, 0), "end": make_dt(15, 0), "break_start": make_dt(12, 15), "break_end": make_dt(12, 45), "status": "active"},
@@ -582,7 +581,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
             "is_preemptible": False,
             "zone_id": "Z-CHECKOUT",
             "assigned_to": "EMP-04-005" if i <= 6 else "EMP-04-006", # Primary picker Emily Chen (6 tasks), David Kim flex (2 tasks)
-            "assigned_by": "EMP-04-002",
+            "assigned_by": "EMP-04-003",
             "earliest_start_at": make_dt(13, 55),
             "original_due_at": make_dt(14, 20),
             "due_at": make_dt(14, 20),
@@ -614,7 +613,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "is_preemptible": True,
         "zone_id": "Z-FLOOR-B",
         "assigned_to": "EMP-04-006", # Flex associate
-        "assigned_by": "EMP-04-002",
+        "assigned_by": "EMP-04-003",
         "earliest_start_at": make_dt(13, 0),
         "original_due_at": make_dt(17, 0),
         "due_at": make_dt(17, 0),
@@ -622,8 +621,8 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "planned_end_at": make_dt(14, 15),
         "source_type": "manual",
         "source_reference_id": "ROUTINE-FLR-010",
-        "sop_id": None,
-        "sop_version_id": None,
+        "sop_id": "SOP-FLR-001",
+        "sop_version_id": "SOP-FLR-001@v1.0",
         "order_hint": "050",
     })
 
@@ -646,7 +645,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "is_preemptible": False,
         "zone_id": "Z-DOCK-1",
         "assigned_to": "EMP-04-004", # Marcus Johnson & Tyler Brooks
-        "assigned_by": "EMP-04-002",
+        "assigned_by": "EMP-04-003",
         "earliest_start_at": make_dt(13, 55),
         "original_due_at": make_dt(14, 30),
         "due_at": make_dt(14, 30),
@@ -677,7 +676,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "is_deferrable": False,
         "is_preemptible": False,
         "zone_id": "Z-FLOOR-A",
-        "assigned_to": "EMP-04-002",
+        "assigned_to": "EMP-04-003",
         "assigned_by": "EMP-04-001",
         "earliest_start_at": make_dt(6, 15),
         "original_due_at": make_dt(7, 0),
@@ -686,11 +685,11 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
         "planned_end_at": make_dt(6, 30),
         "actual_started_at": make_dt(6, 15),
         "actual_completed_at": make_dt(6, 28),
-        "completed_by": "EMP-04-002",
+        "completed_by": "EMP-04-003",
         "source_type": "compliance",
         "source_reference_id": "CHK-SAFE-01",
-        "sop_id": None,
-        "sop_version_id": None,
+        "sop_id": "SOP-CMP-001",
+        "sop_version_id": "SOP-CMP-001@v1.0",
         "order_hint": "001",
     })
 
@@ -700,7 +699,7 @@ def generate_all(seed: int = 42) -> dict[str, Any]:
             "publication_id": "PUB-001",
             "store_id": STORE_ID,
             "shift_id": "SHIFT-OPEN",
-            "published_by": "EMP-04-002",
+            "published_by": "EMP-04-003",
             "published_at": make_dt(6, 15),
             "revision": 1,
             "task_snapshot": [t["task_id"] for t in tasks],

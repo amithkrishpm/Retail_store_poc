@@ -112,6 +112,20 @@
     "effective_from": "2026-01-01"
   },
   {
+    "product_id": "PRD-E08B",
+    "source_uom": "EACH",
+    "base_uom": "EACH",
+    "multiplier": 1,
+    "effective_from": "2026-01-01"
+  },
+  {
+    "product_id": "PRD-E08B",
+    "source_uom": "CASE",
+    "base_uom": "EACH",
+    "multiplier": 6,
+    "effective_from": "2026-01-01"
+  },
+  {
     "product_id": "PRD-M01",
     "source_uom": "EACH",
     "base_uom": "EACH",

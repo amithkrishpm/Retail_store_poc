@@ -26,6 +26,10 @@ export const colors = {
   "amber-tint": "#FAF0DC",
   "success-tint": "#E2F3E9",
   "info-tint": "#E6EEF8",
+  /** Light accents for small text and icons on the maroon hero (AA on maroon-deep). */
+  "success-soft": "#9BE6B8",
+  "amber-soft": "#FFD18A",
+  "orange-soft": "#FFB27A",
   overlay: "rgba(32, 32, 32, 0.45)",
 } as const;
 

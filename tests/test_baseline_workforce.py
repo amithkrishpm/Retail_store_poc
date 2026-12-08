@@ -23,7 +23,7 @@ def _t(s):
 def test_golden_crew_is_on_shift_through_the_dock_and_pickup_windows():
     window_end = _t("2026-11-27T14:25:00-05:00")
     by_emp = {a["emp_id"]: a for a in _load("roster_assignments.json")}
-    for emp in ("EMP-04-002", "EMP-04-004", "EMP-04-005", "EMP-04-008"):
+    for emp in ("EMP-04-003", "EMP-04-004", "EMP-04-005", "EMP-04-008"):
         a = by_emp[emp]
         assert _t(a["start"]) <= _t("2026-11-27T13:55:00-05:00")
         assert _t(a["end"]) >= window_end, f"{emp} leaves before the window ends"

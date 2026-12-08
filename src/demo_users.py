@@ -14,7 +14,7 @@ from argon2 import PasswordHasher
 from src.db import PgConnection
 
 DEMO_EMPLOYEE_IDS = [f"EMP-04-{i:03d}" for i in range(1, 12)]
-DEMO_ADMIN_EMPLOYEES = {"EMP-04-001", "EMP-04-002"}
+DEMO_ADMIN_EMPLOYEES = {"EMP-04-001"}
 LEAD_ROLES = {"store_manager", "shift_lead"}
 DEFAULT_DEMO_PASSWORD = "g10x-demo-only"
 

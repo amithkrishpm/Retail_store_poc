@@ -68,14 +68,6 @@
    "email": "sarah.mitchell@example.invalid"
   },
   {
-   "employee_id": "EMP-04-002",
-   "display_name": "James Rodriguez",
-   "first_name": "James",
-   "role": "shift_lead",
-   "employment_type": "full_time",
-   "email": "james.rodriguez@example.invalid"
-  },
-  {
    "employee_id": "EMP-04-003",
    "display_name": "Priya Sharma",
    "first_name": "Priya",
@@ -222,46 +214,6 @@
    "cert_expires": null
   },
   {
-   "employee_id": "EMP-04-002",
-   "skill_code": "CASHIER",
-   "skill_name": "Cashier",
-   "proficiency": 4,
-   "certified_on": "2025-01-01",
-   "cert_expires": null
-  },
-  {
-   "employee_id": "EMP-04-002",
-   "skill_code": "CUSTOMER_SERVICE",
-   "skill_name": "Customer Service",
-   "proficiency": 4,
-   "certified_on": "2025-01-01",
-   "cert_expires": null
-  },
-  {
-   "employee_id": "EMP-04-002",
-   "skill_code": "PICKUP",
-   "skill_name": "Pickup",
-   "proficiency": 4,
-   "certified_on": "2025-01-01",
-   "cert_expires": null
-  },
-  {
-   "employee_id": "EMP-04-002",
-   "skill_code": "RECEIVING",
-   "skill_name": "Receiving",
-   "proficiency": 4,
-   "certified_on": "2025-01-01",
-   "cert_expires": null
-  },
-  {
-   "employee_id": "EMP-04-002",
-   "skill_code": "RETURNS",
-   "skill_name": "Returns",
-   "proficiency": 4,
-   "certified_on": "2025-01-01",
-   "cert_expires": null
-  },
-  {
    "employee_id": "EMP-04-003",
    "skill_code": "CASHIER",
    "skill_name": "Cashier",
@@ -283,7 +235,7 @@
    "skill_name": "Loss Prevention",
    "proficiency": 4,
    "certified_on": "2025-01-01",
-   "cert_expires": null
+   "cert_expires": "2026-12-20"
   },
   {
    "employee_id": "EMP-04-003",
@@ -307,7 +259,7 @@
    "skill_name": "Forklift",
    "proficiency": 5,
    "certified_on": "2025-01-01",
-   "cert_expires": null
+   "cert_expires": "2026-12-06"
   },
   {
    "employee_id": "EMP-04-004",
@@ -507,7 +459,7 @@
    "skill_name": "Electronics",
    "proficiency": 5,
    "certified_on": "2025-01-01",
-   "cert_expires": null
+   "cert_expires": "2026-11-25"
   },
   {
    "employee_id": "EMP-04-012",
@@ -551,19 +503,6 @@
   }
  ],
  "roster": [
-  {
-   "assignment_id": "SA-001",
-   "shift_id": "SHIFT-OPEN",
-   "employee_id": "EMP-04-002",
-   "role_during_shift": "shift_lead",
-   "zone_id": "Z-CHECKOUT",
-   "planned_start": "2026-11-27T11:00:00Z",
-   "planned_end": "2026-11-27T20:00:00Z",
-   "break_start": "2026-11-27T15:00:00Z",
-   "break_end": "2026-11-27T15:30:00Z",
-   "status": "active",
-   "available_minutes": 510
-  },
   {
    "assignment_id": "SA-002",
    "shift_id": "SHIFT-OPEN",
@@ -789,7 +728,7 @@
    "required_staff_count": 1,
    "is_deferrable": false,
    "zone_id": "Z-FLOOR-A",
-   "assigned_to": "EMP-04-002",
+   "assigned_to": "EMP-04-003",
    "original_due_at": "2026-11-27T12:00:00Z",
    "due_at": "2026-11-27T12:00:00Z",
    "planned_start_at": "2026-11-27T11:15:00Z",
@@ -816,8 +755,8 @@
    "assigned_to": "EMP-04-006",
    "original_due_at": "2026-11-27T22:00:00Z",
    "due_at": "2026-11-27T22:00:00Z",
-   "planned_start_at": "2026-11-27T18:55:00Z",
-   "planned_end_at": "2026-11-27T19:15:00Z",
+   "planned_start_at": "2026-11-27T19:45:00Z",
+   "planned_end_at": "2026-11-27T20:05:00Z",
    "source_type": "manual",
    "source_reference_id": "ROUTINE-FLR-010",
    "checklist_json": null,
@@ -981,7 +920,7 @@
    "required_staff_count": 1,
    "is_deferrable": false,
    "zone_id": "Z-CHECKOUT",
-   "assigned_to": "EMP-04-006",
+   "assigned_to": "EMP-04-008",
    "original_due_at": "2026-11-27T19:20:00Z",
    "due_at": "2026-11-27T19:20:00Z",
    "planned_start_at": "2026-11-27T18:55:00Z",
@@ -1005,7 +944,7 @@
    "required_staff_count": 1,
    "is_deferrable": false,
    "zone_id": "Z-CHECKOUT",
-   "assigned_to": "EMP-04-006",
+   "assigned_to": "EMP-04-008",
    "original_due_at": "2026-11-27T19:20:00Z",
    "due_at": "2026-11-27T19:20:00Z",
    "planned_start_at": "2026-11-27T18:59:00Z",
@@ -1032,8 +971,8 @@
    "assigned_to": "EMP-04-004",
    "original_due_at": "2026-11-27T19:30:00Z",
    "due_at": "2026-11-27T19:30:00Z",
-   "planned_start_at": "2026-11-27T18:55:00Z",
-   "planned_end_at": "2026-11-27T19:25:00Z",
+   "planned_start_at": "2026-11-27T17:30:00Z",
+   "planned_end_at": "2026-11-27T18:00:00Z",
    "source_type": "receiving",
    "source_reference_id": "ASN-2026-11-27-003",
    "checklist_json": null,
@@ -1048,8 +987,8 @@
    "task_id": "TSK-FLR-010",
    "employee_id": "EMP-04-006",
    "assignment_role": "primary",
-   "planned_start_at": "2026-11-27T18:55:00Z",
-   "planned_end_at": "2026-11-27T19:15:00Z",
+   "planned_start_at": "2026-11-27T19:45:00Z",
+   "planned_end_at": "2026-11-27T20:05:00Z",
    "assignment_state": "planned",
    "plan_revision": 1
   },
@@ -1114,9 +1053,9 @@
    "plan_revision": 1
   },
   {
-   "task_assignment_id": "TA-TSK-PU-007-006",
+   "task_assignment_id": "TA-TSK-PU-007-008",
    "task_id": "TSK-PU-007",
-   "employee_id": "EMP-04-006",
+   "employee_id": "EMP-04-008",
    "assignment_role": "primary",
    "planned_start_at": "2026-11-27T18:55:00Z",
    "planned_end_at": "2026-11-27T18:59:00Z",
@@ -1124,9 +1063,9 @@
    "plan_revision": 1
   },
   {
-   "task_assignment_id": "TA-TSK-PU-008-006",
+   "task_assignment_id": "TA-TSK-PU-008-008",
    "task_id": "TSK-PU-008",
-   "employee_id": "EMP-04-006",
+   "employee_id": "EMP-04-008",
    "assignment_role": "primary",
    "planned_start_at": "2026-11-27T18:59:00Z",
    "planned_end_at": "2026-11-27T19:03:00Z",
@@ -1138,8 +1077,8 @@
    "task_id": "TSK-RCV-003",
    "employee_id": "EMP-04-004",
    "assignment_role": "primary",
-   "planned_start_at": "2026-11-27T18:55:00Z",
-   "planned_end_at": "2026-11-27T19:25:00Z",
+   "planned_start_at": "2026-11-27T17:30:00Z",
+   "planned_end_at": "2026-11-27T18:00:00Z",
    "assignment_state": "planned",
    "plan_revision": 1
   },
@@ -1148,8 +1087,8 @@
    "task_id": "TSK-RCV-003",
    "employee_id": "EMP-04-008",
    "assignment_role": "secondary",
-   "planned_start_at": "2026-11-27T18:55:00Z",
-   "planned_end_at": "2026-11-27T19:25:00Z",
+   "planned_start_at": "2026-11-27T17:30:00Z",
+   "planned_end_at": "2026-11-27T18:00:00Z",
    "assignment_state": "planned",
    "plan_revision": 1
   }
@@ -1397,11 +1336,144 @@
    "order_total": 98.0
   }
  ],
+ "pickup_lines": [
+  {
+   "fulfillment_order_id": 6001000010011,
+   "sku": "APL-IPAD-AIR-256-BLK",
+   "product_title": "Apple iPad Air 256GB Space Black",
+   "variant_title": "Black / 256GB",
+   "quantity": 1,
+   "unit_price": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010012,
+   "sku": "APL-IPAD-AIR-256-BLU",
+   "product_title": "Apple iPad Air 256GB Sky Blue",
+   "variant_title": "Blue / 256GB",
+   "quantity": 1,
+   "unit_price": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010013,
+   "sku": "BTS-STU-PRO-BLK",
+   "product_title": "Beats Studio Pro Headphones Black",
+   "variant_title": "Black / One Size",
+   "quantity": 1,
+   "unit_price": 349.99
+  },
+  {
+   "fulfillment_order_id": 6001000010014,
+   "sku": "BTS-STU-PRO-NVY",
+   "product_title": "Beats Studio Pro Headphones Navy",
+   "variant_title": "Navy / One Size",
+   "quantity": 1,
+   "unit_price": 349.99
+  },
+  {
+   "fulfillment_order_id": 6001000010015,
+   "sku": "DYS-V15-DETECT",
+   "product_title": "Dyson V15 Detect Cordless Vacuum",
+   "variant_title": "Yellow/Nickel / Standard",
+   "quantity": 1,
+   "unit_price": 749.99
+  },
+  {
+   "fulfillment_order_id": 6001000010016,
+   "sku": "APL-WTCH-SE-44-MID",
+   "product_title": "Apple Watch SE 44mm Midnight",
+   "variant_title": "Midnight / 44mm",
+   "quantity": 1,
+   "unit_price": 249.99
+  },
+  {
+   "fulfillment_order_id": 6001000010017,
+   "sku": "APL-AIRPOD-PRO2",
+   "product_title": "Apple AirPods Pro 2nd Gen USB-C",
+   "variant_title": "White / One Size",
+   "quantity": 1,
+   "unit_price": 249.99
+  },
+  {
+   "fulfillment_order_id": 6001000010018,
+   "sku": "SMG-GBUDS3-PRO-SLV",
+   "product_title": "Samsung Galaxy Buds3 Pro Silver",
+   "variant_title": "Silver / One Size",
+   "quantity": 1,
+   "unit_price": 229.99
+  },
+  {
+   "fulfillment_order_id": 6001000010041,
+   "sku": "LVI-501-ORIG-30-32",
+   "product_title": "Levi's 501 Original Fit Jeans 30x32",
+   "variant_title": "Dark Indigo / 30x32",
+   "quantity": 1,
+   "unit_price": 69.5
+  },
+  {
+   "fulfillment_order_id": 6001000010042,
+   "sku": "TNF-NUTPS-JKT-M-BLK",
+   "product_title": "The North Face 1996 Nuptse Jacket M",
+   "variant_title": "Black / M",
+   "quantity": 1,
+   "unit_price": 330.0
+  },
+  {
+   "fulfillment_order_id": 6001000010043,
+   "sku": "ADI-TIRO-PANT-L-BLK",
+   "product_title": "Adidas Tiro 23 League Pants L Black",
+   "variant_title": "Black / L",
+   "quantity": 1,
+   "unit_price": 55.0
+  },
+  {
+   "fulfillment_order_id": 6001000010044,
+   "sku": "NKE-ELMNT-HOOD-XL-GRY",
+   "product_title": "Nike Club Fleece Hoodie XL Grey",
+   "variant_title": "Grey Heather / XL",
+   "quantity": 1,
+   "unit_price": 65.0
+  },
+  {
+   "fulfillment_order_id": 6001000010045,
+   "sku": "NKE-DRI-FIT-TEE-S-RSE",
+   "product_title": "Nike Dri-FIT One Luxe Tee S Rose",
+   "variant_title": "Rose / S",
+   "quantity": 1,
+   "unit_price": 35.0
+  },
+  {
+   "fulfillment_order_id": 6001000010046,
+   "sku": "ADI-UB-22-W-8-BLK",
+   "product_title": "Adidas Ultraboost 22 Running Shoes W8",
+   "variant_title": "Core Black / W8",
+   "quantity": 1,
+   "unit_price": 190.0
+  },
+  {
+   "fulfillment_order_id": 6001000010047,
+   "sku": "TNF-NUTPS-JKT-S-RSE",
+   "product_title": "The North Face Nuptse Jacket S Rose",
+   "variant_title": "Rose Dawn / S",
+   "quantity": 1,
+   "unit_price": 330.0
+  },
+  {
+   "fulfillment_order_id": 6001000010048,
+   "sku": "LLL-ALN-PANT-6-BLK",
+   "product_title": "Lululemon Align High-Rise Pant 25\" 6",
+   "variant_title": "Black / 6",
+   "quantity": 1,
+   "unit_price": 98.0
+  }
+ ],
  "inventory": [
   {
    "sku": "ADI-SAMBA-OG-10-WHT",
    "title": "Adidas Samba OG 10 Cloud White",
    "department": "footwear",
+   "parent_style": "ADI-SAMBA-OG",
+   "brand_name": "Adidas",
+   "retail_price": 100.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1411,6 +1483,9 @@
    "sku": "ADI-TIRO-PANT-L-BLK",
    "title": "Adidas Tiro 23 League Pants L Black",
    "department": "apparel_men",
+   "parent_style": "ADI-TIRO-PANT",
+   "brand_name": "Adidas",
+   "retail_price": 55.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1420,6 +1495,9 @@
    "sku": "ADI-UB-22-W-8-BLK",
    "title": "Adidas Ultraboost 22 Running Shoes W8",
    "department": "apparel_women",
+   "parent_style": "ADI-UB-22-W",
+   "brand_name": "Adidas",
+   "retail_price": 190.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1429,15 +1507,21 @@
    "sku": "APL-AIRPOD-PRO2",
    "title": "Apple AirPods Pro 2nd Gen USB-C",
    "department": "electronics",
+   "parent_style": "APL",
+   "brand_name": "Apple",
+   "retail_price": 249.99,
    "zone_id": "Z-FLOOR-B",
-   "sellable_on_hand": 36,
+   "sellable_on_hand": 3,
    "active_reserved_sellable": 1,
-   "available_to_promise": 35
+   "available_to_promise": 2
   },
   {
    "sku": "APL-IPAD-AIR-256-BLK",
    "title": "Apple iPad Air 256GB Space Black",
    "department": "electronics",
+   "parent_style": "APL-IPAD-AIR",
+   "brand_name": "Apple",
+   "retail_price": 749.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1447,6 +1531,9 @@
    "sku": "APL-IPAD-AIR-256-BLU",
    "title": "Apple iPad Air 256GB Sky Blue",
    "department": "electronics",
+   "parent_style": "APL-IPAD-AIR",
+   "brand_name": "Apple",
+   "retail_price": 749.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1456,6 +1543,9 @@
    "sku": "APL-WTCH-SE-44-MID",
    "title": "Apple Watch SE 44mm Midnight",
    "department": "electronics",
+   "parent_style": "APL-WTCH-SE",
+   "brand_name": "Apple",
+   "retail_price": 249.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1465,6 +1555,9 @@
    "sku": "BTS-STU-PRO-BLK",
    "title": "Beats Studio Pro Headphones Black",
    "department": "electronics",
+   "parent_style": "BTS-STU",
+   "brand_name": "Beats",
+   "retail_price": 349.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1474,6 +1567,9 @@
    "sku": "BTS-STU-PRO-NVY",
    "title": "Beats Studio Pro Headphones Navy",
    "department": "electronics",
+   "parent_style": "BTS-STU",
+   "brand_name": "Beats",
+   "retail_price": 349.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1483,15 +1579,21 @@
    "sku": "CRX-CLSC-CLG-9-BLK",
    "title": "Crocs Classic Clog 9 Black",
    "department": "footwear",
+   "parent_style": "CRX-CLSC-CLG",
+   "brand_name": "Crocs",
+   "retail_price": 49.99,
    "zone_id": "Z-FLOOR-C",
-   "sellable_on_hand": 65,
+   "sellable_on_hand": 0,
    "active_reserved_sellable": 0,
-   "available_to_promise": 65
+   "available_to_promise": 0
   },
   {
    "sku": "DYS-PURIF-TP07-WHT",
    "title": "Dyson Purifier Cool TP07 White",
    "department": "home",
+   "parent_style": "DYS-PURIF",
+   "brand_name": "Dyson",
+   "retail_price": 569.99,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1501,6 +1603,9 @@
    "sku": "DYS-V15-DETECT",
    "title": "Dyson V15 Detect Cordless Vacuum",
    "department": "electronics",
+   "parent_style": "DYS",
+   "brand_name": "Dyson",
+   "retail_price": 749.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1510,6 +1615,9 @@
    "sku": "HSL-LTLAM-BKPK-BLK",
    "title": "Herschel Little America Backpack 25L",
    "department": "accessories",
+   "parent_style": "HSL-LTLAM",
+   "brand_name": "Herschel",
+   "retail_price": 109.99,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1519,6 +1627,9 @@
    "sku": "KRG-KSLIM-BRWR",
    "title": "Keurig K-Slim Single Serve Brewer",
    "department": "home",
+   "parent_style": "KRG",
+   "brand_name": "Keurig",
+   "retail_price": 109.99,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1528,6 +1639,9 @@
    "sku": "LLL-ALN-PANT-6-BLK",
    "title": "Lululemon Align High-Rise Pant 25\" 6",
    "department": "apparel_women",
+   "parent_style": "LLL-ALN-PANT",
+   "brand_name": "Lululemon",
+   "retail_price": 98.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1537,15 +1651,21 @@
    "sku": "LVI-501-ORIG-30-32",
    "title": "Levi's 501 Original Fit Jeans 30x32",
    "department": "apparel_men",
+   "parent_style": "LVI-501-ORIG",
+   "brand_name": "Levi's",
+   "retail_price": 69.5,
    "zone_id": "Z-FLOOR-A",
-   "sellable_on_hand": 65,
+   "sellable_on_hand": 4,
    "active_reserved_sellable": 0,
-   "available_to_promise": 65
+   "available_to_promise": 4
   },
   {
    "sku": "LVI-501-ORIG-32-34",
    "title": "Levi's 501 Original Fit Jeans 32x34",
    "department": "apparel_men",
+   "parent_style": "LVI-501-ORIG",
+   "brand_name": "Levi's",
+   "retail_price": 69.5,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1555,24 +1675,33 @@
    "sku": "NB-574-9-GRY",
    "title": "New Balance 574 Core 9 Grey",
    "department": "footwear",
+   "parent_style": "NB-574",
+   "brand_name": "New Balance",
+   "retail_price": 89.99,
    "zone_id": "Z-FLOOR-C",
-   "sellable_on_hand": 65,
+   "sellable_on_hand": 4,
    "active_reserved_sellable": 0,
-   "available_to_promise": 65
+   "available_to_promise": 4
   },
   {
    "sku": "NKE-AF1-LOW-10-WHT",
    "title": "Nike Air Force 1 '07 Low 10 White",
    "department": "footwear",
+   "parent_style": "NKE-AF1-LOW",
+   "brand_name": "Nike",
+   "retail_price": 115.0,
    "zone_id": "Z-FLOOR-C",
-   "sellable_on_hand": 65,
+   "sellable_on_hand": 4,
    "active_reserved_sellable": 0,
-   "available_to_promise": 65
+   "available_to_promise": 4
   },
   {
    "sku": "NKE-AF1-LOW-9-WHT",
    "title": "Nike Air Force 1 '07 Low 9 White",
    "department": "footwear",
+   "parent_style": "NKE-AF1-LOW",
+   "brand_name": "Nike",
+   "retail_price": 115.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1582,6 +1711,9 @@
    "sku": "NKE-BRSLA-DUFF-GRY",
    "title": "Nike Brasilia Medium Duffel Bag Grey",
    "department": "accessories",
+   "parent_style": "NKE-BRSLA",
+   "brand_name": "Nike",
+   "retail_price": 45.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1591,15 +1723,21 @@
    "sku": "NKE-DRI-FIT-TEE-L-NVY",
    "title": "Nike Dri-FIT Legend Tee L Navy",
    "department": "apparel_men",
+   "parent_style": "NKE-DRI-FIT-TEE",
+   "brand_name": "Nike",
+   "retail_price": 35.0,
    "zone_id": "Z-FLOOR-A",
-   "sellable_on_hand": 35,
+   "sellable_on_hand": 2,
    "active_reserved_sellable": 0,
-   "available_to_promise": 35
+   "available_to_promise": 2
   },
   {
    "sku": "NKE-DRI-FIT-TEE-M-BLK",
    "title": "Nike Dri-FIT Legend Tee M Black",
    "department": "apparel_men",
+   "parent_style": "NKE-DRI-FIT-TEE",
+   "brand_name": "Nike",
+   "retail_price": 35.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 35,
    "active_reserved_sellable": 0,
@@ -1609,6 +1747,9 @@
    "sku": "NKE-DRI-FIT-TEE-S-RSE",
    "title": "Nike Dri-FIT One Luxe Tee S Rose",
    "department": "apparel_women",
+   "parent_style": "NKE-DRI-FIT-TEE",
+   "brand_name": "Nike",
+   "retail_price": 35.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1618,6 +1759,9 @@
    "sku": "NKE-DUNK-LOW-11-PND",
    "title": "Nike Dunk Low Retro 11 Panda",
    "department": "footwear",
+   "parent_style": "NKE-DUNK-LOW",
+   "brand_name": "Nike",
+   "retail_price": 110.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1627,15 +1771,21 @@
    "sku": "NKE-ELMNT-HOOD-XL-GRY",
    "title": "Nike Club Fleece Hoodie XL Grey",
    "department": "apparel_men",
+   "parent_style": "NKE-ELMNT-HOOD",
+   "brand_name": "Nike",
+   "retail_price": 65.0,
    "zone_id": "Z-FLOOR-A",
-   "sellable_on_hand": 65,
+   "sellable_on_hand": 0,
    "active_reserved_sellable": 0,
-   "available_to_promise": 65
+   "available_to_promise": 0
   },
   {
    "sku": "RBN-AVTR-GLD",
    "title": "Ray-Ban Aviator Classic Gold",
    "department": "accessories",
+   "parent_style": "RBN",
+   "brand_name": "Ray-Ban",
+   "retail_price": 171.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1645,15 +1795,33 @@
    "sku": "RBN-WFR-CLB-BLK",
    "title": "Ray-Ban Classic Wayfarer Club Black",
    "department": "accessories",
+   "parent_style": "RBN-WFR",
+   "brand_name": "Ray-Ban",
+   "retail_price": 163.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
    "available_to_promise": 65
   },
   {
+   "sku": "SMG-GBUDS3-PRO-GRY",
+   "title": "Samsung Galaxy Buds3 Pro Graphite",
+   "department": "electronics",
+   "parent_style": "SMG-GBUDS3",
+   "brand_name": "Samsung",
+   "retail_price": 229.99,
+   "zone_id": "Z-FLOOR-B",
+   "sellable_on_hand": 30,
+   "active_reserved_sellable": 0,
+   "available_to_promise": 30
+  },
+  {
    "sku": "SMG-GBUDS3-PRO-SLV",
    "title": "Samsung Galaxy Buds3 Pro Silver",
    "department": "electronics",
+   "parent_style": "SMG-GBUDS3",
+   "brand_name": "Samsung",
+   "retail_price": 229.99,
    "zone_id": "Z-FLOOR-B",
    "sellable_on_hand": 36,
    "active_reserved_sellable": 1,
@@ -1663,6 +1831,9 @@
    "sku": "SMPL-SNSR-SOAP-9-ST",
    "title": "simplehuman Sensor Pump 9 oz Steel",
    "department": "home",
+   "parent_style": "SMPL-SNSR-SOAP",
+   "brand_name": "simplehuman",
+   "retail_price": 55.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1672,6 +1843,9 @@
    "sku": "TNF-NUTPS-JKT-M-BLK",
    "title": "The North Face 1996 Nuptse Jacket M",
    "department": "apparel_men",
+   "parent_style": "TNF-NUTPS-JKT",
+   "brand_name": "The North Face",
+   "retail_price": 330.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1681,6 +1855,9 @@
    "sku": "TNF-NUTPS-JKT-S-RSE",
    "title": "The North Face Nuptse Jacket S Rose",
    "department": "apparel_women",
+   "parent_style": "TNF-NUTPS-JKT",
+   "brand_name": "The North Face",
+   "retail_price": 330.0,
    "zone_id": "Z-FLOOR-A",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1690,6 +1867,9 @@
    "sku": "YET-RAMB-26-BLK",
    "title": "YETI Rambler 26 oz Bottle Black",
    "department": "home",
+   "parent_style": "YET-RAMB",
+   "brand_name": "YETI",
+   "retail_price": 40.0,
    "zone_id": "Z-FLOOR-C",
    "sellable_on_hand": 65,
    "active_reserved_sellable": 0,
@@ -1698,9 +1878,116 @@
  ],
  "sop_documents": [
   {
+   "version_id": "SOP-CMP-001@v1.0",
+   "sop_id": "SOP-CMP-001",
+   "title": "Morning Store Safety Checklist",
+   "process_area": "safety",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-CMP-002@v1.0",
+   "sop_id": "SOP-CMP-002",
+   "title": "Meal, Break, and Overtime Compliance",
+   "process_area": "safety",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-CS-001@v1.0",
+   "sop_id": "SOP-CS-001",
+   "title": "Black Friday Queue and Crowd Management",
+   "process_area": "customer_service",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-FLR-001@v1.0",
+   "sop_id": "SOP-FLR-001",
+   "title": "Restocking Floor Displays",
+   "process_area": "visual_merchandising",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-HAN-001@v1.0",
+   "sop_id": "SOP-HAN-001",
+   "title": "Shift Handover",
+   "process_area": "opening_closing",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-LEAD-001@v1.0",
+   "sop_id": "SOP-LEAD-001",
+   "title": "Receiving a Changed Store Plan",
+   "process_area": "opening_closing",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-LEAD-002@v1.0",
+   "sop_id": "SOP-LEAD-002",
+   "title": "Reporting a Task Blocker",
+   "process_area": "opening_closing",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-LEAD-003@v1.0",
+   "sop_id": "SOP-LEAD-003",
+   "title": "Call-Out Coverage and Zone Coverage",
+   "process_area": "opening_closing",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
    "version_id": "SOP-LP-001@v1.5",
    "sop_id": "SOP-LP-001",
    "title": "Electronic Article Surveillance (EAS) Alarm Response",
+   "process_area": "loss_prevention",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate",
+    "specialist"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-LP-002@v1.0",
+   "sop_id": "SOP-LP-002",
+   "title": "High-Value Electronics Handling",
    "process_area": "loss_prevention",
    "document_status": "approved",
    "applicable_roles": [
@@ -1747,6 +2034,42 @@
    "effective_date": "2026-01-01"
   },
   {
+   "version_id": "SOP-PU-004@v1.0",
+   "sop_id": "SOP-PU-004",
+   "title": "Pickup When the Item Is Not at the Staging Shelf",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-PU-005@v1.0",
+   "sop_id": "SOP-PU-005",
+   "title": "Customer Waiting for a Late BOPIS Pickup",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-PU-006@v1.0",
+   "sop_id": "SOP-PU-006",
+   "title": "Price Match at Pickup",
+   "process_area": "pickup_fulfillment",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
    "version_id": "SOP-RCV-001@v2.0",
    "sop_id": "SOP-RCV-001",
    "title": "Standard Dock Receiving Procedure",
@@ -1757,9 +2080,417 @@
     "associate"
    ],
    "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-RCV-002@v1.0",
+   "sop_id": "SOP-RCV-002",
+   "title": "Unloading a Late or Priority Inbound Truck",
+   "process_area": "receiving",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-RCV-003@v1.0",
+   "sop_id": "SOP-RCV-003",
+   "title": "Receiving Discrepancies",
+   "process_area": "receiving",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-RCV-004@v1.0",
+   "sop_id": "SOP-RCV-004",
+   "title": "Dock Safety and Powered Equipment",
+   "process_area": "receiving",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
+  },
+  {
+   "version_id": "SOP-RET-001@v1.0",
+   "sop_id": "SOP-RET-001",
+   "title": "Returns and Refunds at the Store",
+   "process_area": "returns",
+   "document_status": "approved",
+   "applicable_roles": [
+    "shift_lead",
+    "associate"
+   ],
+   "effective_date": "2026-01-01"
   }
  ],
  "sop_sections": [
+  {
+   "section_id": "SOP-CMP-001@v1.0#S01",
+   "sop_id": "SOP-CMP-001",
+   "version_id": "SOP-CMP-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Start Before Store Open",
+   "body_text": "Begin the safety checklist after unlock and before customers enter. The compliance task in Planner shows the due time.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-CMP-001@v1.0#S02",
+   "sop_id": "SOP-CMP-001",
+   "version_id": "SOP-CMP-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Complete by 10:00 AM",
+   "body_text": "The morning safety checklist must be completed by 10:00 AM store local time. If it will be late, notify the store manager immediately.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-CMP-001@v1.0#S03",
+   "sop_id": "SOP-CMP-001",
+   "version_id": "SOP-CMP-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Walk the Checklist",
+   "body_text": "Inspect exits, fire equipment, spill stations, and lighting. Log each item in the compliance task and attach photos where required.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-CMP-001@v1.0#S04",
+   "sop_id": "SOP-CMP-001",
+   "version_id": "SOP-CMP-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Escalate Failures",
+   "body_text": "Any failed safety item is a stop-work issue until corrected or the store manager approves a documented mitigation.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-CMP-001@v1.0#S05",
+   "sop_id": "SOP-CMP-001",
+   "version_id": "SOP-CMP-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Sign-Off",
+   "body_text": "Shift lead reviews completion in Planner and archives the record for audit.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-CMP-002@v1.0#S01",
+   "sop_id": "SOP-CMP-002",
+   "version_id": "SOP-CMP-002@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Scheduled Breaks",
+   "body_text": "Take breaks at the times shown on the roster. Do not skip a meal period to finish a deferrable task unless the shift lead approves.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-CMP-002@v1.0#S02",
+   "sop_id": "SOP-CMP-002",
+   "version_id": "SOP-CMP-002@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Break Stagger",
+   "body_text": "Stagger associate breaks so at least 10 minutes separate the start of one break from the next on the same zone.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-CMP-002@v1.0#S03",
+   "sop_id": "SOP-CMP-002",
+   "version_id": "SOP-CMP-002@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Overtime Warning",
+   "body_text": "When an associate has less than 120 minutes of scheduled time left in the workweek, get manager pre-approval before assigning extra tasks.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-CMP-002@v1.0#S04",
+   "sop_id": "SOP-CMP-002",
+   "version_id": "SOP-CMP-002@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Shift Lead Monitoring",
+   "body_text": "Review roster hours before approving plans that add work near closing. Plans must not silently force overtime.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-CMP-002@v1.0#S05",
+   "sop_id": "SOP-CMP-002",
+   "version_id": "SOP-CMP-002@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Document Exceptions",
+   "body_text": "Log any approved overtime or skipped break in the audit notes with manager name and reason.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-CS-001@v1.0#S01",
+   "sop_id": "SOP-CS-001",
+   "version_id": "SOP-CS-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Queue Lines",
+   "body_text": "Set stanchions before peak traffic. Keep one express lane for pickups and one for service issues when staffing allows.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-CS-001@v1.0#S02",
+   "sop_id": "SOP-CS-001",
+   "version_id": "SOP-CS-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Wait-Time Communication",
+   "body_text": "Post signage with expected wait range. Associates update customers every 10 minutes when lines exceed 15 minutes.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-CS-001@v1.0#S03",
+   "sop_id": "SOP-CS-001",
+   "version_id": "SOP-CS-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Pickup vs Service",
+   "body_text": "Direct BOPIS customers with ready orders to the pickup desk. Do not mix returns into the pickup line.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-CS-001@v1.0#S04",
+   "sop_id": "SOP-CS-001",
+   "version_id": "SOP-CS-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Safety and Capacity",
+   "body_text": "Shift lead calls a pause on new entries if the sales floor exceeds safe occupancy. Keep exits clear.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-CS-001@v1.0#S05",
+   "sop_id": "SOP-CS-001",
+   "version_id": "SOP-CS-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "End of Rush",
+   "body_text": "When lines drop, reset staging and notify receiving if backlog remains in the pickup queue.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-FLR-001@v1.0#S01",
+   "sop_id": "SOP-FLR-001",
+   "version_id": "SOP-FLR-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "When to Run a Restock",
+   "body_text": "Restock open merchandising gaps before customer peak when stock is available. Each restock task shows its planned window and due time in Planner.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-FLR-001@v1.0#S02",
+   "sop_id": "SOP-FLR-001",
+   "version_id": "SOP-FLR-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Deferring a Restock Task",
+   "body_text": "A restock may be deferred only when the shift lead approves a published plan that moves the task to a later window while still finishing before the original due time. Do not self-defer.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-FLR-001@v1.0#S03",
+   "sop_id": "SOP-FLR-001",
+   "version_id": "SOP-FLR-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Resume After a Plan Change",
+   "body_text": "When you receive a plan-change alert, open My tasks, read the new start time, and begin at that window. Acknowledge the task before you start.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-FLR-001@v1.0#S04",
+   "sop_id": "SOP-FLR-001",
+   "version_id": "SOP-FLR-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Minimum Floor Coverage",
+   "body_text": "At least two associates must remain on the sales floor for customer service. If restock would break floor coverage, report a blocker to the shift lead.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-FLR-001@v1.0#S05",
+   "sop_id": "SOP-FLR-001",
+   "version_id": "SOP-FLR-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Out of Stock on the Display",
+   "body_text": "If the backroom has zero on hand, report item_not_found on the task and keep the display signed if required by visual standards.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-HAN-001@v1.0#S01",
+   "sop_id": "SOP-HAN-001",
+   "version_id": "SOP-HAN-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Handover Timing",
+   "body_text": "Begin handover 15 minutes before the outgoing shift ends. Review open situations, pending proposals, and blockers together.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-HAN-001@v1.0#S02",
+   "sop_id": "SOP-HAN-001",
+   "version_id": "SOP-HAN-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Published Plan State",
+   "body_text": "Confirm the current plan revision, any deferred tasks, and pickup promise times at risk on the dashboard.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-HAN-001@v1.0#S03",
+   "sop_id": "SOP-HAN-001",
+   "version_id": "SOP-HAN-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Open Issues Log",
+   "body_text": "Transfer notes on late trucks, call-outs, equipment down, and customer escalations. Attach evidence links when available.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-HAN-001@v1.0#S04",
+   "sop_id": "SOP-HAN-001",
+   "version_id": "SOP-HAN-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Roster and Certification",
+   "body_text": "Incoming lead verifies who is on the floor, who called out, and forklift certifications for receiving.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-HAN-001@v1.0#S05",
+   "sop_id": "SOP-HAN-001",
+   "version_id": "SOP-HAN-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Sign-Off",
+   "body_text": "Outgoing lead marks handover complete in the handover task bucket and stays available for 10 minutes for questions.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-LEAD-001@v1.0#S01",
+   "sop_id": "SOP-LEAD-001",
+   "version_id": "SOP-LEAD-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Plan Change Alert",
+   "body_text": "When you receive a plan-change notification, stop the task you are on safely and open My tasks. Read the full task list before starting new work.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-LEAD-001@v1.0#S02",
+   "sop_id": "SOP-LEAD-001",
+   "version_id": "SOP-LEAD-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Acknowledge Each New Assignment",
+   "body_text": "For every new or moved task, tap acknowledge if shown, note the new start window and due time, and confirm you have the skills and equipment required.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-LEAD-001@v1.0#S03",
+   "sop_id": "SOP-LEAD-001",
+   "version_id": "SOP-LEAD-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "If You Cannot Comply",
+   "body_text": "If the new plan conflicts with safety, certification, or you cannot finish by the due time, report a blocker with a clear reason. Do not skip the task silently.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-LEAD-001@v1.0#S04",
+   "sop_id": "SOP-LEAD-001",
+   "version_id": "SOP-LEAD-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Lead Support",
+   "body_text": "The shift lead monitors blockers. Unacknowledged blockers escalate automatically after 15 minutes. Respond to lead messages in Planner alerts.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-LEAD-001@v1.0#S05",
+   "sop_id": "SOP-LEAD-001",
+   "version_id": "SOP-LEAD-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Return to Standard Work",
+   "body_text": "When the situation is resolved, follow the latest published plan revision shown in your task list.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-LEAD-002@v1.0#S01",
+   "sop_id": "SOP-LEAD-002",
+   "version_id": "SOP-LEAD-002@v1.0",
+   "section_anchor": "S01",
+   "section_title": "When to Report",
+   "body_text": "Report a blocker when you cannot complete the task by its due time for item, location, equipment, or safety reasons. The deadline on the task does not change.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-LEAD-002@v1.0#S02",
+   "sop_id": "SOP-LEAD-002",
+   "version_id": "SOP-LEAD-002@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Choose the Reason Code",
+   "body_text": "Use item_not_found, item_damaged, wrong_location, equipment, safety, or other. Add a short note with SKU, zone, and what you tried.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-LEAD-002@v1.0#S03",
+   "sop_id": "SOP-LEAD-002",
+   "version_id": "SOP-LEAD-002@v1.0",
+   "section_anchor": "S03",
+   "section_title": "What Happens Next",
+   "body_text": "The shift lead sees the blocker in the Blockers queue. They may acknowledge, send the situation to replanning, or contact you for facts.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-LEAD-002@v1.0#S04",
+   "sop_id": "SOP-LEAD-002",
+   "version_id": "SOP-LEAD-002@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Response Time",
+   "body_text": "Shift leads should acknowledge within 15 minutes during open hours. If you receive no response, ping the lead on the floor and stay available.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-LEAD-002@v1.0#S05",
+   "sop_id": "SOP-LEAD-002",
+   "version_id": "SOP-LEAD-002@v1.0",
+   "section_anchor": "S05",
+   "section_title": "After Replanning",
+   "body_text": "When a new plan publishes, read your updated tasks. Do not continue the blocked approach unless the lead confirms.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-LEAD-003@v1.0#S01",
+   "sop_id": "SOP-LEAD-003",
+   "version_id": "SOP-LEAD-003@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Call-Out Recorded in Roster",
+   "body_text": "When an associate calls out, mark the roster feed and note the zones affected. Coverage gaps appear in Store Operations within one roster refresh cycle.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-LEAD-003@v1.0#S02",
+   "sop_id": "SOP-LEAD-003",
+   "version_id": "SOP-LEAD-003@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Minimum Floor Coverage",
+   "body_text": "Maintain at least two associates on the sales floor during open hours. Reassign zones before you pull the last floor associate to receiving or pickups.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-LEAD-003@v1.0#S03",
+   "sop_id": "SOP-LEAD-003",
+   "version_id": "SOP-LEAD-003@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Fitting Room and Service Zones",
+   "body_text": "Assign a named owner to fitting rooms and the service desk when volume is high. Breaks must be staggered with at least 10 minutes between adjacent associate breaks.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-LEAD-003@v1.0#S04",
+   "sop_id": "SOP-LEAD-003",
+   "version_id": "SOP-LEAD-003@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Request a Plan",
+   "body_text": "Use Store Operations to propose moves when call-outs threaten deadlines. Approve only feasible plans that respect hard rules.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-LEAD-003@v1.0#S05",
+   "sop_id": "SOP-LEAD-003",
+   "version_id": "SOP-LEAD-003@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Communicate to the Team",
+   "body_text": "Publish the plan and confirm each affected associate received a task update alert.",
+   "order_index": 5
+  },
   {
    "section_id": "SOP-LP-001@v1.5#S01",
    "sop_id": "SOP-LP-001",
@@ -1786,6 +2517,51 @@
    "section_title": "De-escalation & Incident Log",
    "body_text": "Never physically touch or detain customer. If customer refuses and departs, note description and record LP incident in log.",
    "order_index": 3
+  },
+  {
+   "section_id": "SOP-LP-002@v1.0#S01",
+   "sop_id": "SOP-LP-002",
+   "version_id": "SOP-LP-002@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Locked Case Items",
+   "body_text": "Retrieve tablets, laptops, and other locked-case SKUs with a second associate present when volume is high. Scan at the case and again at POS or pickup staging.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-LP-002@v1.0#S02",
+   "sop_id": "SOP-LP-002",
+   "version_id": "SOP-LP-002@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Pickup Staging",
+   "body_text": "Stage electronics in the secure pickup cabinet. Do not leave high-value units on an open counter unattended.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-LP-002@v1.0#S03",
+   "sop_id": "SOP-LP-002",
+   "version_id": "SOP-LP-002@v1.0",
+   "section_anchor": "S03",
+   "section_title": "ID Check",
+   "body_text": "Verify customer ID for pickup when the order total exceeds store policy limits. Follow POS prompts for signature.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-LP-002@v1.0#S04",
+   "sop_id": "SOP-LP-002",
+   "version_id": "SOP-LP-002@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Variance Over Five Units",
+   "body_text": "Report inventory variances of five or more units on a single SKU to loss prevention and the shift lead the same shift.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-LP-002@v1.0#S05",
+   "sop_id": "SOP-LP-002",
+   "version_id": "SOP-LP-002@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Alarm and Tag Issues",
+   "body_text": "If EAS tags fail, follow the EAS alarm response SOP before the customer leaves the area.",
+   "order_index": 5
   },
   {
    "section_id": "SOP-PU-001@v1.2#S01",
@@ -1887,6 +2663,141 @@
    "order_index": 3
   },
   {
+   "section_id": "SOP-PU-004@v1.0#S01",
+   "sop_id": "SOP-PU-004",
+   "version_id": "SOP-PU-004@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Confirm Order and SKU",
+   "body_text": "Verify the order number, scan the pick ticket, and confirm the SKU and quantity at the pickup counter staging shelf.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-004@v1.0#S02",
+   "sop_id": "SOP-PU-004",
+   "version_id": "SOP-PU-004@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Search the Pickup Zone First",
+   "body_text": "Check the labeled staging shelf, adjacent totes, and the last hour of completed picks for the same order line. Search should take no more than 3 minutes.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-004@v1.0#S03",
+   "sop_id": "SOP-PU-004",
+   "version_id": "SOP-PU-004@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Wrong Location or Missing Unit",
+   "body_text": "If the item is not at the staging shelf, search the pick path noted on the task. If still missing, do not promise the customer a time you cannot meet.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-004@v1.0#S04",
+   "sop_id": "SOP-PU-004",
+   "version_id": "SOP-PU-004@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Report Blocker item_not_found",
+   "body_text": "In Planner, open the pickup task, choose Report a blocker, reason item_not_found, and note SKU, zone, and what you already checked. The original pickup deadline does not move.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-PU-004@v1.0#S05",
+   "sop_id": "SOP-PU-004",
+   "version_id": "SOP-PU-004@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Customer at the Counter",
+   "body_text": "Tell the customer you are locating the item and the shift lead is reviewing. Do not refund or substitute without lead approval.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-PU-005@v1.0#S01",
+   "sop_id": "SOP-PU-005",
+   "version_id": "SOP-PU-005@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Acknowledge the Promise Time",
+   "body_text": "Check the order promise time in the order system. If the pick is not staged, tell the customer the current status without guessing a new time.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-005@v1.0#S02",
+   "sop_id": "SOP-PU-005",
+   "version_id": "SOP-PU-005@v1.0",
+   "section_anchor": "S02",
+   "section_title": "What to Say",
+   "body_text": "Say: \"I see your order is due at [time]. I am checking with the team on the floor now and will update you in a few minutes.\" Stay with the customer or offer a waiting spot.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-005@v1.0#S03",
+   "sop_id": "SOP-PU-005",
+   "version_id": "SOP-PU-005@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Escalate Before the Deadline",
+   "body_text": "If the pick will miss the promise window, notify the shift lead immediately so the published plan can be adjusted. Associates do not change priorities on their own.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-005@v1.0#S04",
+   "sop_id": "SOP-PU-005",
+   "version_id": "SOP-PU-005@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Handoff to the Lead",
+   "body_text": "The shift lead may reprioritize picks, offer a substitute variant, or approve a refund per store policy. Document the outcome in the order system.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-PU-005@v1.0#S05",
+   "sop_id": "SOP-PU-005",
+   "version_id": "SOP-PU-005@v1.0",
+   "section_anchor": "S05",
+   "section_title": "After the Pick Is Ready",
+   "body_text": "Scan the item out, verify ID if high value, and mark the order picked up. Thank the customer and note any service recovery approved by the lead.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-PU-006@v1.0#S01",
+   "sop_id": "SOP-PU-006",
+   "version_id": "SOP-PU-006@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Customer Request at Pickup",
+   "body_text": "If a customer asks for a price match when collecting BOPIS, pause the handout and verify the competitor offer per store price-match policy.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-PU-006@v1.0#S02",
+   "sop_id": "SOP-PU-006",
+   "version_id": "SOP-PU-006@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Eligible Offers",
+   "body_text": "The competitor ad must be current, local, and for an identical SKU in stock. Screenshots and printed ads are acceptable when dated.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-PU-006@v1.0#S03",
+   "sop_id": "SOP-PU-006",
+   "version_id": "SOP-PU-006@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Approval Limit",
+   "body_text": "Associates may apply matches up to the point-of-sale prompt limit. Amounts above the limit need shift lead approval on the floor.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-PU-006@v1.0#S04",
+   "sop_id": "SOP-PU-006",
+   "version_id": "SOP-PU-006@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Adjust and Document",
+   "body_text": "Apply the adjustment in POS, link the order, and note the competitor name. Do not adjust inventory counts manually.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-PU-006@v1.0#S05",
+   "sop_id": "SOP-PU-006",
+   "version_id": "SOP-PU-006@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Declined Requests",
+   "body_text": "If the offer is not eligible, explain using the policy wording and offer to cancel the pickup order per customer choice.",
+   "order_index": 5
+  },
+  {
    "section_id": "SOP-RCV-001@v2.0#S01",
    "sop_id": "SOP-RCV-001",
    "version_id": "SOP-RCV-001@v2.0",
@@ -1929,6 +2840,186 @@
    "section_anchor": "S05",
    "section_title": "Staging & Putaway Completion",
    "body_text": "Transport accepted cartons to designated stockroom or sales floor putaway zones. Confirm putaway transaction in WMS to release inventory.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-RCV-002@v1.0#S01",
+   "sop_id": "SOP-RCV-002",
+   "version_id": "SOP-RCV-002@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Late Truck Check-In",
+   "body_text": "When WMS shows a truck past its expected receipt time, log actual check-in time, confirm dock door, and notify the shift lead. Do not pull unloaders off the dock during active unload.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-RCV-002@v1.0#S02",
+   "sop_id": "SOP-RCV-002",
+   "version_id": "SOP-RCV-002@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Protect the Unloading Crew",
+   "body_text": "Keep at least two qualified material handlers on the dock zone for 30 minutes after check-in while powered equipment is in use. This is a hard store rule and cannot be waived for pickups or floor tasks.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-RCV-002@v1.0#S03",
+   "sop_id": "SOP-RCV-002",
+   "version_id": "SOP-RCV-002@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Prioritize ASN and Safety",
+   "body_text": "Match the ASN line items, inspect seals, and clear the trailer in zone order. If the truck is also feeding a sales event, the shift lead may defer non-critical floor work but not dock protection.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RCV-002@v1.0#S04",
+   "sop_id": "SOP-RCV-002",
+   "version_id": "SOP-RCV-002@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Escalate to Replenishment",
+   "body_text": "When late receipt threatens customer pickups, the shift lead uses Store Operations to propose a plan. Associates follow the published plan only after lead approval.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-RCV-002@v1.0#S05",
+   "sop_id": "SOP-RCV-002",
+   "version_id": "SOP-RCV-002@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Complete Putaway Handoff",
+   "body_text": "When unload finishes, scan putaway to WMS and release inventory. Report shortages or damage using the receiving discrepancy procedure.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-RCV-003@v1.0#S01",
+   "sop_id": "SOP-RCV-003",
+   "version_id": "SOP-RCV-003@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Identify the Variance",
+   "body_text": "Compare ASN lines to physical cartons during RF scan. Note shortage, overage, damage, or wrong SKU immediately.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-RCV-003@v1.0#S02",
+   "sop_id": "SOP-RCV-003",
+   "version_id": "SOP-RCV-003@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Quarantine",
+   "body_text": "Move affected cartons to the discrepancy hold lane. Do not put suspect inventory into sellable locations.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-RCV-003@v1.0#S03",
+   "sop_id": "SOP-RCV-003",
+   "version_id": "SOP-RCV-003@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Document in WMS",
+   "body_text": "Create a discrepancy record with photos, carton ID, and receiver name. Tie the record to the shipment number.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RCV-003@v1.0#S04",
+   "sop_id": "SOP-RCV-003",
+   "version_id": "SOP-RCV-003@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Notify Vendor or DC",
+   "body_text": "Shift lead opens a ticket when variance exceeds store threshold or involves high-value electronics.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-RCV-003@v1.0#S05",
+   "sop_id": "SOP-RCV-003",
+   "version_id": "SOP-RCV-003@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Release After Approval",
+   "body_text": "Putaway only approved quantities. Remaining units stay in hold until the vendor confirms.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-RCV-004@v1.0#S01",
+   "sop_id": "SOP-RCV-004",
+   "version_id": "SOP-RCV-004@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Certification Required",
+   "body_text": "Only associates with a valid certification may operate pallet jacks and forklifts in the dock zone. Certification status is shown on the roster.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-RCV-004@v1.0#S02",
+   "sop_id": "SOP-RCV-004",
+   "version_id": "SOP-RCV-004@v1.0",
+   "section_anchor": "S02",
+   "section_title": "PPE and Barriers",
+   "body_text": "Wear closed-toe shoes and high-visibility vest in the dock. Keep safety barriers and cone zones in place while a trailer is open.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-RCV-004@v1.0#S03",
+   "sop_id": "SOP-RCV-004",
+   "version_id": "SOP-RCV-004@v1.0",
+   "section_anchor": "S03",
+   "section_title": "Equipment Check",
+   "body_text": "Inspect pallet jack forks and horn before use. Tag out damaged equipment and report equipment blockers in Planner.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RCV-004@v1.0#S04",
+   "sop_id": "SOP-RCV-004",
+   "version_id": "SOP-RCV-004@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Pedestrian Separation",
+   "body_text": "Pedestrians stay outside the powered-equipment lane while unload is active. The two-person unload crew includes a spotter when required by signage.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-RCV-004@v1.0#S05",
+   "sop_id": "SOP-RCV-004",
+   "version_id": "SOP-RCV-004@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Incident Response",
+   "body_text": "Stop work for any injury or near miss. Report safety blockers immediately and notify the store manager.",
+   "order_index": 5
+  },
+  {
+   "section_id": "SOP-RET-001@v1.0#S01",
+   "sop_id": "SOP-RET-001",
+   "version_id": "SOP-RET-001@v1.0",
+   "section_anchor": "S01",
+   "section_title": "Customer Request",
+   "body_text": "Listen for the item, purchase date, and reason. Check order history in the POS when a receipt is not available.",
+   "order_index": 1
+  },
+  {
+   "section_id": "SOP-RET-001@v1.0#S02",
+   "sop_id": "SOP-RET-001",
+   "version_id": "SOP-RET-001@v1.0",
+   "section_anchor": "S02",
+   "section_title": "Receipt Present",
+   "body_text": "With a valid receipt within the return window, process a refund to the original payment method per POS prompts.",
+   "order_index": 2
+  },
+  {
+   "section_id": "SOP-RET-001@v1.0#S03",
+   "sop_id": "SOP-RET-001",
+   "version_id": "SOP-RET-001@v1.0",
+   "section_anchor": "S03",
+   "section_title": "No Receipt",
+   "body_text": "Without a receipt, offer store credit at the current selling price for identical SKU when ID policy allows. Shift lead approval is required above store limits.",
+   "order_index": 3
+  },
+  {
+   "section_id": "SOP-RET-001@v1.0#S04",
+   "sop_id": "SOP-RET-001",
+   "version_id": "SOP-RET-001@v1.0",
+   "section_anchor": "S04",
+   "section_title": "Restock or Defective",
+   "body_text": "Return sellable units to stock with a scan. Damaged or defective items go to the returns hold area and are not restocked to the floor.",
+   "order_index": 4
+  },
+  {
+   "section_id": "SOP-RET-001@v1.0#S05",
+   "sop_id": "SOP-RET-001",
+   "version_id": "SOP-RET-001@v1.0",
+   "section_anchor": "S05",
+   "section_title": "Escalation",
+   "body_text": "Disputes, high-value electronics, or fraud signals go to the shift lead or manager before cash is returned.",
    "order_index": 5
   }
  ],
@@ -2052,20 +3143,14 @@
   }
  ],
  "clock": {
-  "logical_now": "2026-11-27T14:00:00Z",
-  "mode": "paused",
+  "logical_now": "2026-11-27T19:07:09Z",
+  "mode": "running",
   "snapshot_version": 1
  },
  "users": [
   {
    "user_id": "USR-EMP-04-001",
    "employee_id": "EMP-04-001",
-   "app_role": "lead",
-   "is_demo_admin": true
-  },
-  {
-   "user_id": "USR-EMP-04-002",
-   "employee_id": "EMP-04-002",
    "app_role": "lead",
    "is_demo_admin": true
   },
