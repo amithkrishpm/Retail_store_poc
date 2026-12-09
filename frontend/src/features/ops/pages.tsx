@@ -1,5 +1,6 @@
-import { CheckCircle2, CircleAlert, Lightbulb, Lock, ShieldCheck, Users } from "lucide-react";
-import { useState } from "react";
+﻿import { ArrowRight, CheckCircle2, CircleAlert, Lightbulb, Lock, ShieldCheck, Truck, Users } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { DataTable } from "@/components/domain/data-table";
 import { PageHeader } from "@/components/domain/states";
 import { Button } from "@/components/ui/button";
@@ -9,9 +10,11 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/misc";
 import { Sheet } from "@/components/ui/sheet";
 import { useAssistant } from "@/features/assistant/store";
 import { useAudit, useInventory, usePickups, useRuleExecutions, useRules, useShipments, useStaff, useTasks } from "@/lib/api/queries";
-import type { PickupView, StaffView, TaskView } from "@/lib/api/types";
+import type { PickupView, ShipmentView, StaffView, TaskView } from "@/lib/api/types";
 import { useLogicalNow } from "@/lib/clock";
-import { fmtDateTime, fmtMoney, fmtTime } from "@/lib/format";
+import { situationDiagnosisPath } from "@/lib/links";
+import { fmtDateTime, fmtDuration, fmtMoney, fmtTime } from "@/lib/format";
+import { useSituations } from "@/lib/api/queries";
 import { cn } from "@/lib/utils";
 
 const TASK_STATUS: Record<TaskView["status"], { label: string; tone: "risk" | "warn" | "ok" | "info" | "neutral" }> = {
@@ -26,7 +29,14 @@ const TASK_STATUS: Record<TaskView["status"], { label: string; tone: "risk" | "w
 // ---------------------------------------------------------------- Tasks
 export function TasksPage() {
   const q = useTasks();
+  const [params] = useSearchParams();
   const [sel, setSel] = useState<TaskView | null>(null);
+  const openId = params.get("open");
+  useEffect(() => {
+    if (!openId || !q.data) return;
+    const t = q.data.find((x) => x.task_id === openId);
+    if (t) setSel(t);
+  }, [openId, q.data]);
   const openDock = useAssistant((s) => s.openDock);
   return (
     <div className="space-y-5">
@@ -136,6 +146,14 @@ function AvailabilityBar({ s }: { s: StaffView }) {
 
 export function StaffPage() {
   const q = useStaff();
+  const [params] = useSearchParams();
+  const [sel, setSel] = useState<StaffView | null>(null);
+  const openId = params.get("open");
+  useEffect(() => {
+    if (!openId || !q.data) return;
+    const row = q.data.find((x) => x.employee_id === openId);
+    if (row) setSel(row);
+  }, [openId, q.data]);
   const { nowMs } = useLogicalNow();
   return (
     <div className="space-y-5">
@@ -149,6 +167,7 @@ export function StaffPage() {
         rowKey={(s) => s.employee_id}
         search={(s) => `${s.display_name} ${s.role_label} ${s.skills.map((k) => k.name).join(" ")}`}
         empty={{ title: "No one on the roster", hint: "Roster data appears here." }}
+        onRowClick={setSel}
         columns={[
           {
             key: "name",
@@ -205,6 +224,17 @@ export function StaffPage() {
           { key: "task", header: "Current / next task", hideBelow: "md", cell: (s) => s.current_task ?? <span className="text-ink-muted">—</span> },
         ]}
       />
+      <Sheet open={!!sel} onOpenChange={(o) => !o && setSel(null)} title={sel?.display_name ?? ""} description={sel?.role_label}>
+        {sel && (
+          <div className="space-y-3 p-5 text-[14px]">
+            <Fact label="Shift" value={`${fmtTime(sel.shift_start)}–${fmtTime(sel.shift_end)}`} />
+            <Fact label="Current task" value={sel.current_task ?? "—"} />
+            <Button variant="secondary" className="w-full" asChild>
+              <Link to="/lead/tasks">View tasks</Link>
+            </Button>
+          </div>
+        )}
+      </Sheet>
     </div>
   );
 }
@@ -212,10 +242,64 @@ export function StaffPage() {
 // ---------------------------------------------------------------- Inbound
 export function InboundPage() {
   const q = useShipments();
+  const sits = useSituations();
+  const [params] = useSearchParams();
+  const [sel, setSel] = useState<ShipmentView | null>(null);
+  const openDock = useAssistant((s) => s.openDock);
+  const openId = params.get("open");
+  const linkedSit = sits.data?.find((s) => s.impact_rank >= 0);
+  const { nowMs } = useLogicalNow();
+  const lateMin = (s: ShipmentView): number => {
+    if (!s.expected_at) return 0;
+    const exp = new Date(s.expected_at).getTime();
+    const ref = s.arrived_at ? new Date(s.arrived_at).getTime() : nowMs;
+    return ref === null ? 0 : Math.max(0, Math.round((ref - exp) / 60000));
+  };
+  const lateRows = (q.data ?? []).filter((s) => lateMin(s) > 0 && s.processing_status !== "complete").sort((a, b) => lateMin(b) - lateMin(a));
+  const worst = lateRows[0];
+  useEffect(() => {
+    if (!openId || !q.data) return;
+    const row = q.data.find((x) => x.shipment_id === openId);
+    if (row) setSel(row);
+  }, [openId, q.data]);
   return (
     <div className="space-y-5">
       <PageHeader crumbs={["Store", "Inbound"]} title="Inbound" subtitle="Expected and arrived shipments from the receiving system." />
+      {worst && (
+        <div className="relative overflow-hidden rounded-card bg-gradient-red-maroon p-5 text-white shadow-raised" role="status">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <div className="flex min-w-0 items-center gap-4">
+              <span className="relative grid size-12 shrink-0 place-items-center rounded-full bg-white/15">
+                {!worst.arrived_at && <span className="absolute inset-0 animate-ping rounded-full bg-white/20 motion-reduce:hidden" aria-hidden />}
+                <Truck className="relative size-6" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <p className="text-[13px] font-semibold uppercase tracking-wide text-white/80">{worst.arrived_at ? "Late truck" : "Truck overdue, not arrived yet"}</p>
+                <p className="text-[24px] font-semibold leading-8">
+                  {worst.carrier} is {fmtDuration(lateMin(worst))} late
+                </p>
+                <p className="text-[14px] text-white/85">
+                  {worst.shipment_id} · expected {fmtTime(worst.expected_at)}
+                  {worst.arrived_at ? ` · arrived ${fmtTime(worst.arrived_at)}` : ""}
+                </p>
+              </div>
+            </div>
+            {linkedSit ? (
+              <Button variant="inverse" size="lg" asChild>
+                <Link to={situationDiagnosisPath(linkedSit.situation_id)}>
+                  See what is wrong <ArrowRight />
+                </Link>
+              </Button>
+            ) : (
+              <Button variant="inverse" size="lg" onClick={() => openDock({ question: `Which shipment is late and what could it affect?` })}>
+                <Lightbulb className="text-orange" /> Ask LumiX what this means
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
       <DataTable
+        rowClassName={(s) => (lateMin(s) > 0 && s.processing_status !== "complete" ? "bg-red-tint/70" : undefined)}
         label="Shipments"
         rows={q.data}
         loading={q.isLoading}
@@ -224,6 +308,7 @@ export function InboundPage() {
         rowKey={(s) => s.shipment_id}
         search={(s) => `${s.shipment_id} ${s.carrier} ${s.status}`}
         empty={{ title: "No shipments", hint: "Shipments from the receiving system appear here." }}
+        onRowClick={setSel}
         columns={[
           { key: "id", header: "Shipment", sort: (s) => s.shipment_id, cell: (s) => <span className="font-semibold tabular">{s.shipment_id}</span> },
           { key: "carrier", header: "Carrier", hideBelow: "md", cell: (s) => s.carrier },
@@ -236,16 +321,33 @@ export function InboundPage() {
               return (
                 <span className="tabular">
                   {fmtTime(s.arrived_at)}
-                  {late !== null && late > 0 && <span className="ml-2 text-[12px] font-bold text-red">+{late} min</span>}
+                  {late !== null && late > 0 && <span className="ml-2 text-[12px] font-bold text-red">+{fmtDuration(late)}</span>}
                 </span>
               );
             },
           },
           { key: "dock", header: "Dock", cell: (s) => s.dock ?? "—" },
           { key: "vol", header: "Cases / units", hideBelow: "lg", cell: (s) => <span className="tabular">{s.cases} / {s.units}</span> },
-          { key: "status", header: "Status", cell: (s) => <Chip tone={s.arrived_at ? "info" : "neutral"}>{s.processing_status}</Chip> },
+          { key: "status", header: "Status", cell: (s) => <Chip tone={s.processing_status === "complete" ? "ok" : s.processing_status === "pending" ? "warn" : lateMin(s) > 0 ? "risk" : "info"}>{s.processing_status}</Chip> },
         ]}
       />
+      <Sheet open={!!sel} onOpenChange={(o) => !o && setSel(null)} title={sel?.shipment_id ?? "Shipment"} description={sel?.carrier}>
+        {sel && (
+          <div className="space-y-3 p-5">
+            <div className="grid grid-cols-2 gap-3 text-[14px]">
+              <Fact label="Expected" value={fmtTime(sel.expected_at)} />
+              <Fact label="Arrived" value={fmtTime(sel.arrived_at)} />
+              <Fact label="Dock" value={sel.dock ?? "—"} />
+              <Fact label="Status" value={sel.processing_status} />
+            </div>
+            {linkedSit && (
+              <Button className="w-full" asChild>
+                <Link to={situationDiagnosisPath(linkedSit.situation_id)}>View situation</Link>
+              </Button>
+            )}
+          </div>
+        )}
+      </Sheet>
     </div>
   );
 }
@@ -259,7 +361,21 @@ function pickupRiskSort(a: PickupView, b: PickupView) {
 export function InventoryPage() {
   const inv = useInventory();
   const pu = usePickups();
+  const sits = useSituations();
+  const [params] = useSearchParams();
   const [selPickup, setSelPickup] = useState<PickupView | null>(null);
+  const riskOnly = params.get("risk") === "1";
+  const pickupOpen = params.get("pickup");
+  const openSit = sits.data?.find((s) => s.impact_rank >= 0);
+  const pickupRows = useMemo(() => {
+    const rows = pu.data ?? [];
+    return riskOnly ? rows.filter((p) => p.at_risk) : rows;
+  }, [pu.data, riskOnly]);
+  useEffect(() => {
+    if (!pickupOpen || !pu.data) return;
+    const row = pu.data.find((p) => p.order_id === pickupOpen || p.task_id === pickupOpen);
+    if (row) setSelPickup(row);
+  }, [pickupOpen, pu.data]);
   const exposure = (pu.data ?? []).filter((p) => p.at_risk).reduce((a, p) => a + p.exposure, 0);
   return (
     <div className="space-y-5">
@@ -270,6 +386,17 @@ export function InventoryPage() {
           <TabsTrigger value="inventory">Inventory</TabsTrigger>
         </TabsList>
         <TabsContent value="pickups" className="space-y-4 pt-5">
+          {pu.isError && (
+            <Card tone="white" className="border-amber/40 bg-amber-tint px-5 py-4">
+              <p className="font-semibold text-ink">Could not load pickups.</p>
+              <Button variant="secondary" size="sm" className="mt-2" onClick={() => void pu.refetch()}>
+                Retry connection
+              </Button>
+            </Card>
+          )}
+          {riskOnly && (
+            <p className="text-[14px] font-semibold text-maroon">Showing pickups at risk only. <Link to="/lead/inventory" className="underline">Show all</Link></p>
+          )}
           <Card tone="white" className="flex flex-wrap items-center gap-6 px-5 py-4">
             <div>
               <p className="text-[12px] font-bold uppercase tracking-[0.05em] text-ink-muted">Exposure at risk</p>
@@ -279,9 +406,9 @@ export function InventoryPage() {
           </Card>
           <DataTable
             label="Pickups"
-            rows={pu.data}
+            rows={pickupRows}
             loading={pu.isLoading}
-            error={pu.error}
+            error={pu.isError ? null : pu.error}
             onRetry={() => void pu.refetch()}
             rowKey={(p) => p.order_id}
             tieBreakSort={pickupRiskSort}
@@ -365,6 +492,20 @@ export function InventoryPage() {
                 </div>
                 {selPickup.task_description && (
                   <p className="text-[14px] leading-relaxed text-ink-muted">{selPickup.task_description}</p>
+                )}
+                {openSit?.current_proposal_id && (
+                  <Button variant="secondary" className="w-full" asChild>
+                    <Link to={`/lead/proposals/${openSit.current_proposal_id}`} onClick={() => setSelPickup(null)}>
+                      View plan
+                    </Link>
+                  </Button>
+                )}
+                {openSit && (
+                  <Button className="w-full" asChild>
+                    <Link to={situationDiagnosisPath(openSit.situation_id, "why")} onClick={() => setSelPickup(null)}>
+                      View situation
+                    </Link>
+                  </Button>
                 )}
               </div>
             )}

@@ -518,7 +518,7 @@ def situation_analysis(state: RuntimeState, situation_id: str) -> Analysis | Non
         return None
     a = analyse(state, sc)
     frozen = (sit.get("data") or {}).get("frozen_at_risk")
-    if a and frozen:
+    if a and frozen is not None:
         a.at_risk = [p for p in a.pickups if p["task_id"] in frozen]
     return a
 
@@ -623,7 +623,10 @@ def detect(state: RuntimeState, sc: dict[str, Any], emit: Emit) -> None:
             "detected_at": at,
             "updated_at": at,
             "proposal_ids": [],
-            "data": {"scenario_id": sc["scenario_id"]},
+            "data": {
+                "scenario_id": sc["scenario_id"],
+                "frozen_at_risk": [t["task_id"] for t in a.at_risk],
+            },
         }
     )
     add_event(state, sid, "detected", "Situation detected", "Inbound delay", "Detector", at)

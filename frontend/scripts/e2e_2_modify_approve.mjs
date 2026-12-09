@@ -1,4 +1,4 @@
-// Phase 2: the lead modifies the plan (invalid, then valid), approves it, and we check the plan disappears everywhere.
+﻿// Phase 2: the lead modifies the plan (invalid, then valid), approves it, and we check the plan disappears everywhere.
 import { api, BASE, JAMES, launch, log, login, shot, summary, watch } from "./e2e_lib.mjs";
 
 const { browser, ctx } = await launch();
@@ -11,7 +11,7 @@ try {
   await page.waitForTimeout(1500);
   await page.locator("tbody tr").first().click();
   await page.waitForURL(/situations\/.+/);
-  await page.getByRole("button", { name: /Review proposal/ }).first().click();
+  await page.getByRole("button", { name: /Skip to the plan|See recommended plan/ }).first().click();
   await page.waitForURL(/proposals\/.+/);
   await page.waitForTimeout(2000);
 

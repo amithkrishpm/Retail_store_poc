@@ -25,7 +25,7 @@ from backend.app.runtime.engine import (
     task_assignees,
     tick_inbound,
 )
-from backend.app.runtime.format_util import fmt_time
+from backend.app.runtime.format_util import duration_minutes, fmt_time
 from backend.app.runtime.state import RuntimeState
 
 
@@ -94,6 +94,301 @@ def freshness_view(state: RuntimeState) -> dict[str, Any]:
     return {"all_fresh": all(not f["is_stale"] for f in feeds), "feeds": feeds}
 
 
+def _task_tracking_tone(t: dict[str, Any]) -> str:
+    if t.get("status") == "completed":
+        return "ok"
+    if t.get("status") == "blocked":
+        return "risk"
+    if t.get("status") == "in_progress":
+        return "info"
+    if t.get("status") in ("not_started", "deferred"):
+        return "warn"
+    return "neutral"
+
+
+def _tracking_block(state: RuntimeState, sit: dict[str, Any], a: Any, published: bool) -> dict[str, Any] | None:
+    if sit["status"] not in ("approved", "approved_modified", "executing", "monitoring", "resolved"):
+        return None
+    rows: list[dict[str, Any]] = []
+    pickup_tasks: list[dict[str, Any]] = []
+    if sit["type"] == "inbound_delay" and a:
+        pickup_tasks = list(a.pickups)
+    elif sit["type"] == "staff_callout":
+        d = sit.get("data") or {}
+        pickup_tasks = [task(state, tid) for tid in (d.get("frozen_at_risk") or []) if task(state, tid)]
+    else:
+        d = sit.get("data") or {}
+        t0 = task(state, d.get("task_id", "")) if d.get("task_id") else None
+        if t0:
+            pickup_tasks = [t0]
+    for pt in pickup_tasks:
+        t = pt if isinstance(pt, dict) and pt.get("task_id") else task(state, pt["task_id"])
+        if not t:
+            continue
+        owners = task_assignees(state, t)
+        names = ", ".join((employee(state, eid) or {}).get("display_name", eid) for eid in owners) or "Unassigned"
+        ack = any(
+            n.get("read") and n.get("type") == "plan_change" and t["task_id"] in (n.get("payload") or {}).get("task_ids", [])
+            for n in state.notifications
+        )
+        rows.append(
+            {
+                "task_id": t["task_id"],
+                "title": t["title"],
+                "assignee_name": names,
+                "status": t["status"],
+                "tone": _task_tracking_tone(t),
+                "acknowledged": ack or t["status"] in ("in_progress", "completed"),
+            }
+        )
+    if not rows:
+        return None
+    done = sum(1 for r in rows if r["status"] == "completed")
+    return {
+        "progress_done": done,
+        "progress_total": len(rows),
+        "tasks": rows,
+        "resolved": sit["status"] == "resolved",
+        "resolved_at": sit["updated_at"] if sit["status"] == "resolved" else None,
+    }
+
+
+def _diagnosis_block(state: RuntimeState, sit: dict[str, Any], a: Any, presentation: dict[str, Any], published: bool) -> dict[str, Any]:
+    prompts = ["What is the issue?", "Who else is free?", "What happens if we wait?"]
+    if sit["type"] == "inbound_delay" and a:
+        shipment = next((s for s in state.shipments if s["shipment_nbr"] == a.scenario["trigger"]["shipment_id"]), None)
+        late = 0
+        if shipment and shipment.get("expected_receipt_date") and shipment.get("actual_arrival_date"):
+            late = round((ms(shipment["actual_arrival_date"]) - ms(shipment["expected_receipt_date"])) / MIN)
+        at_risk_now = 0 if published else len(a.at_risk)
+        who_conflict = (employee(state, a.conflict_person or "") or {}).get("display_name") if a.conflict_person else None
+        sections: list[dict[str, Any]] = [
+            {
+                "id": "truck",
+                "title": "Which shipment",
+                "facts": [
+                    {"label": "Late shipment", "value": f"{shipment['shipment_nbr'] if shipment else '—'} · {duration_minutes(late)} late", "tone": "risk"},
+                    {"label": "Expected", "value": fmt_time((shipment or {}).get("expected_receipt_date")), "tone": "neutral"},
+                    {"label": "Checked in", "value": fmt_time((shipment or {}).get("actual_arrival_date")), "tone": "risk"},
+                    {"label": "Dock · volume", "value": f"{(shipment or {}).get('dock_nbr') or '—'} · {(shipment or {}).get('units') or '—'} units", "tone": "neutral"},
+                ],
+                "entities": [{"kind": "shipment", "id": a.scenario["trigger"]["shipment_id"], "label": a.scenario["trigger"]["shipment_id"]}],
+            },
+        ]
+        other_ships = [s for s in state.shipments if shipment and s["shipment_nbr"] != shipment["shipment_nbr"]]
+        if other_ships:
+            sections[0]["facts"].append(
+                {
+                    "label": "Other trucks today",
+                    "value": "; ".join(f"{s['shipment_nbr']} on time" for s in other_ships[:3]),
+                    "tone": "ok",
+                }
+            )
+        pickup_entities = []
+        pickup_facts = []
+        for p in a.pickups:
+            ord_row = next(
+                (o for o in state.snapshot.get("pickups", []) if str(o.get("fulfillment_order_id")) == p.get("source_reference_id")),
+                None,
+            )
+            label = (ord_row or {}).get("customer_name") or p.get("title") or p["task_id"]
+            at_risk = p["task_id"] in {x["task_id"] for x in a.at_risk} and not published
+            pickup_facts.append(
+                {
+                    "label": label,
+                    "value": f"Due {fmt_time(p.get('due_at') or t.get('original_due_at') if (t := task(state, p['task_id'])) else None)}{' · at risk' if at_risk else ' · on track'}",
+                    "tone": "risk" if at_risk else "ok",
+                }
+            )
+            pickup_entities.append({"kind": "order", "id": p.get("order_nbr") or p["task_id"], "label": label})
+        sections.append(
+            {
+                "id": "affected",
+                "title": "What is affected",
+                "facts": [
+                    {"label": "Customer pickups", "value": f"{len(a.pickups) - at_risk_now} of {len(a.pickups)} covered", "tone": "risk" if at_risk_now else "ok"},
+                    *pickup_facts[:8],
+                ],
+                "entities": pickup_entities,
+            }
+        )
+        conflict_txt = (
+            f"{who_conflict} is on the protected unloading crew through {fmt_time(a.dock['planned_end_at'])} while pickups are due at {fmt_time(a.due_at)}."
+            if who_conflict
+            else f"The unloading crew is protected through {fmt_time(a.dock['planned_end_at'])} while pickups are due at {fmt_time(a.due_at)}."
+        )
+        sections.append({"id": "conflict", "title": "Why it conflicts", "narrative": conflict_txt, "entities": [{"kind": "task", "id": a.dock["task_id"], "label": a.dock["title"]}]})
+        sections.append(
+            {
+                "id": "urgency",
+                "title": "Why it needs you now",
+                "facts": [{"label": "Next pickup deadline", "value": fmt_time(a.due_at), "tone": "risk"}],
+            }
+        )
+        prompts = ["Which shipment is late?", "Who is on the unloading crew?", "Who else is free for pickups?"]
+        return {"headline": sit.get("summary") or presentation["headline"], "card_type": "inbound_delay", "sections": sections, "lumix_prompts": prompts}
+    if sit["type"] == "staff_callout":
+        return {
+            "headline": sit.get("summary") or presentation["headline"],
+            "card_type": "staff_callout",
+            "sections": [{"id": "facts", "title": "What happened", "facts": presentation["facts"]}],
+            "lumix_prompts": ["Who can cover these pickups?", "What is the impact on customers?"],
+        }
+    return {
+        "headline": sit.get("summary") or presentation["headline"],
+        "card_type": presentation.get("card_type", sit["type"]),
+        "sections": [{"id": "facts", "title": "What we know", "facts": presentation["facts"], "entities": presentation.get("entities") or []}],
+        "lumix_prompts": prompts,
+    }
+
+
+def _order_label(order: dict[str, Any] | None, task_row: dict[str, Any]) -> str:
+    name = str((order or {}).get("order_name") or "").strip()
+    if name:
+        return f"Order {name}" if name.startswith("#") else f"Order #{name}"
+    title = str(task_row.get("title") or "")
+    marker = "#"
+    if marker in title:
+        return "Order " + marker + title.split(marker, 1)[1].split()[0]
+    return title or task_row.get("task_id", "Pickup")
+
+
+def _plan_step(current: dict[str, Any] | None) -> dict[str, Any] | None:
+    frozen = (current or {}).get("frozen") or {}
+    alts = frozen.get("alternatives") or []
+    rec = next((x for x in alts if x.get("alternative_id") == frozen.get("recommended")), None)
+    if not rec:
+        return None
+    base = next((x for x in alts if x.get("kind") == "baseline"), None)
+    people: dict[str, str] = {}
+    for d in rec.get("diffs") or []:
+        after = d.get("person_after") or {}
+        before = d.get("person_before") or {}
+        if after.get("employee_id") and after.get("employee_id") != before.get("employee_id"):
+            people[after["employee_id"]] = after.get("display_name") or after["employee_id"]
+    diffs = rec.get("diffs") or []
+    return {
+        "alternative_id": rec["alternative_id"],
+        "name": rec.get("name"),
+        "summary": rec.get("summary"),
+        "before": (base or {}).get("on_time"),
+        "after": rec.get("on_time"),
+        "people": [{"employee_id": k, "name": v} for k, v in people.items()],
+        "tasks_changed": len([d for d in diffs if d.get("change") != "deferred"]),
+        "tasks_deferred": len([d for d in diffs if d.get("change") == "deferred"]),
+        "proposal_id": (current or {}).get("proposal_id"),
+    }
+
+
+def _impact_rows(state: RuntimeState, rows: list[dict[str, Any]], at_risk_ids: set[str]) -> list[dict[str, Any]]:
+    from backend.app.runtime.pickups import pickup_line, product_title_from_task
+
+    out: list[dict[str, Any]] = []
+    for p in rows:
+        fid = p.get("source_reference_id")
+        order = next((o for o in state.snapshot.get("pickups", []) if str(o.get("fulfillment_order_id")) == str(fid)), None)
+        line = pickup_line(state, fid) if fid else None
+        out.append(
+            {
+                "task_id": p["task_id"],
+                "order_id": str(fid) if fid else p["task_id"],
+                "label": _order_label(order, p),
+                "product_line": (line or {}).get("product_title") or product_title_from_task(p),
+                "due_at": p.get("original_due_at") or p.get("due_at"),
+                "value": float((order or {}).get("order_total") or 0),
+                "at_risk": p["task_id"] in at_risk_ids,
+                "assignee": (employee(state, p.get("assigned_to") or "") or {}).get("display_name"),
+            }
+        )
+    out.sort(key=lambda r: (not r["at_risk"], str(r["due_at"] or ""), r["label"]))
+    return out
+
+
+def _walkthrough_steps(state: RuntimeState, sit: dict[str, Any], a: Any, presentation: dict[str, Any], published: bool, current: dict[str, Any] | None) -> dict[str, Any]:
+    """Four-step guided brief (what / why / impact / plan). Everything is read from data already computed."""
+    plan = _plan_step(current)
+    if sit["type"] == "inbound_delay" and a:
+        shipment = next((s for s in state.shipments if s["shipment_nbr"] == a.scenario["trigger"]["shipment_id"]), None) or {}
+        expected, arrived = shipment.get("expected_receipt_date"), shipment.get("actual_arrival_date")
+        late = round((ms(arrived) - ms(expected)) / MIN) if expected and arrived else a.late_minutes
+        risk_ids = set() if published else {x["task_id"] for x in a.at_risk}
+        rows = _impact_rows(state, a.pickups, risk_ids)
+        exposure = sum(r["value"] for r in rows if r["at_risk"])
+        base_on_time = (plan or {}).get("before") or {"met": len(a.pickups) - len(risk_ids), "total": len(a.pickups)}
+        crew = [
+            {"employee_id": e, "name": (employee(state, e) or {}).get("display_name", e), "locked_until": a.dock.get("planned_end_at")}
+            for e in a.crew
+        ]
+        who = (employee(state, a.conflict_person or "") or {}).get("display_name") if a.conflict_person else None
+        others = []
+        for s in state.shipments:
+            if s["shipment_nbr"] == shipment.get("shipment_nbr"):
+                continue
+            ex, ar = s.get("expected_receipt_date"), s.get("actual_arrival_date")
+            others.append({"id": s["shipment_nbr"], "status": "late" if ex and ar and ms(ar) - ms(ex) > 5 * MIN else "on_time"})
+        rule = next((r for r in state.snapshot["rules"] if r["rule_id"] == "RULE-001"), None)
+        rules = []
+        if rule:
+            rules.append({"title": rule["rule_name"], "summary": (rule.get("rule_description") or rule["rule_name"])[:200]})
+        rules.append({"title": "Original deadlines never move", "summary": "Customers were promised a pickup time; the plan works around it."})
+        kpis = [{"label": "Late", "value": duration_minutes(late), "tone": "risk"}, {"label": "Pickups at risk", "value": f"{len(risk_ids)} of {len(a.pickups)}", "tone": "risk" if risk_ids else "ok"}]
+        if exposure:
+            kpis.append({"label": "Orders exposed", "value": f"${exposure:,.0f}", "tone": "risk"})
+        return {
+            "what": {
+                "headline": f"Truck is {duration_minutes(late)} late",
+                "sentence": f"It checked in at {fmt_time(arrived)}. Unloading now runs until {fmt_time(a.dock.get('planned_end_at'))}.",
+                "late_minutes": late,
+                "kpis": kpis,
+                "timeline": [
+                    {"kind": "expected", "label": "Expected", "at": expected},
+                    {"kind": "arrived", "label": "Arrived", "at": arrived},
+                    {"kind": "unload_end", "label": "Unloading ends", "at": a.dock.get("planned_end_at")},
+                    {"kind": "deadline", "label": "Pickups due", "at": a.due_at},
+                ],
+                "shipment": {"id": shipment.get("shipment_nbr"), "vendor": shipment.get("vendor_name"), "dock": shipment.get("dock_door"), "units": shipment.get("total_units")},
+                "other_shipments": others,
+            },
+            "why": {
+                "narrative": (
+                    f"{who} is on the protected unloading crew until {fmt_time(a.dock.get('planned_end_at'))}, but also holds pickups due at {fmt_time(a.due_at)}."
+                    if who
+                    else f"The unloading crew is protected until {fmt_time(a.dock.get('planned_end_at'))}, while pickups are due at {fmt_time(a.due_at)}."
+                ),
+                "crew": crew,
+                "conflict_employee_id": a.conflict_person,
+                "rules": rules,
+                "if_nothing": base_on_time,
+            },
+            "impact": {"at_risk": len(risk_ids), "total": len(a.pickups), "exposure": exposure, "pickups": rows},
+            "plan": plan,
+        }
+    d = sit.get("data") or {}
+    if sit["type"] == "staff_callout":
+        ids = set(d.get("frozen_at_risk") or [])
+        tasks_ = [t for t in state.tasks if t["task_id"] in ids]
+    else:
+        t0 = task(state, d.get("task_id", "")) if d.get("task_id") else None
+        tasks_ = [t0] if t0 else []
+    risk_ids = {t["task_id"] for t in tasks_ if t["status"] != "completed"} if not published else set()
+    rows = _impact_rows(state, tasks_, risk_ids)
+    facts = presentation.get("facts") or []
+    return {
+        "what": {
+            "headline": presentation.get("headline") or sit["title"],
+            "sentence": sit.get("summary") or "",
+            "late_minutes": None,
+            "kpis": [{"label": f["label"], "value": f["value"], "tone": f.get("tone") or "neutral"} for f in facts[:3]],
+            "timeline": [],
+            "shipment": None,
+            "other_shipments": [],
+        },
+        "why": {"narrative": sit.get("summary") or "", "crew": [], "conflict_employee_id": None, "rules": [], "if_nothing": (plan or {}).get("before")},
+        "impact": {"at_risk": len(risk_ids), "total": len(tasks_), "exposure": sum(r["value"] for r in rows if r["at_risk"]), "pickups": rows},
+        "plan": plan,
+    }
+
+
 def situation_view(state: RuntimeState, sit: dict[str, Any]) -> dict[str, Any]:
     a = situation_analysis(state, sit["situation_id"]) if sit["type"] == "inbound_delay" else None
     current = next(
@@ -109,9 +404,12 @@ def situation_view(state: RuntimeState, sit: dict[str, Any]) -> dict[str, Any]:
     if a:
         shipment = next((s for s in state.shipments if s["shipment_nbr"] == a.scenario["trigger"]["shipment_id"]), None)
         at_risk_now = 0 if published else len(a.at_risk)
+        headline = sit["title"]
+        if sit["status"] == "proposed" and at_risk_now and f"{at_risk_now} of" not in headline:
+            headline = f"Late truck puts {at_risk_now} of {len(a.pickups)} pickups at risk"
         presentation = {
             "card_type": "capacity_at_risk",
-            "headline": sit["title"],
+            "headline": headline,
             "facts": [
                 {"label": "Truck expected", "value": fmt_time(shipment.get("expected_receipt_date") if shipment else None), "tone": "neutral"},
                 {"label": "Checked in", "value": fmt_time(shipment.get("actual_arrival_date") if shipment else None), "tone": "risk"},
@@ -184,7 +482,7 @@ def situation_view(state: RuntimeState, sit: dict[str, Any]) -> dict[str, Any]:
     status = sit["status"]
     if status == "proposed" or (sit["type"] == "inbound_delay" and status not in ("monitoring", "resolved", "dismissed", "rejected", "needs_info")):
         next_step = {
-            "label": "Review proposal",
+            "label": "See recommended plan",
             "description": "A plan is ready. Nothing changes until you approve it.",
             "action": "review_proposal",
             "target_id": (current or {}).get("proposal_id"),
@@ -207,6 +505,11 @@ def situation_view(state: RuntimeState, sit: dict[str, Any]) -> dict[str, Any]:
             "action": "acknowledge_blocker",
             "target_id": sit["situation_id"],
         }
+    trk = _tracking_block(state, sit, a, published)
+    diag = None
+    if not (trk and sit["status"] in ("approved", "approved_modified", "executing", "monitoring", "resolved")):
+        diag = _diagnosis_block(state, sit, a, presentation, published)
+        diag["steps"] = _walkthrough_steps(state, sit, a, presentation, published, current)
     return {
         "situation_id": sit["situation_id"],
         "type": sit["type"],
@@ -230,6 +533,8 @@ def situation_view(state: RuntimeState, sit: dict[str, Any]) -> dict[str, Any]:
         "evidence_refs": evidence_refs(state),
         "sop_citations": cites,
         "escalation": None,
+        "tracking": trk,
+        "diagnosis": diag,
     }
 
 

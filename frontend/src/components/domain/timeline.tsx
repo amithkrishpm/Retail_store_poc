@@ -28,11 +28,19 @@ export function ShiftTimeline({
   nowMs,
   zoomHours,
   className,
+  onBarClick,
+  onLaneClick,
+  onDeadlineClick,
+  onChangedBarClick,
 }: {
   view: TimelineView;
   nowMs: number | null;
   zoomHours: 1 | 2 | 4;
   className?: string;
+  onBarClick?: (taskId: string) => void;
+  onLaneClick?: (laneId: string) => void;
+  onDeadlineClick?: () => void;
+  onChangedBarClick?: () => void;
 }) {
   const uid = useId().replace(/:/g, "");
   const hatchId = `tl-hatch-${uid}`;
@@ -115,9 +123,13 @@ export function ShiftTimeline({
         <ul className="divide-y divide-stone/70 rounded-button border border-stone bg-white">
           {lanes.map((l) => (
             <li key={l.lane_id} className="px-4 py-3">
-              <p className="font-semibold text-ink">
+              <button
+                type="button"
+                onClick={() => onLaneClick?.(l.lane_id)}
+                className="text-left font-semibold text-ink hover:text-maroon hover:underline"
+              >
                 {l.label} <span className="font-normal text-ink-muted">· {l.sublabel}</span>
-              </p>
+              </button>
               <ul className="mt-1 space-y-0.5 text-[14px] text-ink">
                 {l.protected.map((p) => (
                   <li key={p.start} className="text-maroon">
@@ -127,9 +139,11 @@ export function ShiftTimeline({
                 {l.bars
                   .filter((b) => !b.ghost)
                   .map((b) => (
-                    <li key={b.task_id} className="tabular">
-                      {fmtTime(b.start)}–{fmtTime(b.end)} {b.label}
-                      {b.changed && <span className="ml-1 font-semibold text-amber">(changed)</span>}
+                    <li key={b.task_id}>
+                      <button type="button" onClick={() => onBarClick?.(b.task_id)} className="tabular text-left hover:text-maroon hover:underline">
+                        {fmtTime(b.start)}–{fmtTime(b.end)} {b.label}
+                        {b.changed && <span className="ml-1 font-semibold text-amber">(changed)</span>}
+                      </button>
                     </li>
                   ))}
               </ul>
@@ -161,9 +175,21 @@ export function ShiftTimeline({
               return (
                 <g key={l.lane_id}>
                   <rect x={0} y={y} width={width} height={LANE_H} className={i % 2 ? "fill-white/40" : "fill-transparent"} />
-                  <text x={12} y={y + 20} className="fill-ink text-[13px] font-semibold">
-                    {l.label}
-                  </text>
+                  {onLaneClick ? (
+                    <text
+                      x={12}
+                      y={y + 20}
+                      className="cursor-pointer fill-ink text-[13px] font-semibold"
+                      onClick={() => onLaneClick(l.lane_id)}
+                      onKeyDown={(e) => e.key === "Enter" && onLaneClick(l.lane_id)}
+                    >
+                      {l.label}
+                    </text>
+                  ) : (
+                    <text x={12} y={y + 20} className="fill-ink text-[13px] font-semibold">
+                      {l.label}
+                    </text>
+                  )}
                   <text x={12} y={y + 36} className="fill-ink-muted text-[11px]">
                     {(l.sublabel ?? "").length > 30 ? `${(l.sublabel ?? "").slice(0, 29)}…` : (l.sublabel ?? "")}
                   </text>
@@ -199,6 +225,11 @@ export function ShiftTimeline({
                     const fullH = LANE_H - 22;
                     const bh = rows > 1 ? (fullH - 2) / rows : fullH;
                     const by = y + 11 + row * (bh + 2);
+                    const clickable = !b.ghost && onBarClick;
+                    const click = () => {
+                      if (b.changed && onChangedBarClick) onChangedBarClick();
+                      else if (clickable) onBarClick!(b.task_id);
+                    };
                     return (
                       <g key={`${b.task_id}-${b.ghost}`} className="transition-opacity">
                         <rect
@@ -207,10 +238,16 @@ export function ShiftTimeline({
                           width={bw}
                           height={bh}
                           rx={6}
-                          className={b.ghost ? "fill-transparent stroke-stone-deep" : cn(BAR[b.tone], b.changed && "stroke-ink")}
+                          className={b.ghost ? "fill-transparent stroke-stone-deep" : cn(BAR[b.tone], b.changed && "stroke-ink", clickable || (b.changed && onChangedBarClick) ? "cursor-pointer" : "")}
                           strokeDasharray={b.ghost ? "4 3" : undefined}
                           strokeWidth={b.changed ? 1.5 : 1}
                           opacity={b.ghost ? 0.9 : 1}
+                          role={clickable || (b.changed && onChangedBarClick) ? "button" : undefined}
+                          tabIndex={clickable || (b.changed && onChangedBarClick) ? 0 : undefined}
+                          onClick={clickable || (b.changed && onChangedBarClick) ? click : undefined}
+                          onKeyDown={(e) => {
+                            if (e.key === "Enter" && (clickable || (b.changed && onChangedBarClick))) click();
+                          }}
                         />
                         {!b.ghost && bw > 46 && bh >= 12 && (
                           <text x={bx + 8} y={by + bh / 2 + 4} className={cn("pointer-events-none fill-white font-semibold", rows > 1 ? "text-[10px]" : "text-[11px]")}>
@@ -233,8 +270,19 @@ export function ShiftTimeline({
               return (
                 <g key={d.at}>
                   <line x1={x(t)} x2={x(t)} y1={AXIS_H - 4} y2={height} className="stroke-maroon" strokeWidth={1.5} strokeDasharray="6 4" />
-                  <rect x={x(t) + 4} y={AXIS_H - 2} width={d.label.length * 6.4 + 34} height={20} rx={10} className="fill-maroon" />
-                  <text x={x(t) + 12} y={AXIS_H + 12} className="fill-white text-[11px] font-semibold">
+                  <rect
+                    x={x(t) + 4}
+                    y={AXIS_H - 2}
+                    width={d.label.length * 6.4 + 34}
+                    height={20}
+                    rx={10}
+                    className={cn("fill-maroon", onDeadlineClick && "cursor-pointer")}
+                    role={onDeadlineClick ? "button" : undefined}
+                    tabIndex={onDeadlineClick ? 0 : undefined}
+                    onClick={onDeadlineClick}
+                    onKeyDown={(e) => e.key === "Enter" && onDeadlineClick?.()}
+                  />
+                  <text x={x(t) + 12} y={AXIS_H + 12} className="pointer-events-none fill-white text-[11px] font-semibold">
                     {d.label} {fmtTime(d.at)}
                   </text>
                 </g>
@@ -253,7 +301,8 @@ export function ShiftTimeline({
         <Legend className="bg-maroon" label="Planned" />
         <Legend className="bg-info" label="In progress" />
         <Legend className="bg-red" label="At risk" />
-        <Legend className="bg-amber" label="Changed" />
+        <Legend className="bg-amber" label="Pending / changed" />
+        <Legend className="bg-success" label="Complete" />
         <Legend className="hatch border border-dashed border-maroon/40" label="Protected" />
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-0.5 bg-red" /> Now (scenario clock)

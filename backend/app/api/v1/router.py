@@ -11,6 +11,7 @@ from typing import Any
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import FileResponse, JSONResponse
 
+from backend.app.runtime.format_util import fmt_time
 from backend.app.auth.session import lookup_session, require_csrf, require_user
 from backend.app.clock import ClockState
 from backend.app.config import get_settings
@@ -745,7 +746,7 @@ def pickups(request: Request):
         if at_risk and conflict_name:
             risk_reason = (
                 f"{meta['assignee_name'] or conflict_name} is on the protected unloading crew"
-                + (f" through {dock_end}" if dock_end else "")
+                + (f" through {fmt_time(dock_end)}" if dock_end else "")
                 + "; this order may miss the promise time unless the plan is approved."
             )
         out.append(
@@ -1098,13 +1099,19 @@ def demo_action(action: str, request: Request, body: dict | None = None):
             persist.persist_clock(s)
 
         if action == "replay":
+            from backend.app.runtime.demo_baseline import clear_scenario_runtime, restore_calm_baseline
+
             until = body.get("until") or s.logical_now()
             set_clock(until, "running")
             for sc in s.scenarios["scenarios"]:
                 if sc.get("kind"):  # extra stories (e.g. a call-out) only start when the presenter injects them
                     continue
-                if engine.ms(until) >= engine.ms(sc["event_at"]):
-                    detect(s, sc, emit)
+                if engine.ms(until) < engine.ms(sc["event_at"]):
+                    restore_calm_baseline(s)
+                    persist.flush(s)
+                    break
+                clear_scenario_runtime(s, sc["scenario_id"])
+                detect(s, sc, emit)
             emit("clock", {})
         elif action == "inject":
             sc = scenario_by_id(s, body.get("scenario_id") or "")

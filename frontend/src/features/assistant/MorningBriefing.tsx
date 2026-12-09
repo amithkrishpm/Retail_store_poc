@@ -1,4 +1,4 @@
-import { ClipboardCheck, DollarSign, MessageCircle, RefreshCw, Sparkles, Truck, Users } from "lucide-react";
+import { ChevronRight, ClipboardCheck, DollarSign, MessageCircle, RefreshCw, Sparkles, Truck, Users } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { Link } from "react-router-dom";
 import { AnswerView } from "@/features/assistant/AnswerView";
@@ -6,34 +6,59 @@ import { useAssistant } from "@/features/assistant/store";
 import { Skeleton } from "@/components/ui/misc";
 import { useLumixBriefing } from "@/lib/api/queries";
 import type { BriefingTile, Tone } from "@/lib/api/types";
+import { situationDiagnosisPath } from "@/lib/links";
 import { cn } from "@/lib/utils";
 
 const TILE_ICON: Record<string, LucideIcon> = { pickups: ClipboardCheck, inbound: Truck, team: Users, sales: DollarSign };
-const TILE_LINK: Record<string, string> = { pickups: "/lead/inventory", inbound: "/lead/inbound", team: "/lead/staff" };
 
 const TONE_BAR: Record<Tone, string> = { risk: "bg-red", warn: "bg-amber", ok: "bg-success", info: "bg-info", neutral: "bg-stone-deep" };
 const TONE_VALUE: Record<Tone, string> = { risk: "text-red", warn: "text-amber", ok: "text-ink", info: "text-ink", neutral: "text-ink" };
 
-function Tile({ tile }: { tile: BriefingTile }) {
+function tileTarget(tile: BriefingTile, openSituationId: string | null): { to: string; lumix?: string } {
+  if (tile.link?.startsWith("lumix:")) return { to: "#", lumix: "How are sales against target today?" };
+  if (tile.link) return { to: tile.link };
+  const fallback: Record<string, string> = { pickups: "/lead/inventory", inbound: "/lead/inbound", team: "/lead/staff" };
+  if (tile.start_here && openSituationId) return { to: situationDiagnosisPath(openSituationId) };
+  return { to: fallback[tile.key] ?? "/lead/dashboard" };
+}
+
+function Tile({ tile, openSituationId }: { tile: BriefingTile; openSituationId: string | null }) {
   const Icon = TILE_ICON[tile.key] ?? Sparkles;
-  const to = TILE_LINK[tile.key];
+  const openDock = useAssistant((s) => s.openDock);
+  const { to, lumix } = tileTarget(tile, openSituationId);
+  const status = tile.status_label ?? (tile.tone === "risk" || tile.tone === "warn" ? "Needs you" : "On plan");
   const body = (
     <>
       <span className={cn("absolute inset-x-0 top-0 h-[3px] rounded-t-card", TONE_BAR[tile.tone])} aria-hidden />
-      <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
-        <Icon className="size-3.5 text-maroon" aria-hidden /> {tile.label}
+      <span className="flex items-center justify-between gap-2">
+        <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-ink-muted">
+          <Icon className="size-3.5 text-maroon" aria-hidden /> {tile.label}
+        </span>
+        <span className="text-[10px] font-bold uppercase tracking-wide text-ink-muted">{status}</span>
       </span>
       <span className={cn("mt-1.5 block text-[19px] font-bold leading-6 tabular", TONE_VALUE[tile.tone])}>{tile.value}</span>
       <span className="mt-0.5 line-clamp-2 block text-[12.5px] leading-[18px] text-ink-muted">{tile.detail}</span>
+      {tile.start_here && (
+        <span className="mt-2 inline-flex rounded-chip bg-gradient-red-maroon px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-white">Start here</span>
+      )}
+      <ChevronRight className="absolute bottom-3 right-3 size-4 text-ink-muted" aria-hidden />
     </>
   );
-  const cls = "relative block rounded-card border border-stone bg-white px-4 pb-3 pt-3.5 transition-[box-shadow,transform]";
-  return to ? (
-    <Link to={to} className={cn(cls, "hover:-translate-y-0.5 hover:shadow-raised")}>
+  const cls = cn(
+    "relative block rounded-card border bg-white px-4 pb-3 pt-3.5 transition-[box-shadow,transform]",
+    tile.start_here ? "border-red shadow-raised ring-1 ring-red/20" : "border-stone hover:-translate-y-0.5 hover:shadow-raised",
+  );
+  if (lumix) {
+    return (
+      <button type="button" className={cn(cls, "w-full text-left")} onClick={() => openDock({ question: lumix })}>
+        {body}
+      </button>
+    );
+  }
+  return (
+    <Link to={to} className={cls}>
       {body}
     </Link>
-  ) : (
-    <div className={cls}>{body}</div>
   );
 }
 
@@ -42,6 +67,7 @@ export function MorningBriefingCard() {
   const { data, isLoading, isFetching, error, refetch } = useLumixBriefing();
   const openDock = useAssistant((s) => s.openDock);
   const b = data?.briefing;
+  const openId = b?.open_situation_id ?? null;
   return (
     <section aria-label="LumiX briefing" className="overflow-hidden rounded-card border border-maroon/15 bg-gradient-to-br from-white via-white to-orange/[0.07] shadow-card">
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1 px-5 pt-4">
@@ -86,11 +112,17 @@ export function MorningBriefingCard() {
           </button>
         ) : b ? (
           <>
-            <p className="max-w-[80ch] text-[16px] font-medium leading-6 text-ink">{b.headline}</p>
+            {openId ? (
+              <Link to={situationDiagnosisPath(openId)} className="max-w-[80ch] text-[16px] font-medium leading-6 text-ink hover:text-maroon hover:underline">
+                {b.headline}
+              </Link>
+            ) : (
+              <p className="max-w-[80ch] text-[16px] font-medium leading-6 text-ink">{b.headline}</p>
+            )}
             {b.tiles.length > 0 && (
               <div className="mt-3.5 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                 {b.tiles.map((t) => (
-                  <Tile key={t.key} tile={t} />
+                  <Tile key={t.key} tile={t} openSituationId={openId} />
                 ))}
               </div>
             )}

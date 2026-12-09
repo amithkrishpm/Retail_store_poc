@@ -464,7 +464,7 @@ def _briefing_card(results: list[dict[str, Any]], now_iso: str, summary: str | N
 
     Everything here is read from the same tool data the numbered text is built from; nothing is invented.
     """
-    from backend.app.lumix.tools.fmt import money, t12
+    from backend.app.lumix.tools.fmt import duration_minutes, money, t12
 
     by_tool = _facts_by_tool(results)
     live = _tool_data(results, "get_live_status") or {}
@@ -513,11 +513,11 @@ def _briefing_card(results: list[dict[str, Any]], now_iso: str, summary: str | N
         late = int(s.get("late_minutes") or 0)
         arrived = bool(s.get("arrived"))
         if arrived and late > 5:
-            value, tone_i = f"{late} min late", "warn"
+            value, tone_i = f"{duration_minutes(late)} late", "warn"
         elif arrived:
             value, tone_i = "Arrived on time", "ok"
         elif late > 0:
-            value, tone_i = f"{late} min overdue", "risk"
+            value, tone_i = f"{duration_minutes(late)} overdue", "risk"
         else:
             value, tone_i = f"Due {s.get('expected')}", "neutral"
         bits = [s.get("vendor") or "", s.get("dock") or "", f"{s['units']} units" if s.get("units") else ""]
@@ -551,13 +551,40 @@ def _briefing_card(results: list[dict[str, Any]], now_iso: str, summary: str | N
             detail = f"{pct:.0f}% of {money(target['target_value'])} target · {today.get('tx')} sales"
         tiles.append({"key": "sales", "label": "Sales today", "value": money(today["sales"]), "detail": detail, "tone": "neutral"})
 
+    open_id = sits[0]["id"] if sits else None
+    top_type = sits[0].get("type") if sits else None
+    primary_key = None
+    if open_id and pending:
+        if top_type == "inbound_delay":
+            primary_key = "inbound"
+        elif top_type == "staff_callout":
+            primary_key = "pickups"
+        else:
+            primary_key = "pickups"
+    for t in tiles:
+        needs = t["tone"] in ("risk", "warn") and bool(pending)
+        t["status_label"] = "Needs you" if needs else "On plan" if t["tone"] == "ok" else "Watch"
+        t["start_here"] = bool(primary_key and t["key"] == primary_key and pending)
+        if t["start_here"] and open_id:
+            t["link"] = f"/lead/situations/{open_id}"
+        elif t["key"] == "pickups":
+            t["link"] = "/lead/inventory" + ("?risk=1" if needs else "")
+        elif t["key"] == "inbound":
+            t["link"] = f"/lead/situations/{open_id}" if open_id and top_type == "inbound_delay" and pending else "/lead/inbound"
+        elif t["key"] == "team":
+            t["link"] = "/lead/staff"
+        elif t["key"] == "sales":
+            t["link"] = "lumix:sales"
+        else:
+            t["link"] = "/lead/dashboard"
+
     return {
         "headline": headline,
         "tone": tone,
         "as_of": t12(now_iso),
         "tiles": tiles,
         "fresh": {"ok": not stale, "stale": stale},
-        "open_situation_id": sits[0]["id"] if sits else None,
+        "open_situation_id": open_id,
     }
 
 

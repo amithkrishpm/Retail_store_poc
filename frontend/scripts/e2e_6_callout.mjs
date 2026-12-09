@@ -1,4 +1,4 @@
-// Story 2: an associate calls out. Reset, start the story from the presenter console, review, approve, check the result.
+﻿// Story 2: an associate calls out. Reset, start the story from the presenter console, review, approve, check the result.
 import { api, BASE, JAMES, launch, log, login, shot, summary, watch } from "./e2e_lib.mjs";
 
 const { browser, ctx } = await launch();
@@ -29,7 +29,7 @@ try {
   await page.waitForURL(/situations\/.+/);
   await page.waitForTimeout(1500);
   await shot(page, "62-situation-detail", true);
-  await page.getByRole("button", { name: /Review proposal/ }).first().click();
+  await page.getByRole("button", { name: /Skip to the plan|See recommended plan/ }).first().click();
   await page.waitForURL(/proposals\/.+/);
   await page.waitForTimeout(2500);
   await shot(page, "63-proposal", true);

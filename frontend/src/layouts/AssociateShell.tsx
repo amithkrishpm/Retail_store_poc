@@ -3,6 +3,7 @@ import { Bell, ChevronDown, ClipboardList, LogOut } from "lucide-react";
 import { useEffect } from "react";
 import { NavLink, Outlet } from "react-router-dom";
 import { ApiModeBar } from "@/components/domain/ApiModeBar";
+import { ScrollToTop } from "@/components/domain/walkthrough/ScrollToTop";
 import { Logo } from "@/components/domain/brand";
 import { OfflineBanner } from "@/components/domain/states";
 import { ReconnectingChip, StoreTimeChip } from "@/components/domain/topbar";
@@ -38,6 +39,7 @@ export function AssociateShell() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <ScrollToTop />
       <ApiModeBar />
       <div className="flex flex-1">
         <aside className="sticky top-0 hidden h-dvh w-[72px] shrink-0 flex-col border-r border-stone bg-sand md:flex min-[1100px]:w-[248px]">

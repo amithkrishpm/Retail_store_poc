@@ -1,4 +1,4 @@
-// Phase 1: lead resets the demo, truck arrives late, lead reviews the proposal and asks LumiX.
+﻿// Phase 1: lead resets the demo, truck arrives late, lead reviews the proposal and asks LumiX.
 import { api, JAMES, launch, log, login, shot, summary, watch, BASE } from "./e2e_lib.mjs";
 
 const { browser, ctx } = await launch();
@@ -36,7 +36,7 @@ try {
   await shot(page, "04-situation-detail", true);
 
   log("4. proposal review");
-  await page.getByRole("button", { name: /Review proposal/ }).first().click();
+  await page.getByRole("button", { name: /Skip to the plan|See recommended plan/ }).first().click();
   await page.waitForURL(/proposals\/.+/);
   await page.waitForTimeout(2500);
   await shot(page, "05-proposal-top");

@@ -109,6 +109,89 @@ export interface Presentation {
   actions_hint: string[];
 }
 
+export interface DiagnosisSection {
+  id: string;
+  title: string;
+  narrative?: string;
+  facts?: PresentationFact[];
+  entities?: EntityRef[];
+}
+
+export interface OnTimeFigure {
+  met: number;
+  total: number;
+}
+
+export interface WalkthroughSteps {
+  what: {
+    headline: string;
+    sentence: string;
+    late_minutes: number | null;
+    kpis: { label: string; value: string; tone: Tone }[];
+    timeline: { kind: "expected" | "arrived" | "unload_end" | "deadline"; label: string; at: ISODateTime | null }[];
+    shipment: { id: string | null; vendor: string | null; dock: string | null; units: number | null } | null;
+    other_shipments: { id: string; status: "on_time" | "late" }[];
+  };
+  why: {
+    narrative: string;
+    crew: { employee_id: string; name: string; locked_until: ISODateTime | null }[];
+    conflict_employee_id: string | null;
+    rules: { title: string; summary: string }[];
+    if_nothing: OnTimeFigure | null;
+  };
+  impact: {
+    at_risk: number;
+    total: number;
+    exposure: number;
+    pickups: {
+      task_id: string;
+      order_id: string;
+      label: string;
+      product_line: string | null;
+      due_at: ISODateTime | null;
+      value: number;
+      at_risk: boolean;
+      assignee: string | null;
+    }[];
+  };
+  plan: {
+    alternative_id: string;
+    name: string;
+    summary: string;
+    before: OnTimeFigure | null;
+    after: OnTimeFigure | null;
+    people: { employee_id: string; name: string }[];
+    tasks_changed: number;
+    tasks_deferred: number;
+    proposal_id: string | null;
+  } | null;
+}
+
+export interface SituationDiagnosis {
+  headline: string;
+  card_type: string;
+  sections: DiagnosisSection[];
+  lumix_prompts: string[];
+  steps?: WalkthroughSteps;
+}
+
+export interface TrackingTaskRow {
+  task_id: string;
+  title: string;
+  assignee_name: string;
+  status: string;
+  tone: Tone;
+  acknowledged: boolean;
+}
+
+export interface SituationTracking {
+  progress_done: number;
+  progress_total: number;
+  tasks: TrackingTaskRow[];
+  resolved: boolean;
+  resolved_at: ISODateTime | null;
+}
+
 export interface SolvabilityCheck {
   code: string;
   label: string;
@@ -190,6 +273,8 @@ export interface SituationView {
   evidence_refs: EvidenceRef[];
   sop_citations: Citation[];
   escalation: { missing_facts: string[]; manual_steps: Citation[] } | null;
+  diagnosis?: SituationDiagnosis | null;
+  tracking?: SituationTracking | null;
 }
 
 export interface SituationEvent {
@@ -406,6 +491,9 @@ export interface BriefingTile {
   value: string;
   detail: string;
   tone: Tone;
+  status_label?: string;
+  start_here?: boolean;
+  link?: string;
 }
 
 /** Structured morning briefing (headline + at-a-glance tiles). */

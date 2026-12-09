@@ -17,7 +17,8 @@ import type {
   TimelineView,
   Tone,
 } from "@/lib/api/types";
-import { fmtTime } from "@/lib/format";
+import { fmtDuration, fmtTime } from "@/lib/format";
+import type { SituationDiagnosis, SituationTracking } from "@/lib/api/types";
 import { type MockState, SCENARIOS, type SnapTask, type StoredSituation, logicalMs, logicalNow } from "./db";
 import {
   MIN,
@@ -104,7 +105,7 @@ const STEP_BY_STATUS: Record<SituationStatus, LifecycleStep> = {
 function nextStep(sit: StoredSituation, currentProposal: string | null, blockerId: string | null): NextStep {
   switch (sit.status) {
     case "proposed":
-      return { label: "Review proposal", description: "A plan is ready. Nothing changes until you approve it.", action: "review_proposal", target_id: currentProposal };
+      return { label: "See recommended plan", description: "A plan is ready. Nothing changes until you approve it.", action: "review_proposal", target_id: currentProposal };
     case "monitoring":
       return { label: "View on timeline", description: "The plan is published. The system is watching the deadlines.", action: "view_monitoring", target_id: null };
     case "needs_info":
@@ -174,6 +175,11 @@ export function situationView(s: MockState, sit: StoredSituation): SituationView
     .filter((c): c is NonNullable<typeof c> => !!c);
   const atRiskRank = a && !published ? a.atRisk.length * 10 : 0;
   const sevRank = { critical: 300, high: 200, medium: 100, low: 0 }[sit.severity];
+  const tracking = mockTracking(s, sit, a);
+  const diagnosis =
+    tracking && ["approved", "approved_modified", "executing", "monitoring", "resolved"].includes(sit.status)
+      ? null
+      : mockDiagnosis(s, sit, presentation, a, published);
   return {
     situation_id: sit.situation_id,
     type: sit.type,
@@ -197,6 +203,83 @@ export function situationView(s: MockState, sit: StoredSituation): SituationView
     evidence_refs: evidenceRefs(s),
     sop_citations: cites,
     escalation: null,
+    diagnosis,
+    tracking,
+  };
+}
+
+function mockDiagnosis(s: MockState, sit: StoredSituation, presentation: SituationView["presentation"], a: ReturnType<typeof situationAnalysis>, published: boolean): SituationDiagnosis {
+  if (a) {
+    const shipment = s.shipments.find((x) => x.shipment_nbr === a.scenario.trigger.shipment_id);
+    const atRiskNow = published ? 0 : a.atRisk.length;
+    return {
+      headline: sit.summary,
+      card_type: "inbound_delay",
+      sections: [
+        {
+          id: "truck",
+          title: "Which shipment",
+          facts: [
+            { label: "Late shipment", value: `${shipment?.shipment_nbr ?? "—"} · ${fmtDuration(a.lateMinutes)} late`, tone: "risk" },
+            { label: "Expected", value: fmtTime(shipment?.expected_receipt_date), tone: "neutral" },
+            { label: "Checked in", value: fmtTime(shipment?.actual_arrival_date), tone: "risk" },
+          ],
+          entities: shipment ? [{ kind: "shipment", id: shipment.shipment_nbr, label: shipment.shipment_nbr }] : [],
+        },
+        {
+          id: "affected",
+          title: "What is affected",
+          facts: [
+            { label: "Customer pickups", value: `${a.pickups.length - atRiskNow} of ${a.pickups.length} covered`, tone: atRiskNow ? "risk" : "ok" },
+            ...a.atRisk.slice(0, 6).map((p) => ({
+              label: p.title,
+              value: `Due ${fmtTime(p.due_at)} · at risk`,
+              tone: "risk" as Tone,
+            })),
+          ],
+          entities: a.pickups.map((p) => ({ kind: "order" as const, id: p.task_id, label: p.title })),
+        },
+        {
+          id: "conflict",
+          title: "Why it conflicts",
+          narrative: `Protected unloading through ${fmtTime(a.dock.planned_end_at)} overlaps with pickups due ${fmtTime(a.dueAt)}.`,
+        },
+        { id: "urgency", title: "Why it needs you now", facts: [{ label: "Next deadline", value: fmtTime(a.dueAt), tone: "risk" }] },
+      ],
+      lumix_prompts: ["Which shipment is late?", "Who else is free?", "What happens if we wait?"],
+    };
+  }
+  return {
+    headline: sit.summary || presentation.headline,
+    card_type: presentation.card_type,
+    sections: [{ id: "facts", title: "What we know", facts: presentation.facts, entities: presentation.entities }],
+    lumix_prompts: ["What is the issue?", "Who else is free?"],
+  };
+}
+
+function mockTracking(s: MockState, sit: StoredSituation, a: ReturnType<typeof situationAnalysis>): SituationTracking | null {
+  if (!["approved", "approved_modified", "executing", "monitoring", "resolved"].includes(sit.status)) return null;
+  const tasks =
+    a?.pickups.map((p) => {
+      const t = task(s, p.task_id)!;
+      const tone: Tone = t.status === "completed" ? "ok" : t.status === "in_progress" ? "info" : t.status === "blocked" ? "risk" : "warn";
+      return {
+        task_id: t.task_id,
+        title: t.title,
+        assignee_name: taskAssignees(s, t).map((id: string) => employee(s, id)?.display_name ?? id).join(", ") || "—",
+        status: t.status,
+        tone,
+        acknowledged: t.status === "in_progress" || t.status === "completed",
+      };
+    }) ?? [];
+  if (!tasks.length) return null;
+  const done = tasks.filter((t) => t.status === "completed").length;
+  return {
+    progress_done: done,
+    progress_total: tasks.length,
+    tasks,
+    resolved: sit.status === "resolved",
+    resolved_at: sit.status === "resolved" ? sit.updated_at : null,
   };
 }
 
@@ -264,7 +347,7 @@ export function proposalView(s: MockState, proposalId: string): ProposalView | n
       (SCENARIOS.constraint_options_by_situation as Record<string, { code: string; label: string }[]> | undefined)?.[
         sit.type
       ] ?? SCENARIOS.constraint_options,
-    alternative_note_hint: SCENARIOS.alternative_note_hints?.[sit.type] ?? null,
+    alternative_note_hint: (SCENARIOS.alternative_note_hints as Record<string, string> | undefined)?.[sit.type] ?? null,
     reject_reasons: SCENARIOS.reject_reasons,
     supersedes_id: p.supersedes_id,
     superseded_by_id: p.superseded_by_id,

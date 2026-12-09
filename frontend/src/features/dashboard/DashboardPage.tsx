@@ -1,18 +1,21 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Activity, ArrowRight, CheckCircle2, ClipboardCheck } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { JourneyRail } from "@/components/domain/journey-rail";
 import { PageHeader, StaleBanner } from "@/components/domain/states";
 import { DeadlineCountdown } from "@/components/domain/status";
 import { ShiftTimeline } from "@/components/domain/timeline";
 import { Button } from "@/components/ui/button";
 import { Card, CardBody, CardHeader, CardTitle } from "@/components/ui/card";
+import { Sheet } from "@/components/ui/sheet";
 import { Skeleton } from "@/components/ui/misc";
 import { MorningBriefingCard } from "@/features/assistant/MorningBriefing";
-import { useDashboard, useFeed, useFreshness, usePendingProposals, useSituations, useTimeline } from "@/lib/api/queries";
-import type { ProposalView, SituationView } from "@/lib/api/types";
+import { useDashboard, useFeed, useFreshness, usePendingProposals, useSituations, useTasks, useTimeline } from "@/lib/api/queries";
+import type { ProposalView, SituationView, TaskView } from "@/lib/api/types";
 import { useLogicalNow } from "@/lib/clock";
 import { fmtTime } from "@/lib/format";
+import { pickupsAtRiskPath, situationDiagnosisPath } from "@/lib/links";
 import { SEVERITY_META } from "@/lib/status";
 import { cn } from "@/lib/utils";
 
@@ -21,12 +24,7 @@ function SituationBanner({ situation, proposal }: { situation: SituationView; pr
   const rec = proposal?.alternatives.find((a) => a.alternative_id === proposal.recommended_alternative_id) ?? null;
   const Icon = SEVERITY_META[situation.severity].icon;
   const gradient = situation.severity === "critical" ? "bg-gradient-red-maroon" : "bg-gradient-orange-red";
-  const target =
-    situation.next_step.action === "review_proposal" && situation.next_step.target_id
-      ? `/lead/proposals/${situation.next_step.target_id}`
-      : situation.next_step.action === "acknowledge_blocker"
-        ? "/lead/blockers"
-        : `/lead/situations/${situation.situation_id}`;
+  const target = situationDiagnosisPath(situation.situation_id);
   return (
     <motion.div
       key={situation.situation_id}
@@ -53,17 +51,37 @@ function SituationBanner({ situation, proposal }: { situation: SituationView; pr
               {rec.on_time.total > 0 && ` · ${rec.on_time.met} of ${rec.on_time.total} pickups on time`}
             </p>
           )}
+          <div className="mt-2 max-w-full overflow-x-auto">
+            <JourneyRail situationId={situation.situation_id} status={situation.status} proposalId={proposal?.proposal_id ?? situation.current_proposal_id} context="dashboard" compact />
+          </div>
         </div>
       </div>
       {situation.original_deadline_at && <DeadlineCountdown originalAt={situation.original_deadline_at} inverse size="md" />}
       <Button variant="inverse" size="lg" onClick={() => nav(target)}>
-        {situation.next_step.label} <ArrowRight />
+        See what is wrong <ArrowRight />
       </Button>
     </motion.div>
   );
 }
 
-function CalmCard() {
+function CalmCard({ resolved }: { resolved: SituationView | null }) {
+  if (resolved?.tracking?.resolved) {
+    return (
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex min-h-[72px] flex-wrap items-center justify-between gap-3 rounded-card border border-success/30 bg-success-tint px-5 py-3">
+        <div className="flex items-center gap-3">
+          <span className="grid size-10 place-items-center rounded-full bg-success text-white">
+            <CheckCircle2 className="size-5" aria-hidden />
+          </span>
+          <p className="text-[17px] font-semibold text-success-ink">
+            Store is on plan. Resolved {resolved.tracking.resolved_at ? fmtTime(resolved.tracking.resolved_at) : ""}
+          </p>
+        </div>
+        <Button variant="secondary" asChild>
+          <Link to={situationDiagnosisPath(resolved.situation_id, true)}>View what was done</Link>
+        </Button>
+      </motion.div>
+    );
+  }
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="flex min-h-[72px] items-center gap-3 rounded-card border border-stone bg-sand px-5 py-3">
       <span className="grid size-10 place-items-center rounded-full bg-success-tint">
@@ -74,8 +92,54 @@ function CalmCard() {
   );
 }
 
+function CommitmentsRow({ summary }: { summary: NonNullable<ReturnType<typeof useDashboard>["data"]> }) {
+  const tiles = [
+    {
+      label: "Pickups at risk",
+      value: `${summary.commitments.at_risk} of ${summary.commitments.total}`,
+      to: pickupsAtRiskPath(),
+      tone: summary.commitments.at_risk > 0 ? "text-red" : "text-ink",
+    },
+    {
+      label: "Floor coverage",
+      value: `${summary.coverage.now} of ${summary.coverage.required}`,
+      to: "/lead/staff",
+      tone: summary.coverage.now < summary.coverage.required ? "text-amber" : "text-ink",
+    },
+    {
+      label: "Decisions waiting",
+      value: String(summary.pending_decisions),
+      to: "/lead/situations",
+      tone: summary.pending_decisions > 0 ? "text-red" : "text-ink",
+    },
+    {
+      label: "Open blockers",
+      value: String(summary.open_blockers),
+      to: "/lead/blockers",
+      tone: summary.open_blockers > 0 ? "text-amber" : "text-ink",
+    },
+  ];
+  return (
+    <Card>
+      <CardHeader>
+        <CardTitle>Commitments</CardTitle>
+        <p className="text-[13px] text-ink-muted">Click any tile to drill into the detail behind the number.</p>
+      </CardHeader>
+      <CardBody className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {tiles.map((t) => (
+          <Link key={t.label} to={t.to} className="rounded-card border border-stone bg-white px-4 py-3 transition hover:border-maroon/25 hover:shadow-card">
+            <p className="text-[11px] font-bold uppercase tracking-[0.06em] text-ink-muted">{t.label}</p>
+            <p className={cn("mt-1 text-[22px] font-bold tabular", t.tone)}>{t.value}</p>
+          </Link>
+        ))}
+      </CardBody>
+    </Card>
+  );
+}
+
 function LatestActivity() {
   const { data, isLoading } = useFeed();
+  const nav = useNavigate();
   return (
     <Card>
       <CardHeader>
@@ -94,9 +158,16 @@ function LatestActivity() {
         ) : (
           <ol className="space-y-2" aria-live="polite">
             {data.slice(0, 6).map((e) => (
-              <li key={e.event_id} className="flex gap-3 text-[14px] leading-5">
-                <span className="w-16 shrink-0 font-semibold text-maroon tabular">{fmtTime(e.at)}</span>
-                <span className="text-ink">{e.text}</span>
+              <li key={e.event_id}>
+                <button
+                  type="button"
+                  onClick={() => e.situation_id && nav(situationDiagnosisPath(e.situation_id))}
+                  disabled={!e.situation_id}
+                  className={cn("flex w-full gap-3 rounded-button px-1 py-0.5 text-left text-[14px] leading-5", e.situation_id && "hover:bg-sand")}
+                >
+                  <span className="w-16 shrink-0 font-semibold text-maroon tabular">{fmtTime(e.at)}</span>
+                  <span className="text-ink">{e.text}</span>
+                </button>
               </li>
             ))}
           </ol>
@@ -126,7 +197,8 @@ function PendingDecisionCard({ proposal }: { proposal: ProposalView }) {
             </p>
           )}
         </div>
-        <Button onClick={() => nav(`/lead/proposals/${proposal.proposal_id}`)}>
+        <Button onClick={() => nav(`/lead/situations/${proposal.situation_id}`)}>Understand issue first</Button>
+        <Button variant="secondary" onClick={() => nav(`/lead/proposals/${proposal.proposal_id}`)}>
           Review plan <ArrowRight />
         </Button>
       </CardBody>
@@ -138,10 +210,13 @@ export function DashboardPage() {
   const situations = useSituations();
   const proposals = usePendingProposals();
   const dashboard = useDashboard();
+  const tasks = useTasks();
   const fresh = useFreshness();
   const { nowMs } = useLogicalNow();
+  const nav = useNavigate();
   const pending = proposals.data?.[0] ?? null;
   const [tlView, setTlView] = useState<"current" | "after">("current");
+  const [taskSheet, setTaskSheet] = useState<TaskView | null>(null);
   const timelineProposalId = pending && tlView === "after" ? pending.proposal_id : null;
   const timelineViewMode = pending && tlView === "after" ? "after" : "current";
   const timeline = useTimeline(timelineProposalId, timelineViewMode);
@@ -149,6 +224,11 @@ export function DashboardPage() {
 
   const banner = useMemo(
     () => situations.data?.find((s) => s.impact_rank >= 0 && (s.status === "proposed" || s.next_step.action === "acknowledge_blocker")) ?? null,
+    [situations.data],
+  );
+
+  const resolvedRecent = useMemo(
+    () => situations.data?.find((s) => s.status === "resolved" && s.tracking?.resolved) ?? null,
     [situations.data],
   );
 
@@ -161,6 +241,11 @@ export function DashboardPage() {
   const publishedRev = dashboard.data?.latest_publication?.revision;
   const timelineReady = Boolean(timeline.data) && !timeline.isFetching;
 
+  const openTask = (taskId: string) => {
+    const t = tasks.data?.find((x) => x.task_id === taskId) ?? null;
+    setTaskSheet(t);
+  };
+
   return (
     <div className="space-y-6">
       <PageHeader crumbs={["Today"]} title="Store overview" subtitle={`Updated ${updated}`} />
@@ -172,14 +257,15 @@ export function DashboardPage() {
         ) : banner ? (
           <SituationBanner situation={banner} proposal={proposals.data?.find((p) => p.situation_id === banner.situation_id) ?? null} />
         ) : (
-          <CalmCard />
+          <CalmCard resolved={resolvedRecent} />
         )}
       </AnimatePresence>
 
-      {/* A pending plan with no banner (e.g. a situation the banner rules skip) still needs a way in. */}
       {pending && !banner && <PendingDecisionCard proposal={pending} />}
 
       <MorningBriefingCard />
+
+      {dashboard.data && <CommitmentsRow summary={dashboard.data} />}
 
       <div className="grid gap-6 lg:grid-cols-12">
         <Card className="lg:col-span-8">
@@ -214,7 +300,15 @@ export function DashboardPage() {
             {!timelineReady ? (
               <Skeleton className="h-[360px] w-full" />
             ) : (
-              <ShiftTimeline view={timeline.data!} nowMs={nowMs} zoomHours={2} />
+              <ShiftTimeline
+                view={timeline.data!}
+                nowMs={nowMs}
+                zoomHours={2}
+                onBarClick={openTask}
+                onLaneClick={(laneId) => nav(`/lead/staff?open=${encodeURIComponent(laneId)}`)}
+                onDeadlineClick={() => nav(pickupsAtRiskPath())}
+                onChangedBarClick={pending ? () => nav(`/lead/proposals/${pending.proposal_id}`) : undefined}
+              />
             )}
           </CardBody>
         </Card>
@@ -222,6 +316,22 @@ export function DashboardPage() {
           <LatestActivity />
         </div>
       </div>
+
+      <Sheet open={!!taskSheet} onOpenChange={(o) => !o && setTaskSheet(null)} title={taskSheet?.title ?? ""} description={taskSheet?.zone_label}>
+        {taskSheet && (
+          <div className="space-y-3 p-5 text-[14px]">
+            <p>
+              <span className="font-semibold text-ink-muted">Original deadline</span> · {fmtTime(taskSheet.original_due_at)}
+            </p>
+            <p>
+              <span className="font-semibold text-ink-muted">Assigned</span> · {taskSheet.assignees.map((a) => a.display_name).join(", ") || "—"}
+            </p>
+            <Button variant="secondary" className="w-full" onClick={() => nav(`/lead/tasks?open=${encodeURIComponent(taskSheet.task_id)}`)}>
+              Open in tasks
+            </Button>
+          </div>
+        )}
+      </Sheet>
     </div>
   );
 }

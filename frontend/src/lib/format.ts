@@ -65,3 +65,13 @@ export function initials(name: string): string {
 export function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }
+
+/** Human delay from a minute count: 85 → "1 h 25 min". */
+export function fmtDuration(minutes: number): string {
+  const n = Math.abs(Math.round(minutes));
+  if (n < 60) return `${n} min`;
+  const h = Math.floor(n / 60);
+  const r = n % 60;
+  if (r) return `${h} h ${r} min`;
+  return `${h} h`;
+}

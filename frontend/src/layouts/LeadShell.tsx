@@ -15,6 +15,7 @@ import {
 import { useEffect } from "react";
 import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { ApiModeBar } from "@/components/domain/ApiModeBar";
+import { ScrollToTop } from "@/components/domain/walkthrough/ScrollToTop";
 import { Logo } from "@/components/domain/brand";
 import { FreshnessIndicator, ReconnectingChip, StoreTimeChip } from "@/components/domain/topbar";
 import { CountBadge } from "@/components/ui/chip";
@@ -77,6 +78,7 @@ export function LeadShell() {
 
   return (
     <div className="flex min-h-dvh flex-col">
+      <ScrollToTop />
       <ApiModeBar />
       {/* On wide screens an open chat pushes the page aside so the plan stays readable next to it. */}
       <div className={cn("flex flex-1 transition-[padding] duration-200", dockOpen && "2xl:pr-[420px]")}>

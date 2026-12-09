@@ -1,4 +1,4 @@
-// Opens the proposal as the lead, then drives the LumiX chat dock and screenshots each state.
+﻿// Opens the proposal as the lead, then drives the LumiX chat dock and screenshots each state.
 import { BASE, JAMES, launch, log, login, shot, summary, watch } from "./e2e_lib.mjs";
 
 const { browser, ctx } = await launch();
@@ -13,7 +13,7 @@ try {
   await page.goto(`${BASE}/lead/dashboard`, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(3500);
   await shot(page, "10-dashboard-timeline");
-  await page.getByRole("button", { name: /Review proposal/ }).first().click();
+  await page.getByRole("button", { name: /Skip to the plan|See recommended plan/ }).first().click();
   await page.waitForURL(/proposals\/.+/);
   await page.waitForTimeout(2000);
   log("open chat from proposal");

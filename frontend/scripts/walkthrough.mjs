@@ -1,4 +1,4 @@
-// End-to-end demo walkthrough against the dev server (mock API). Usage: node scripts/walkthrough.mjs
+﻿// End-to-end demo walkthrough against the dev server (mock API). Usage: node scripts/walkthrough.mjs
 import { mkdirSync } from "node:fs";
 import { chromium } from "playwright-core";
 
@@ -60,7 +60,7 @@ await lead.getByRole("button", { name: /Replay to the event/ }).click();
 await lead.waitForTimeout(1500);
 await shot(lead, "03-demo-console");
 await lead.goto(`${BASE}/lead/dashboard`, { waitUntil: "domcontentloaded" });
-await lead.getByRole("button", { name: /Review proposal/ }).first().waitFor({ timeout: 15000 });
+await lead.getByRole("button", { name: /See (recommended plan|what is wrong)/ }).first().waitFor({ timeout: 15000 });
 await shot(lead, "04-dashboard-event");
 
 // Situation detail
@@ -73,7 +73,7 @@ await lead.waitForTimeout(1200);
 await shot(lead, "06-situation-detail");
 
 // Proposal review
-await lead.getByRole("button", { name: /Review proposal/ }).first().click();
+  await lead.getByRole("button", { name: /Skip to the plan|See recommended plan/ }).first().click();
 await lead.waitForURL(/proposals\/.+/);
 await lead.getByRole("button", { name: /Approve and publish/ }).waitFor();
 await lead.waitForTimeout(1000);

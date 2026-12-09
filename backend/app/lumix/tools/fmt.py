@@ -51,6 +51,9 @@ def minutes_between(a: Any, b: Any) -> int:
     return round((parse_iso(b) - parse_iso(a)).total_seconds() / 60)
 
 
+from backend.app.runtime.format_util import duration_minutes  # noqa: E402,F401  (single implementation)
+
+
 def money(v: Any) -> str:
     try:
         return f"${float(v):,.2f}".replace(".00", "")

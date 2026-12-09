@@ -1,4 +1,4 @@
-import { motion } from "framer-motion";
+﻿import { motion } from "framer-motion";
 import {
   ArrowLeft,
   Ban,
@@ -23,13 +23,16 @@ import { CitationCard, EvidenceChip } from "@/components/domain/evidence";
 import { CHANGE_LABELS, DiffRow, ImpactPanel, MethodTracePanel } from "@/components/domain/proposal-parts";
 import { CardSkeleton, DegradedChip, ErrorState, ForbiddenState, StaleBanner } from "@/components/domain/states";
 import { DeadlineCountdown, SeverityBadge, SolvabilityBadge } from "@/components/domain/status";
+import { JourneyRail } from "@/components/domain/journey-rail";
 import { ShiftTimeline } from "@/components/domain/timeline";
 import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 import { Dialog, DialogBody, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Label, RadioCards, Skeleton, Textarea } from "@/components/ui/misc";
 import { useAssistant, usePageAnchor } from "@/features/assistant/store";
 import { ApiError, newIdempotencyKey } from "@/lib/api/client";
-import { useApprove, useDemoState, useProposal, useReject, useRequestAlternative, useStaff, useTimeline, validateModifications } from "@/lib/api/queries";
+import { useApprove, useDemoState, useProposal, useReject, useRequestAlternative, useSituation, useStaff, useTimeline, validateModifications } from "@/lib/api/queries";
+import { situationDiagnosisPath } from "@/lib/links";
 import type { Alternative, ApproveResponse, ChangeKind, Modification, ProposalView, ValidationIssue } from "@/lib/api/types";
 import { useSessionValue } from "@/lib/auth";
 import { useLogicalNow } from "@/lib/clock";
@@ -187,7 +190,19 @@ function OptionPicker({ alts, selected, onSelect }: { alts: Alternative[]; selec
   );
 }
 
-function SuccessPanel({ res, decidedBy, decidedAt, onTimeline }: { res: ApproveResponse; decidedBy?: string | null; decidedAt?: string | null; onTimeline: () => void }) {
+function SuccessPanel({
+  res,
+  decidedBy,
+  decidedAt,
+  onTimeline,
+  onTrack,
+}: {
+  res: ApproveResponse;
+  decidedBy?: string | null;
+  decidedAt?: string | null;
+  onTimeline: () => void;
+  onTrack: () => void;
+}) {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} role="status" aria-live="assertive" className="rounded-card border border-success/30 bg-success-tint px-5 py-4">
       <p className="text-[12px] font-bold uppercase tracking-[0.06em] text-success-ink">Published</p>
@@ -204,10 +219,11 @@ function SuccessPanel({ res, decidedBy, decidedAt, onTimeline }: { res: ApproveR
             {res.tasks_moved} task{res.tasks_moved === 1 ? "" : "s"} changed, {res.tasks_deferred} deferred.
           </p>
         </div>
+        <Button onClick={onTrack}>Track this</Button>
         <Button variant="secondary" onClick={onTimeline}>
           Back to overview
         </Button>
-        <Button asChild>
+        <Button variant="tertiary" asChild>
           <Link to="/lead/situations">Situations</Link>
         </Button>
       </div>
@@ -325,6 +341,7 @@ export function ProposalReviewPage() {
   const nav = useNavigate();
   const session = useSessionValue();
   const q = useProposal(id);
+  const sitQ = useSituation(q.data?.situation_id ?? "");
   const demo = useDemoState();
   const staff = useStaff();
   const { nowMs } = useLogicalNow();
@@ -470,8 +487,8 @@ export function ProposalReviewPage() {
     <div className="space-y-5">
       <header className="flex flex-wrap items-end gap-x-6 gap-y-3">
         <div className="min-w-0 flex-1">
-          <Link to={`/lead/situations/${p.situation_id}`} className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-semibold text-maroon hover:underline">
-            <ArrowLeft className="size-4" /> {p.situation_title}
+          <Link to={situationDiagnosisPath(p.situation_id, "why")} className="inline-flex min-h-8 items-center gap-1.5 text-[13px] font-semibold text-maroon hover:underline">
+            <ArrowLeft className="size-4" /> Back to diagnosis
           </Link>
           <h1 className="text-[28px] font-light leading-9 text-ink">Review the plan</h1>
         </div>
@@ -481,6 +498,12 @@ export function ProposalReviewPage() {
           {p.original_deadline_at && <DeadlineCountdown originalAt={p.original_deadline_at} size="lg" />}
         </div>
       </header>
+
+      {sitQ.data && (
+        <Card tone="white" className="px-5 py-3">
+          <JourneyRail situationId={p.situation_id} status={sitQ.data.status} proposalId={p.proposal_id} context="proposal" />
+        </Card>
+      )}
 
       <StaleBanner feeds={staleFeeds} />
       {decided && !done && (
@@ -497,7 +520,15 @@ export function ProposalReviewPage() {
           )}
         </div>
       )}
-      {done && <SuccessPanel res={done} decidedBy={session.display_name} decidedAt={p.decided_at ?? new Date(nowMs ?? Date.now()).toISOString()} onTimeline={() => nav("/lead/dashboard")} />}
+      {done && (
+        <SuccessPanel
+          res={done}
+          decidedBy={session.display_name}
+          decidedAt={p.decided_at ?? new Date(nowMs ?? Date.now()).toISOString()}
+          onTimeline={() => nav("/lead/dashboard")}
+          onTrack={() => nav(situationDiagnosisPath(p.situation_id, true))}
+        />
+      )}
 
       <div className="grid gap-5 xl:grid-cols-12">
         <div className={cn("space-y-5", settled ? "xl:col-span-12" : "xl:col-span-8 xl:col-start-1")}>

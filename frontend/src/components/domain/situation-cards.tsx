@@ -1,6 +1,8 @@
 import { Link2 } from "lucide-react";
 import type { ComponentType } from "react";
-import type { SituationView, Tone } from "@/lib/api/types";
+import { Link } from "react-router-dom";
+import type { EntityRef, SituationView, Tone } from "@/lib/api/types";
+import { linkFor } from "@/lib/links";
 import { cn } from "@/lib/utils";
 import { DeadlineCountdown } from "./status";
 
@@ -17,6 +19,18 @@ const FACT_TONE: Record<Tone, string> = {
   info: "text-info",
   neutral: "text-ink",
 };
+
+function EntityChip({ e }: { e: EntityRef }) {
+  return (
+    <Link
+      to={linkFor(e.kind, e.id)}
+      className="inline-flex h-7 items-center gap-1 rounded-chip border border-stone bg-white px-2.5 text-[13px] font-semibold text-maroon hover:border-maroon/30"
+    >
+      <Link2 className="size-3 text-ink-muted" aria-hidden />
+      {e.label}
+    </Link>
+  );
+}
 
 export function GenericCard({ situation, compact }: SituationCardProps) {
   const p = situation.presentation;
@@ -40,10 +54,7 @@ export function GenericCard({ situation, compact }: SituationCardProps) {
       {!compact && p.entities.length > 0 && (
         <div className="flex flex-wrap gap-1.5">
           {p.entities.map((e) => (
-            <span key={`${e.kind}-${e.id}`} className="inline-flex h-7 items-center gap-1 rounded-chip border border-stone bg-white px-2.5 text-[13px] text-ink">
-              <Link2 className="size-3 text-ink-muted" aria-hidden />
-              <span className="text-ink-muted">{e.kind}</span> {e.label}
-            </span>
+            <EntityChip key={`${e.kind}-${e.id}`} e={e} />
           ))}
         </div>
       )}

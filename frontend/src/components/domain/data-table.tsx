@@ -1,4 +1,4 @@
-import { ArrowDown, ArrowUp, Search } from "lucide-react";
+﻿import { ArrowDown, ArrowUp, Search } from "lucide-react";
 import { Fragment, useMemo, useState } from "react";
 import { CardSkeleton, EmptyState, ErrorState } from "@/components/domain/states";
 import { Input } from "@/components/ui/misc";
@@ -27,6 +27,7 @@ export function DataTable<T>({
   label,
   /** Applied before column sort so urgent rows (e.g. at-risk pickups) stay on top. */
   tieBreakSort,
+  rowClassName,
 }: {
   rows: T[] | undefined;
   columns: Column<T>[];
@@ -40,6 +41,7 @@ export function DataTable<T>({
   expand?: (row: T) => React.ReactNode;
   label: string;
   tieBreakSort?: (a: T, b: T) => number;
+  rowClassName?: (row: T) => string | undefined;
 }) {
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<{ key: string; dir: 1 | -1 } | null>(null);
@@ -106,7 +108,7 @@ export function DataTable<T>({
                       aria-expanded={expand ? isOpen : undefined}
                       onClick={() => (expand ? setOpen(isOpen ? null : k) : onRowClick?.(r))}
                       onKeyDown={(e) => e.key === "Enter" && (expand ? setOpen(isOpen ? null : k) : onRowClick?.(r))}
-                      className={cn("border-t border-stone/60 text-[14px] text-ink", interactive && "cursor-pointer hover:bg-canvas focus-visible:bg-canvas", isOpen && "bg-canvas")}
+                      className={cn("border-t border-stone/60 text-[14px] text-ink", interactive && "cursor-pointer hover:bg-canvas focus-visible:bg-canvas", isOpen && "bg-canvas", rowClassName?.(r))}
                     >
                       {columns.map((c) => (
                         <td key={c.key} className={cn("px-3 py-3 align-middle first:pl-5 last:pr-5", hide(c), c.className)}>

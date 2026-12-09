@@ -80,7 +80,10 @@ def get_live_status(state: RuntimeState, args: dict, ctx: Ctx) -> Result:
     data = {
         "store_time": clock_label(now),
         "clock_mode": "running" if state.clock.mode == "running" else "paused",
-        "open_situations": [{"id": s["situation_id"], "title": s["title"], "severity": s["severity"], "status": s["status"]} for s in open_sits],
+        "open_situations": [
+            {"id": s["situation_id"], "title": s["title"], "severity": s["severity"], "status": s["status"], "type": s.get("type")}
+            for s in open_sits
+        ],
         "proposals_awaiting_decision": [p["proposal_id"] for p in pending],
         "open_tasks": len(open_tasks),
         "open_blockers": len(open_blockers),

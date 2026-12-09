@@ -108,9 +108,9 @@ export function useSituations() {
 }
 
 export const useSituation = (id: string) =>
-  useQuery({ queryKey: qk.situation(id), queryFn: () => api<SituationView>(`/situations/${id}`) });
+  useQuery({ queryKey: qk.situation(id), queryFn: () => api<SituationView>(`/situations/${id}`), enabled: !!id });
 export const useSituationEvents = (id: string) =>
-  useQuery({ queryKey: qk.situationEvents(id), queryFn: () => api<SituationEvent[]>(`/situations/${id}/events`) });
+  useQuery({ queryKey: qk.situationEvents(id), queryFn: () => api<SituationEvent[]>(`/situations/${id}/events`), enabled: !!id });
 export const useProposal = (id: string) =>
   useQuery({ queryKey: qk.proposal(id), queryFn: () => api<ProposalView>(`/proposals/${id}`) });
 export const usePendingProposals = () =>

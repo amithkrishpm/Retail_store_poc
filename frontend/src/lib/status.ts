@@ -74,3 +74,12 @@ export const LIFECYCLE_STEPS: { step: LifecycleStep; label: string }[] = [
 ];
 
 export const STALE_ICON = Clock;
+
+/** Traffic-light labels for task / commitment chips (guided flow). */
+export const STATUS_LIGHT: Record<Tone, { label: string; chip: Tone }> = {
+  risk: { label: "Needs action", chip: "risk" },
+  warn: { label: "Pending", chip: "warn" },
+  info: { label: "In progress", chip: "info" },
+  ok: { label: "Complete", chip: "ok" },
+  neutral: { label: "Not started", chip: "neutral" },
+};
